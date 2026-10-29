@@ -112,7 +112,7 @@ def main(argv=None):
               "ΔPSNR = PSNR(BER=0) − PSNR(BER=p) を手法平均し，中央値に最も近い画像（typical）と最大の画像（worst）",
               "mean_psnr_drop_per_image": sel["mean_drop"], "images": []}
     cols = 1 + 2 * len(models)
-    fig, axes = plt.subplots(len(indices), cols, figsize=(3.2 * cols, 2.4 * len(indices)), squeeze=False)
+    fig, axes = plt.subplots(len(indices), cols, figsize=(3.2 * cols, 2.9 * len(indices)), squeeze=False)
     for row, idx in enumerate(indices):
         name = dataset.files[idx].name
         entry = {"index": idx, "file": name, "panels": []}

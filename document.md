@@ -12,6 +12,7 @@
 │   ├── data.py                     # DIV2K パッチ，Kodak，合成画像，load_dataloader
 │   ├── train.py                    # 損失・指標・iteration/epoch/train，学習 CLI（探索空間 x seed）
 │   ├── evaluate.py                 # Kodak（Test）での BER スイープ評価 CLI（Kodak を読むのはここだけ）
+│   ├── show_reconstructions.py     # 代表 Kodak 画像の入力・BER=0・BER=p の復元を手法間で並べる（評価と同一マスク）
 │   ├── check_data.py               # Train / Validation / Test の枚数・名前・SHA-256・重複・公式 zip との照合
 │   └── compare_reference.py        # 参照実装との数値比較（読み取り専用で import）
 ├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py）
@@ -110,6 +111,12 @@ uv pip install --python .venv_pytorch/bin/python -r requirements_pytorch.txt --i
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --config outputs/ex0011_div2k_bfr_cae_div2kval/smoke_config.json --epochs 5
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --div2k-valid-dir /path/to/DIV2K_valid_HR --val-crop 512
 
+# order_003 の本実験（cae / bfr_cae_fixed，seed 0,1,2，50 エポック，バッチ 32）．--parallel で複数条件を同時に学習
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --config outputs/ex0011_div2k_bfr_cae_div2kval/order003_config.json --parallel 2
+
+# 代表画像の比較図
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR
+
 # 評価（学習後に Kodak で実行．run ディレクトリ内に eval_kodak_{last|best}.json を保存）
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate.py --run-dir outputs/ex0011_div2k_bfr_cae_div2kval/cae/lc128_lr0.0001_ber0.1_bs32/0 --which last
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate.py --run-dir outputs/ex0011_div2k_bfr_cae_div2kval/cae/lc128_lr0.0001_ber0.1_bs32/0 --which best
@@ -122,13 +129,13 @@ uv pip install --python .venv_pytorch/bin/python -r requirements_pytorch.txt --i
 .venv_pytorch/bin/jupyter nbconvert --to notebook --execute --inplace visualize_result.ipynb
 ```
 
-`train.py` は，`last_checkpoint.pth` のエポック数が指定以上ならその条件をスキップし，未満なら重み・最適化手法・スケジューラ・乱数状態を復元して再開する．
+`train.py` は，`last_checkpoint.pth` のエポック数が指定以上ならその条件をスキップし（既存 run の再利用），未満なら重み・最適化手法・スケジューラ・乱数状態を復元して再開する．
 
 ## 実験結果の保存場所
 
 ```text
 outputs/ex0011_div2k_bfr_cae_div2kval/{method}/lc{C}_lr{lr}_ber{p_max}_bs{B}/{seed}/
-    config.json            # 全ハイパーパラメータ，protocol，data_split（Train / Validation の枚数・先頭末尾のファイル名）
+    config.json            # 全ハイパーパラメータ，protocol，git（実行時のコミットと未コミット変更），data_split（Train / Validation の枚数・先頭末尾のファイル名）
     log.json               # エポックごとの train_* / val_* 指標（val_* は DIV2K Validation，エポック 0 は学習前）
     best_model.pth         # DIV2K Validation の損失が最小のエポックの重み（state_dict）
     last_checkpoint.pth    # 最終エポックの model / optimizer / scheduler / epoch / best_epoch / best_val_loss / rng
@@ -136,7 +143,7 @@ outputs/ex0011_div2k_bfr_cae_div2kval/{method}/lc{C}_lr{lr}_ber{p_max}_bs{B}/{se
 outputs/ex0011_div2k_bfr_cae_div2kval/data_manifest.json       # check_data.py の出力
 outputs/ex0011_div2k_bfr_cae_div2kval/validation_reproducibility.json
 outputs/ex0011_div2k_bfr_cae_div2kval/reference_comparison/result.json
-outputs/{実験名}/figures/   # visualize_result.ipynb の出力
+outputs/{実験名}/figures/{FIG_TAG}/   # visualize_result.ipynb の出力（図，train_summary.csv，kodak_ber_sweep_{last|best}.csv）
 outputs/ex001_div2k_bfr_cae/  # 旧プロトコル（order_001）の結果（変更しない）
 ```
 
@@ -146,3 +153,8 @@ outputs/ex001_div2k_bfr_cae/  # 旧プロトコル（order_001）の結果（変
 - `datasets/`，`outputs/`，`.venv_*/`，`tokens.json` は `.gitignore` で除外している．
 - `tokens.json`（Gemini API キー）は `.ai/ai-agent/` の実行に必要であるが，現時点では存在しない．
 - 参照実装 `../autoencoder/` は読み取り専用で扱い，変更しない．
+
+## 再現性に関する注意
+
+DataLoader の `num_workers` は，データ拡張（RandomCrop と反転）の乱数をワーカーへ割り当てる方法を決めるため，値が変わると同じ seed でも学習データの実現値が変わる．
+`num_workers` は run の同一性の判定（`_run_signature`）には含めていないため，比較する run 間では同じ値（既定 8）を用いる．
