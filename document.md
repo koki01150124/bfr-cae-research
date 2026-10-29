@@ -114,6 +114,11 @@ uv pip install --python .venv_pytorch/bin/python -r requirements_pytorch.txt --i
 # order_003 の本実験（cae / bfr_cae_fixed，seed 0,1,2，50 エポック，バッチ 32）．--parallel で複数条件を同時に学習
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --config outputs/ex0011_div2k_bfr_cae_div2kval/order003_config.json --parallel 2
 
+# order_004 の継続学習（50 → 100 エポック，75 と 100 のチェックポイントを保存）と時点別の評価
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --config outputs/ex0011_div2k_bfr_cae_div2kval/order004_config.json --save-epochs 75 100 --parallel 3
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate.py --run-dir RUN_DIR --which epoch --epoch 75
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate.py --run-dir RUN_DIR --which best --out-name eval_kodak_best_order004.json
+
 # 代表画像の比較図
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR
 
@@ -129,7 +134,7 @@ uv pip install --python .venv_pytorch/bin/python -r requirements_pytorch.txt --i
 .venv_pytorch/bin/jupyter nbconvert --to notebook --execute --inplace visualize_result.ipynb
 ```
 
-`train.py` は，`last_checkpoint.pth` のエポック数が指定以上ならその条件をスキップし（既存 run の再利用），未満なら重み・最適化手法・スケジューラ・乱数状態を復元して再開する．
+`train.py` は，`last_checkpoint.pth` のエポック数が指定以上ならその条件をスキップし（既存 run の再利用），`--save-epochs` で指定したエポックの完全なチェックポイントを `checkpoint_epoch{NNN}.pth` として残し，再開の履歴を `config.json` の `run_history` に記録する．未満なら重み・最適化手法・スケジューラ・乱数状態を復元して再開する．
 
 ## 実験結果の保存場所
 
@@ -158,3 +163,5 @@ outputs/ex001_div2k_bfr_cae/  # 旧プロトコル（order_001）の結果（変
 
 DataLoader の `num_workers` は，データ拡張（RandomCrop と反転）の乱数をワーカーへ割り当てる方法を決めるため，値が変わると同じ seed でも学習データの実現値が変わる．
 `num_workers` は run の同一性の判定（`_run_signature`）には含めていないため，比較する run 間では同じ値（既定 8）を用いる．
+また，永続ワーカー内部の乱数状態はチェックポイントに保存されないため，`num_workers > 0` で途中から再開した場合，再開後のデータ拡張の実現値は中断しなかった場合と異なる（同じチェックポイントからの再開は決定論的である）．
+`outputs/ex0011_div2k_bfr_cae_div2kval/snapshots/order003_epoch050/` は order_004 で継続する前の 50 エポック時点の状態（読み取り専用）であり，各 run ディレクトリの `eval_kodak_last.json` と `eval_kodak_best.json` は order_003 時点（50 エポック以前）の評価である．
