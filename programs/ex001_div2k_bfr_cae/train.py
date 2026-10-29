@@ -1,0 +1,502 @@
+"""CAE / BFR-CAE の学習 CLI．
+
+比較手法（METHODS）:
+    cae             : L = MSE(x, x_hat)
+    bfr_cae_fixed   : L = (MSE(x, x_hat) + MSE(x, x_tilde)) / 2，学習 BER は常に train_ber_max
+                      （参照実装 Notebook の "bitflip_fixed"，図中ラベル "BFR-CAE" に対応）
+    bfr_cae_uniform : 同上，学習 BER をバッチごとに U[0, train_ber_max] から抽出
+                      （参照実装 README の記述，Notebook の "bitflip_random" に対応）
+
+学習条件の既定値は参照実装 Notebook（01_train.ipynb）と同一:
+    Adam(lr=1e-4)，ReduceLROnPlateau(min, factor=0.3, patience=3, 監視=検証損失)，
+    勾配クリップ max_norm=1.0，バッチ 32，パッチ 128，50 エポック，検証 BER = train_ber_max．
+
+データの役割（PROTOCOL = "div2k_official_val"，order_002 以降）:
+    学習 = DIV2K 公式 Train HR（800 枚），検証（検証損失，ReduceLROnPlateau，best の選択）= DIV2K 公式 Validation HR（100 枚）．
+    Kodak は学習経路では一切読み込まず，学習後に evaluate.py からのみ用いる．
+    旧プロトコル（検証 = Kodak）の結果は outputs/ex001_div2k_bfr_cae/ に残し，新プロトコルは outputs/ex0011_div2k_bfr_cae_div2kval/ に保存する．
+
+実行例:
+    python programs/ex001_div2k_bfr_cae/train.py --methods cae bfr_cae_fixed --epochs 50
+    python programs/ex001_div2k_bfr_cae/train.py --config my_config.json
+"""
+
+import argparse
+import itertools
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from tqdm import tqdm
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".ai", "ai-dev-kit", "src"))
+from data import PROJECT_ROOT, load_dataloader  # noqa: E402
+from machine_learning_utils import ResultLogger  # noqa: E402
+from model import CAE, bsc, load_model  # noqa: E402
+
+EXPERIMENT = "ex0011_div2k_bfr_cae_div2kval"
+PROTOCOL = "div2k_official_val"
+
+METHODS = {
+    "cae": {"objective": "clean", "ber_sampling": "fixed"},
+    "bfr_cae_fixed": {"objective": "average", "ber_sampling": "fixed"},
+    "bfr_cae_uniform": {"objective": "average", "ber_sampling": "uniform"},
+}
+
+# ===== 探索空間と seed（CLI / --config で上書き可能）=====
+# order_001: 既定値は参照実装の ex007（bpp=2，train_ber_max=0.1）相当．
+SEARCH_SPACE = {
+    "methods": ["cae", "bfr_cae_fixed"],
+    "latent_channels": [128],
+    "lr": [1e-4],
+    "train_ber_max": [0.1],
+    "seeds": [0],
+}
+DEFAULTS = {
+    "epochs": 50,
+    "batch_size": 32,
+    "grad_clip": 1.0,
+    "scheduler_factor": 0.3,
+    "scheduler_patience": 3,
+    "val_mask_seed": 1234,
+    "data": {
+        "data_source": "div2k",
+        "div2k_train_dir": None,    # None なら datasets/raw/DIV2K_train_HR
+        "div2k_valid_dir": None,    # None なら datasets/raw/DIV2K_valid_HR
+        "patch_size": 128,
+        "train_limit": None,
+        "val_limit": None,
+        "val_crop": None,           # None なら検証画像を 8 の倍数となる最大サイズで中央切り出し
+        "num_workers": 8,
+    },
+}
+
+LOG_KEYS = ["loss", "mse_clean", "mse_flip", "psnr_clean", "psnr_flip", "mse_hat_tilde", "ber"]
+GRAD_KEYS = ["grad_norm_encoder", "grad_norm_decoder"]
+
+
+def psnr_from_mse(mse):
+    """画素値域 [0,1] における PSNR を計算する（参照実装と同じく mse は 1e-10 で下限処理）．
+
+    Args:
+        mse (torch.Tensor): 画像ごとの MSE．形状 (B,)．
+    Returns:
+        torch.Tensor: PSNR [dB]．形状 (B,)．
+    """
+    return 10.0 * torch.log10(1.0 / mse.clamp_min(1e-10))
+
+
+def per_image_mse(a, b):
+    """画像ごとの MSE を計算する．
+
+    Args:
+        a (torch.Tensor): 形状 (B, 3, H, W)．
+        b (torch.Tensor): 形状 (B, 3, H, W)．
+    Returns:
+        torch.Tensor: 形状 (B,)．
+    """
+    return (a - b).pow(2).mean(dim=(1, 2, 3))
+
+
+def loss_func(outputs, teacher_signals, objective):
+    """目的関数を計算する．
+
+    Args:
+        outputs (dict[str, torch.Tensor]): "x_hat"（クリーン復元，(B,3,H,W)）と "x_tilde"（反転後復元，(B,3,H,W) または None）．
+        teacher_signals (torch.Tensor): 原画像 x．形状 (B, 3, H, W)．
+        objective (str): "clean"（MSE(x,x_hat)）または "average"（(MSE(x,x_hat)+MSE(x,x_tilde))/2）．
+    Returns:
+        torch.Tensor: スカラーの損失（全画素平均．画像サイズが揃うためデータあたり平均と一致する）．
+    """
+    loss_clean = F.mse_loss(outputs["x_hat"], teacher_signals)
+    if objective == "clean":
+        return loss_clean
+    if objective == "average":
+        return (loss_clean + F.mse_loss(outputs["x_tilde"], teacher_signals)) / 2
+    raise ValueError(f"未知の objective: {objective}")
+
+
+def metrics_func(outputs, teacher_signals):
+    """復元品質の指標をミニバッチ平均で計算する．
+
+    Args:
+        outputs (dict[str, torch.Tensor]): "x_hat"，"x_tilde"（いずれも (B,3,H,W)）．
+        teacher_signals (torch.Tensor): 原画像．形状 (B, 3, H, W)．
+    Returns:
+        dict[str, float]: mse_clean, mse_flip, psnr_clean, psnr_flip, mse_hat_tilde（各画像の値の平均）．
+    """
+    x, x_hat, x_tilde = teacher_signals, outputs["x_hat"], outputs["x_tilde"]
+    mse_clean, mse_flip = per_image_mse(x_hat, x), per_image_mse(x_tilde, x)
+    return {
+        "mse_clean": mse_clean.mean().item(),
+        "mse_flip": mse_flip.mean().item(),
+        "psnr_clean": psnr_from_mse(mse_clean).mean().item(),
+        "psnr_flip": psnr_from_mse(mse_flip).mean().item(),
+        "mse_hat_tilde": per_image_mse(x_hat, x_tilde).mean().item(),
+    }
+
+
+def _grad_norm(module):
+    """モジュール内パラメータ勾配の L2 ノルム（クリップ前）を返す．
+
+    Args:
+        module (nn.Module): 対象モジュール．
+    Returns:
+        float: 勾配ノルム．勾配が無い場合は 0．
+    """
+    norms = [p.grad.detach().norm() for p in module.parameters() if p.grad is not None]
+    return torch.stack(norms).norm().item() if norms else 0.0
+
+
+def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean", ber=0.0,
+              grad_clip=1.0, generator=None):
+    """1 ミニバッチを学習または検証する．
+
+    BFR-CAE（objective="average"）では反転経路 x_tilde = D(BSC(z_hat)) を勾配付きで計算する．
+    CAE（objective="clean"）では反転経路を記録用に勾配なしで計算する．
+
+    Args:
+        model (CAE): モデル．
+        inputs (torch.Tensor): 入力画像．形状 (B, 3, H, W)．
+        teacher_signals (torch.Tensor): 教師信号（入力と同一の画像）．形状 (B, 3, H, W)．
+        optimizer (torch.optim.Optimizer | None): None でなければパラメータを更新する．
+        objective (str): "clean" または "average"．
+        ber (float): このミニバッチで用いる BER．
+        grad_clip (float): 勾配クリップの最大ノルム．
+        generator (torch.Generator | None): 反転マスクの乱数生成器．None なら大域乱数．
+    Returns:
+        dict[str, float]: loss，各指標，ber，（学習時のみ）クリップ前の勾配ノルム．
+    """
+    with torch.set_grad_enabled(optimizer is not None):
+        x_hat, _, z_hat = model(inputs)
+        flip_grad = optimizer is not None and objective == "average"
+        with torch.set_grad_enabled(flip_grad):
+            x_tilde = model.decode(bsc(z_hat if flip_grad else z_hat.detach(), ber, generator))
+        outputs = {"x_hat": x_hat, "x_tilde": x_tilde}
+        loss = loss_func(outputs, teacher_signals, objective)
+    if not torch.isfinite(loss):
+        raise RuntimeError(f"損失が有限でない: {loss.item()}")
+
+    result = {"loss": loss.item(), "ber": float(ber)}
+    if optimizer is not None:
+        optimizer.zero_grad()
+        loss.backward()
+        result["grad_norm_encoder"] = _grad_norm(model.encoder)
+        result["grad_norm_decoder"] = _grad_norm(model.decoder)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip)
+        optimizer.step()
+    with torch.no_grad():
+        result.update(metrics_func(outputs, teacher_signals))
+    return result
+
+
+def _batch_ber(hp, training, ber_rng):
+    """ミニバッチで用いる BER を決める．
+
+    Args:
+        hp (dict): train_ber_max, ber_sampling を含むハイパーパラメータ．
+        training (bool): 学習時か否か．検証時は常に train_ber_max（参照実装の TEST_BER と同じ）．
+        ber_rng (np.random.Generator): 一様抽出用の乱数生成器．
+    Returns:
+        float: BER．
+    """
+    if training and hp["ber_sampling"] == "uniform":
+        return float(ber_rng.uniform(0.0, hp["train_ber_max"]))
+    return float(hp["train_ber_max"])
+
+
+def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None):
+    """データローダの全データを学習または検証する．
+
+    検証時は val_mask_seed で初期化した乱数生成器を毎回用いるため，全エポック・全モデルで同じ反転マスク列となる．
+
+    Args:
+        model (CAE): モデル．
+        dataloader (DataLoader): 画像 (B,3,H,W) を返すデータローダ．
+        optimizer (torch.optim.Optimizer | None): None なら検証．
+        hp (dict): ハイパーパラメータ（objective, ber_sampling, train_ber_max, grad_clip, val_mask_seed）．
+        ber_rng (np.random.Generator | None): 学習時の BER 一様抽出用乱数生成器．
+    Returns:
+        dict[str, float]: 1 データあたりの平均値．
+    """
+    device = next(model.parameters()).device
+    training = optimizer is not None
+    model.train(training)
+    generator = None if training else torch.Generator(device=device).manual_seed(hp["val_mask_seed"])
+    totals, count = {}, 0
+    bar = tqdm(dataloader, leave=False, desc="train" if training else "val")
+    for x in bar:
+        x = x.to(device, non_blocking=True)
+        ber = _batch_ber(hp, training, ber_rng)
+        values = iteration(model, x, x, optimizer, hp["objective"], ber, hp["grad_clip"], generator)
+        n = x.size(0)
+        for k, v in values.items():
+            totals[k] = totals.get(k, 0.0) + v * n
+        count += n
+        bar.set_postfix(loss=totals["loss"] / count, psnr=totals["psnr_clean"] / count)
+    return {k: v / count for k, v in totals.items()}
+
+
+def _rng_state(train_loader, ber_rng):
+    """学習の再開に必要な乱数状態を収集する．"""
+    return {
+        "torch": torch.get_rng_state(),
+        "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+        "loader": train_loader.generator.get_state(),
+        "ber": ber_rng.bit_generator.state,
+    }
+
+
+def _restore_rng(state, train_loader, ber_rng):
+    """_rng_state で保存した乱数状態を復元する．"""
+    torch.set_rng_state(state["torch"])
+    if state["cuda"]:
+        torch.cuda.set_rng_state_all(state["cuda"])
+    train_loader.generator.set_state(state["loader"])
+    ber_rng.bit_generator.state = state["ber"]
+
+
+def _log_names():
+    """ResultLogger に登録する指標名の一覧を返す．"""
+    names = ["epoch", "lr", "time_sec"]
+    names += [f"train_{k}" for k in LOG_KEYS + GRAD_KEYS]
+    names += [f"val_{k}" for k in LOG_KEYS]
+    return names
+
+
+def _log_row(ep, lr, elapsed, train_res, val_res):
+    """1 エポック分の記録値を _log_names の順に並べる．"""
+    row = [ep, lr, elapsed]
+    row += [train_res.get(k) for k in LOG_KEYS + GRAD_KEYS]
+    row += [val_res.get(k) for k in LOG_KEYS]
+    return row
+
+
+def _make_optimizer(model, hp):
+    """Adam と ReduceLROnPlateau を構築する．"""
+    optimizer = torch.optim.Adam(model.parameters(), lr=hp["lr"])
+    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode="min", factor=hp["scheduler_factor"], patience=hp["scheduler_patience"])
+    return optimizer, scheduler
+
+
+def _save_checkpoint(path, model, optimizer, scheduler, ep, best, rng):
+    """最終エポックの重み・最適化手法・スケジューラ・best の情報・乱数状態を保存する．"""
+    torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict(), "epoch": ep, "best_val_loss": best["loss"],
+                "best_epoch": best["epoch"], "protocol": PROTOCOL, "rng": rng}, path)
+
+
+def _split_summary(loader):
+    """データローダのデータセットの枚数と先頭・末尾のファイル名を返す（config.json 記録用）．"""
+    files = getattr(loader.dataset, "files", None)
+    if files is None:
+        return {"num_images": len(loader.dataset), "source": type(loader.dataset).__name__}
+    return {"num_images": len(files), "dir": str(Path(files[0]).parent),
+            "first": Path(files[0]).name, "last": Path(files[-1]).name}
+
+
+def _run_signature(hp):
+    """同一 run とみなす設定（エポック数と num_workers を除く）を返す．"""
+    sig = {k: v for k, v in hp.items() if k not in ("epochs",)}
+    sig["data"] = {k: v for k, v in hp["data"].items() if k != "num_workers"}
+    return json.loads(json.dumps(sig))
+
+
+def _check_protocol(target_dir, hp):
+    """既存の run ディレクトリが別プロトコル・別設定の結果なら上書きを拒否する．
+
+    Args:
+        target_dir (Path): run ディレクトリ．
+        hp (dict): 今回のハイパーパラメータ．
+    Returns:
+        None
+    """
+    cfg_path = target_dir / "config.json"
+    if not cfg_path.exists():
+        return
+    old = json.load(open(cfg_path))
+    if old.get("protocol") != PROTOCOL:
+        raise RuntimeError(f"{target_dir} は別プロトコル（{old.get('protocol', 'legacy_kodak_val')}）の結果であり上書きしない．")
+    old_sig = {k: old.get(k) for k in _run_signature(hp)}
+    old_sig["data"] = {k: old.get("data", {}).get(k) for k in _run_signature(hp)["data"]}
+    if old_sig != _run_signature(hp):
+        raise RuntimeError(f"{target_dir} の既存設定と今回の設定が異なるため上書きしない．")
+
+
+def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, hp=None):
+    """モデルを学習し，ログ・重みを target_dir に保存する．
+
+    既に epochs 以上学習済みならスキップし，未満なら last_checkpoint.pth から再開する．
+
+    Args:
+        target_dir (str | Path): 保存先ディレクトリ．
+        ModelClass (type[nn.Module]): モデルクラス．
+        load_dataloader (Callable): load_dataloader(seed, batch_size, cfg) -> (train, val)．
+        epochs (int): 総エポック数．
+        batch_size (int): ミニバッチサイズ．
+        seed (int): 乱数シード．
+        hp (dict): ハイパーパラメータ（METHODS の内容，latent_channels，lr，train_ber_max，data 等）．
+    Returns:
+        None
+    """
+    target_dir = Path(target_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    _check_protocol(target_dir, hp)
+    log_path, ckpt_path = target_dir / "log.json", target_dir / "last_checkpoint.pth"
+    done = ckpt_path.exists() and torch.load(ckpt_path, weights_only=False)["epoch"] >= epochs
+    if done:
+        print(f"[skip] 学習済み: {target_dir}")
+        return
+
+    train_loader, val_loader = load_dataloader(seed, batch_size, hp["data"])
+    model = load_model(ModelClass, seed=seed, latent_channels=hp["latent_channels"])
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model.to(device)
+    optimizer, scheduler = _make_optimizer(model, hp)
+    ber_rng = np.random.default_rng(seed)
+    with open(target_dir / "config.json", "w") as f:
+        json.dump({**hp, "protocol": PROTOCOL, "epochs": epochs, "batch_size": batch_size, "seed": seed,
+                   "device": device, "torch": torch.__version__,
+                   "data_split": {"train": _split_summary(train_loader), "valid": _split_summary(val_loader),
+                                  "test": "Kodak（evaluate.py でのみ使用）"}},
+                  f, indent=4, ensure_ascii=False)
+
+    if ckpt_path.exists():
+        ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)  # 乱数状態は CPU テンソルのまま復元する
+        model.load_state_dict(ckpt["model"])
+        optimizer.load_state_dict(ckpt["optimizer"])
+        scheduler.load_state_dict(ckpt["scheduler"])
+        _restore_rng(ckpt["rng"], train_loader, ber_rng)
+        start, best = ckpt["epoch"] + 1, {"loss": ckpt["best_val_loss"], "epoch": ckpt["best_epoch"]}
+        logger = ResultLogger(str(log_path))
+        logger.history = {k: v[:start] for k, v in logger.history.items()}
+        print(f"[resume] epoch {ckpt['epoch']} から再開: {target_dir}")
+    else:
+        logger = ResultLogger()
+        logger.set_names(*_log_names())
+        with torch.no_grad():
+            train_res = epoch(model, train_loader, None, hp)
+            val_res = epoch(model, val_loader, None, hp)
+        logger(*_log_row(0, hp["lr"], 0.0, train_res, val_res))
+        start, best = 1, {"loss": val_res["loss"], "epoch": 0}
+        torch.save(model.state_dict(), target_dir / "best_model.pth")
+
+    for ep in range(start, epochs + 1):
+        t0 = time.time()
+        train_res = epoch(model, train_loader, optimizer, hp, ber_rng)
+        with torch.no_grad():
+            val_res = epoch(model, val_loader, None, hp)
+        lr = optimizer.param_groups[0]["lr"]
+        scheduler.step(val_res["loss"])
+        logger(*_log_row(ep, lr, time.time() - t0, train_res, val_res))
+        print(f"epoch {ep:03d} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
+              f"val PSNR clean {val_res['psnr_clean']:.2f} flip {val_res['psnr_flip']:.2f} | lr {lr:.2e}")
+        if val_res["loss"] < best["loss"]:  # best の選択は DIV2K Validation の損失のみに基づく
+            best = {"loss": val_res["loss"], "epoch": ep}
+            torch.save(model.state_dict(), target_dir / "best_model.pth")
+        _save_checkpoint(ckpt_path, model, optimizer, scheduler, ep, best,
+                         _rng_state(train_loader, ber_rng))
+        logger.save(str(log_path))
+    logger.save(str(log_path))
+
+
+def validate_checkpoint(run_dir, which="last", num_workers=0):
+    """保存済みチェックポイントを DIV2K Validation で再評価する（学習時の検証値の再現確認用）．
+
+    Args:
+        run_dir (str | Path): train の出力ディレクトリ（config.json を含む）．
+        which (str): "last"（last_checkpoint.pth）または "best"（best_model.pth）．
+        num_workers (int): 検証データローダのワーカー数．
+    Returns:
+        dict[str, float]: epoch 関数（検証）の戻り値．
+    """
+    run_dir = Path(run_dir)
+    cfg = json.load(open(run_dir / "config.json"))
+    weight = run_dir / ("last_checkpoint.pth" if which == "last" else "best_model.pth")
+    _, val_loader = load_dataloader(cfg["seed"], cfg["batch_size"], {**cfg["data"], "num_workers": num_workers})
+    model = load_model(CAE, weight, seed=cfg["seed"], latent_channels=cfg["latent_channels"])
+    model.to("cuda" if torch.cuda.is_available() else "cpu")
+    with torch.no_grad():
+        return epoch(model, val_loader, None, cfg)
+
+
+def hparam_dirname(latent_channels, lr, train_ber_max, batch_size):
+    """ハイパーパラメータからディレクトリ名を作る．"""
+    return f"lc{latent_channels}_lr{lr:g}_ber{train_ber_max:g}_bs{batch_size}"
+
+
+def _merge(base, override):
+    """辞書を再帰的に上書きマージする．"""
+    out = dict(base)
+    for k, v in override.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def parse_args(argv=None):
+    """CLI 引数を解析し，探索空間と共通設定を返す．
+
+    Args:
+        argv (list[str] | None): 引数リスト．None なら sys.argv．
+    Returns:
+        tuple[dict, dict, Path]: 探索空間，共通設定，出力ルート．
+    """
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--config", type=str, help="SEARCH_SPACE / DEFAULTS を上書きする JSON")
+    p.add_argument("--methods", nargs="+", choices=list(METHODS))
+    p.add_argument("--latent-channels", nargs="+", type=int)
+    p.add_argument("--lr", nargs="+", type=float)
+    p.add_argument("--train-ber-max", nargs="+", type=float)
+    p.add_argument("--seeds", nargs="+", type=int)
+    p.add_argument("--epochs", type=int)
+    p.add_argument("--batch-size", type=int)
+    p.add_argument("--data-source", choices=["div2k", "synthetic"])
+    p.add_argument("--div2k-train-dir", type=str, help="DIV2K 公式 Train HR（0001-0800.png）のディレクトリ")
+    p.add_argument("--div2k-valid-dir", type=str, help="DIV2K 公式 Validation HR（0801-0900.png）のディレクトリ")
+    p.add_argument("--val-crop", type=int, help="検証画像の中央切り出しサイズ（省略時は 8 の倍数となる最大サイズ）")
+    p.add_argument("--train-limit", type=int)
+    p.add_argument("--val-limit", type=int)
+    p.add_argument("--num-workers", type=int)
+    p.add_argument("--output-root", type=str, default=str(PROJECT_ROOT / "outputs" / EXPERIMENT))
+    a = p.parse_args(argv)
+
+    space, common = dict(SEARCH_SPACE), _merge(DEFAULTS, {})
+    if a.config:
+        cfg = json.load(open(a.config))
+        space.update(cfg.get("search_space", {}))
+        common = _merge(common, cfg.get("common", {}))
+    for key in ["methods", "latent_channels", "lr", "train_ber_max", "seeds"]:
+        if getattr(a, key) is not None:
+            space[key] = getattr(a, key)
+    for key in ["epochs", "batch_size"]:
+        if getattr(a, key) is not None:
+            common[key] = getattr(a, key)
+    for key in ["data_source", "div2k_train_dir", "div2k_valid_dir", "train_limit", "val_limit", "val_crop",
+                "num_workers"]:
+        if getattr(a, key) is not None:
+            common["data"][key] = getattr(a, key)
+    return space, common, Path(a.output_root)
+
+
+def main(argv=None):
+    """探索空間の全組み合わせ x seed について学習を実行する．"""
+    space, common, root = parse_args(argv)
+    grid = itertools.product(space["methods"], space["latent_channels"], space["lr"],
+                             space["train_ber_max"], space["seeds"])
+    for method, lc, lr, ber_max, seed in grid:
+        hp = {**common, **METHODS[method], "method": method, "latent_channels": lc, "lr": lr,
+              "train_ber_max": ber_max, "bpp": lc / 64}
+        target = root / method / hparam_dirname(lc, lr, ber_max, common["batch_size"]) / str(seed)
+        print(f"===== {method} | lc={lc} (bpp={lc / 64:g}) | lr={lr:g} | ber_max={ber_max:g} | seed={seed} =====")
+        train(target, CAE, load_dataloader, common["epochs"], common["batch_size"], seed, hp)
+
+
+if __name__ == "__main__":
+    main()
