@@ -6,6 +6,11 @@
                       （参照実装 Notebook の "bitflip_fixed"，図中ラベル "BFR-CAE" に対応）
     bfr_cae_uniform : 同上，学習 BER をバッチごとに U[0, train_ber_max] から抽出
                       （参照実装 README の記述，Notebook の "bitflip_random" に対応）
+    order_005 の 2x2 比較（学習 BER は train_ber_max に固定．学習時の反転マスクは専用の乱数生成器から生成）:
+    bfr_cae_fixed_xor      : 2 項損失，BSC の逆伝播は代数的 XOR（条件 B）
+    bfr_cae_fixed_flip     : 1 項損失 L = MSE(x, x_tilde)，BSC の逆伝播は Abs（条件 C）
+    bfr_cae_fixed_flip_xor : 1 項損失，代数的 XOR（条件 D）
+    （条件 A は bfr_cae_fixed：2 項損失，Abs，学習時の反転マスクは大域乱数）
 
 学習条件の既定値は参照実装 Notebook（01_train.ipynb）と同一:
     Adam(lr=1e-4)，ReduceLROnPlateau(min, factor=0.3, patience=3, 監視=検証損失)，
@@ -42,7 +47,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".ai", "ai-dev-kit", "src"))
 from data import PROJECT_ROOT, load_dataloader  # noqa: E402
 from machine_learning_utils import ResultLogger  # noqa: E402
-from model import CAE, bsc, load_model  # noqa: E402
+from model import CAE, flip_bits, load_model, sample_flip_mask  # noqa: E402
 
 EXPERIMENT = "ex0011_div2k_bfr_cae_div2kval"
 PROTOCOL = "div2k_official_val"
@@ -51,7 +56,14 @@ METHODS = {
     "cae": {"objective": "clean", "ber_sampling": "fixed"},
     "bfr_cae_fixed": {"objective": "average", "ber_sampling": "fixed"},
     "bfr_cae_uniform": {"objective": "average", "ber_sampling": "uniform"},
+    "bfr_cae_fixed_xor": {"objective": "average", "ber_sampling": "fixed", "bsc_grad": "xor",
+                          "train_mask_rng": "dedicated"},
+    "bfr_cae_fixed_flip": {"objective": "flip", "ber_sampling": "fixed", "bsc_grad": "abs",
+                           "train_mask_rng": "dedicated"},
+    "bfr_cae_fixed_flip_xor": {"objective": "flip", "ber_sampling": "fixed", "bsc_grad": "xor",
+                               "train_mask_rng": "dedicated"},
 }
+TRAIN_MASK_SEED_OFFSET = 7_919  # 学習用反転マスク生成器のシード = seed * 1_000_003 + TRAIN_MASK_SEED_OFFSET
 
 # ===== 探索空間と seed（CLI / --config で上書き可能）=====
 # order_001: 既定値は参照実装の ex007（bpp=2，train_ber_max=0.1）相当．
@@ -83,6 +95,7 @@ DEFAULTS = {
 
 LOG_KEYS = ["loss", "mse_clean", "mse_flip", "psnr_clean", "psnr_flip", "mse_hat_tilde", "ber"]
 GRAD_KEYS = ["grad_norm_encoder", "grad_norm_decoder"]
+FP_KEYS = ["fp_data", "fp_mask_ones"]  # 手法間の対応確認用（エポック内の入力画素値の総和，反転ビット数の総和）
 
 
 def psnr_from_mse(mse):
@@ -114,10 +127,13 @@ def loss_func(outputs, teacher_signals, objective):
     Args:
         outputs (dict[str, torch.Tensor]): "x_hat"（クリーン復元，(B,3,H,W)）と "x_tilde"（反転後復元，(B,3,H,W) または None）．
         teacher_signals (torch.Tensor): 原画像 x．形状 (B, 3, H, W)．
-        objective (str): "clean"（MSE(x,x_hat)）または "average"（(MSE(x,x_hat)+MSE(x,x_tilde))/2）．
+        objective (str): "clean"（MSE(x,x_hat)），"average"（(MSE(x,x_hat)+MSE(x,x_tilde))/2），
+            または "flip"（MSE(x,x_tilde)）．
     Returns:
         torch.Tensor: スカラーの損失（全画素平均．画像サイズが揃うためデータあたり平均と一致する）．
     """
+    if objective == "flip":
+        return F.mse_loss(outputs["x_tilde"], teacher_signals)
     loss_clean = F.mse_loss(outputs["x_hat"], teacher_signals)
     if objective == "clean":
         return loss_clean
@@ -159,11 +175,12 @@ def _grad_norm(module):
 
 
 def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean", ber=0.0,
-              grad_clip=1.0, generator=None):
+              grad_clip=1.0, generator=None, bsc_grad="abs"):
     """1 ミニバッチを学習または検証する．
 
-    BFR-CAE（objective="average"）では反転経路 x_tilde = D(BSC(z_hat)) を勾配付きで計算する．
+    BFR-CAE（objective="average" / "flip"）では反転経路 x_tilde = D(BSC(z_hat)) を勾配付きで計算する．
     CAE（objective="clean"）では反転経路を記録用に勾配なしで計算する．
+    目的関数によらず，クリーン経路と反転経路の両方の指標を返す．
 
     Args:
         model (CAE): モデル．
@@ -174,20 +191,24 @@ def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean",
         ber (float): このミニバッチで用いる BER．
         grad_clip (float): 勾配クリップの最大ノルム．
         generator (torch.Generator | None): 反転マスクの乱数生成器．None なら大域乱数．
+        bsc_grad (str): BSC の逆伝播の方式（"abs" または "xor"）．
     Returns:
-        dict[str, float]: loss，各指標，ber，（学習時のみ）クリップ前の勾配ノルム．
+        dict[str, float]: loss，各指標，ber，fp_mask_ones（反転ビット数），（学習時のみ）クリップ前の勾配ノルム．
     """
     with torch.set_grad_enabled(optimizer is not None):
         x_hat, _, z_hat = model(inputs)
-        flip_grad = optimizer is not None and objective == "average"
+        flip_grad = optimizer is not None and objective in ("average", "flip")
         with torch.set_grad_enabled(flip_grad):
-            x_tilde = model.decode(bsc(z_hat if flip_grad else z_hat.detach(), ber, generator))
+            z_in = z_hat if flip_grad else z_hat.detach()
+            mask = sample_flip_mask(z_in, ber, generator) if ber > 0 else None  # bsc と同じ乱数消費
+            x_tilde = model.decode(flip_bits(z_in, mask, bsc_grad) if mask is not None else z_in)
         outputs = {"x_hat": x_hat, "x_tilde": x_tilde}
         loss = loss_func(outputs, teacher_signals, objective)
     if not torch.isfinite(loss):
         raise RuntimeError(f"損失が有限でない: {loss.item()}")
 
-    result = {"loss": loss.item(), "ber": float(ber)}
+    result = {"loss": loss.item(), "ber": float(ber),
+              "fp_mask_ones": float(mask.sum().item()) if mask is not None else 0.0}
     if optimizer is not None:
         optimizer.zero_grad()
         loss.backward()
@@ -215,10 +236,12 @@ def _batch_ber(hp, training, ber_rng):
     return float(hp["train_ber_max"])
 
 
-def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None):
+def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None, mask_gen=None):
     """データローダの全データを学習または検証する．
 
     検証時は val_mask_seed で初期化した乱数生成器を毎回用いるため，全エポック・全モデルで同じ反転マスク列となる．
+    学習時は mask_gen（None なら大域乱数）から反転マスクを生成する．
+    fp_* の値はデータあたりの平均ではなくエポック内の総和を返す（手法間の対応確認用）．
 
     Args:
         model (CAE): モデル．
@@ -226,59 +249,91 @@ def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None):
         optimizer (torch.optim.Optimizer | None): None なら検証．
         hp (dict): ハイパーパラメータ（objective, ber_sampling, train_ber_max, grad_clip, val_mask_seed）．
         ber_rng (np.random.Generator | None): 学習時の BER 一様抽出用乱数生成器．
+        mask_gen (torch.Generator | None): 学習時の反転マスクの乱数生成器．
     Returns:
-        dict[str, float]: 1 データあたりの平均値．
+        dict[str, float]: 1 データあたりの平均値（fp_* は総和）．
     """
     device = next(model.parameters()).device
     training = optimizer is not None
     model.train(training)
-    generator = None if training else torch.Generator(device=device).manual_seed(hp["val_mask_seed"])
-    totals, count = {}, 0
+    generator = mask_gen if training else torch.Generator(device=device).manual_seed(hp["val_mask_seed"])
+    totals, count = {"fp_data": 0.0}, 0
     bar = tqdm(dataloader, leave=False, desc="train" if training else "val")
     for x in bar:
         x = x.to(device, non_blocking=True)
         ber = _batch_ber(hp, training, ber_rng)
-        values = iteration(model, x, x, optimizer, hp["objective"], ber, hp["grad_clip"], generator)
+        values = iteration(model, x, x, optimizer, hp["objective"], ber, hp["grad_clip"], generator,
+                           hp.get("bsc_grad", "abs"))
+        values["fp_data"] = x.double().sum().item()
         n = x.size(0)
         for k, v in values.items():
-            totals[k] = totals.get(k, 0.0) + v * n
+            totals[k] = totals.get(k, 0.0) + (v if k in FP_KEYS else v * n)
         count += n
         bar.set_postfix(loss=totals["loss"] / count, psnr=totals["psnr_clean"] / count)
-    return {k: v / count for k, v in totals.items()}
+    return {k: (v if k in FP_KEYS else v / count) for k, v in totals.items()}
 
 
-def _rng_state(train_loader, ber_rng):
+def _rng_state(train_loader, ber_rng, mask_gen=None):
     """学習の再開に必要な乱数状態を収集する．"""
-    return {
+    state = {
         "torch": torch.get_rng_state(),
         "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
         "loader": train_loader.generator.get_state(),
         "ber": ber_rng.bit_generator.state,
     }
+    if mask_gen is not None:
+        state["train_mask"] = mask_gen.get_state()
+    return state
 
 
-def _restore_rng(state, train_loader, ber_rng):
+def _restore_rng(state, train_loader, ber_rng, mask_gen=None):
     """_rng_state で保存した乱数状態を復元する．"""
     torch.set_rng_state(state["torch"])
     if state["cuda"]:
         torch.cuda.set_rng_state_all(state["cuda"])
     train_loader.generator.set_state(state["loader"])
     ber_rng.bit_generator.state = state["ber"]
+    if mask_gen is not None:
+        mask_gen.set_state(state["train_mask"])
 
 
-def _log_names():
+def _make_mask_gen(hp, seed, device):
+    """学習用の反転マスク生成器を返す（train_mask_rng="dedicated" のときのみ．それ以外は None = 大域乱数）．
+
+    Args:
+        hp (dict): ハイパーパラメータ．
+        seed (int): 乱数シード．
+        device (str): デバイス．
+    Returns:
+        torch.Generator | None: 反転マスクの乱数生成器．
+    """
+    if hp.get("train_mask_rng", "global") != "dedicated":
+        return None
+    return torch.Generator(device=device).manual_seed(seed * 1_000_003 + TRAIN_MASK_SEED_OFFSET)
+
+
+def _with_fp(hp):
+    """手法間の対応確認用の指標をログに含めるか（専用マスク生成器を使う手法のみ）．"""
+    return hp.get("train_mask_rng", "global") == "dedicated"
+
+
+def _log_names(hp=None):
     """ResultLogger に登録する指標名の一覧を返す．"""
     names = ["epoch", "lr", "time_sec"]
     names += [f"train_{k}" for k in LOG_KEYS + GRAD_KEYS]
     names += [f"val_{k}" for k in LOG_KEYS]
+    if hp is not None and _with_fp(hp):
+        names += [f"train_{k}" for k in FP_KEYS]
     return names
 
 
-def _log_row(ep, lr, elapsed, train_res, val_res):
+def _log_row(ep, lr, elapsed, train_res, val_res, hp=None):
     """1 エポック分の記録値を _log_names の順に並べる．"""
     row = [ep, lr, elapsed]
     row += [train_res.get(k) for k in LOG_KEYS + GRAD_KEYS]
     row += [val_res.get(k) for k in LOG_KEYS]
+    if hp is not None and _with_fp(hp):
+        row += [train_res.get(k) for k in FP_KEYS]
     return row
 
 
@@ -399,6 +454,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
     model.to(device)
     optimizer, scheduler = _make_optimizer(model, hp)
     ber_rng = np.random.default_rng(seed)
+    mask_gen = _make_mask_gen(hp, seed, device)
     history = _run_history(target_dir / "config.json")
     history.append({"requested_epochs": epochs, "resumed_from_epoch": resumed_from, "git": git_info(),
                     "started_at": time.strftime("%Y-%m-%d %H:%M:%S")})
@@ -414,36 +470,36 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
         model.load_state_dict(ckpt["model"])
         optimizer.load_state_dict(ckpt["optimizer"])
         scheduler.load_state_dict(ckpt["scheduler"])
-        _restore_rng(ckpt["rng"], train_loader, ber_rng)
+        _restore_rng(ckpt["rng"], train_loader, ber_rng, mask_gen)
         start, best = ckpt["epoch"] + 1, {"loss": ckpt["best_val_loss"], "epoch": ckpt["best_epoch"]}
         logger = ResultLogger(str(log_path))
         logger.history = {k: v[:start] for k, v in logger.history.items()}
         print(f"[resume] epoch {ckpt['epoch']} から再開: {target_dir}")
     else:
         logger = ResultLogger()
-        logger.set_names(*_log_names())
+        logger.set_names(*_log_names(hp))
         with torch.no_grad():
             train_res = epoch(model, train_loader, None, hp)
             val_res = epoch(model, val_loader, None, hp)
-        logger(*_log_row(0, hp["lr"], 0.0, train_res, val_res))
+        logger(*_log_row(0, hp["lr"], 0.0, train_res, val_res, hp))
         start, best = 1, {"loss": val_res["loss"], "epoch": 0}
         torch.save(model.state_dict(), target_dir / "best_model.pth")
 
     for ep in range(start, epochs + 1):
         t0 = time.time()
-        train_res = epoch(model, train_loader, optimizer, hp, ber_rng)
+        train_res = epoch(model, train_loader, optimizer, hp, ber_rng, mask_gen)
         with torch.no_grad():
             val_res = epoch(model, val_loader, None, hp)
         lr = optimizer.param_groups[0]["lr"]
         scheduler.step(val_res["loss"])
-        logger(*_log_row(ep, lr, time.time() - t0, train_res, val_res))
+        logger(*_log_row(ep, lr, time.time() - t0, train_res, val_res, hp))
         print(f"epoch {ep:03d} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
               f"val PSNR clean {val_res['psnr_clean']:.2f} flip {val_res['psnr_flip']:.2f} | lr {lr:.2e}")
         if val_res["loss"] < best["loss"]:  # best の選択は DIV2K Validation の損失のみに基づく
             best = {"loss": val_res["loss"], "epoch": ep}
             torch.save(model.state_dict(), target_dir / "best_model.pth")
         _save_checkpoint(ckpt_path, model, optimizer, scheduler, ep, best,
-                         _rng_state(train_loader, ber_rng))
+                         _rng_state(train_loader, ber_rng, mask_gen))
         if ep in save_epochs:
             shutil.copyfile(ckpt_path, target_dir / f"checkpoint_epoch{ep:03d}.pth")
         logger.save(str(log_path))

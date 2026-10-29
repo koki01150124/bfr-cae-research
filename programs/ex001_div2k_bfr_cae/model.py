@@ -80,36 +80,46 @@ def sample_flip_mask(z_hat, p, generator=None):
     return torch.bernoulli(torch.full_like(z_hat, p), generator=generator)
 
 
-def flip_bits(z_hat, mask):
-    """反転マスクに従ってビットを反転する（z_tilde = |z_hat - m|）．
+BSC_GRAD_MODES = ("abs", "xor")
 
-    参照実装と同じく torch.abs を用いるため，自動微分の勾配は sign(z_hat - m) となる．
-    すなわち (z_hat, m) = (0,0),(1,1) で 0，(1,0) で +1，(0,1) で -1 である．
+
+def flip_bits(z_hat, mask, mode="abs"):
+    """反転マスクに従ってビットを反転する．二値入力に対する順伝播は両方式で同一であり，逆伝播のみ異なる．
+
+    mode="abs"（既定，参照実装と同じ）: z_tilde = |z_hat - m|．勾配 dz_tilde/dz_hat = sign(z_hat - m)．
+    mode="xor"（代数的 XOR）         : z_tilde = z_hat (1 - m) + (1 - z_hat) m．勾配 = 1 - 2m．
+    (z_hat, m) = (0,0), (0,1), (1,0), (1,1) の順に，勾配は abs で [0, -1, +1, 0]，xor で [+1, -1, +1, -1] となる．
 
     Args:
         z_hat (torch.Tensor): 二値潜在．形状 (B, C, h, w)．
         mask (torch.Tensor): 反転マスク．形状 (B, C, h, w)，値は 0 または 1．
+        mode (str): "abs" または "xor"．
     Returns:
         torch.Tensor: 反転後の潜在 z_tilde．形状 (B, C, h, w)．
     """
-    return torch.abs(z_hat - mask)
+    if mode == "abs":
+        return torch.abs(z_hat - mask)
+    if mode == "xor":
+        return z_hat * (1 - mask) + (1 - z_hat) * mask
+    raise ValueError(f"未知の BSC 勾配方式: {mode}")
 
 
-def bsc(z_hat, p, generator=None):
+def bsc(z_hat, p, generator=None, mode="abs"):
     """二元対称通信路（Binary Symmetric Channel，BSC）．
 
-    参照実装と同じく p <= 0 の場合は入力テンソルをそのまま返す（勾配も恒等）．
+    参照実装と同じく p <= 0 の場合は入力テンソルをそのまま返す（勾配も恒等，乱数も消費しない）．
 
     Args:
         z_hat (torch.Tensor): 二値潜在．形状 (B, C, h, w)．
         p (float): ビット反転確率（BER）．
         generator (torch.Generator | None): 乱数生成器．
+        mode (str): 逆伝播の方式（"abs" または "xor"，flip_bits を参照）．
     Returns:
         torch.Tensor: 反転後の潜在 z_tilde．形状 (B, C, h, w)．
     """
     if p <= 0.0:
         return z_hat
-    return flip_bits(z_hat, sample_flip_mask(z_hat, p, generator))
+    return flip_bits(z_hat, sample_flip_mask(z_hat, p, generator), mode)
 
 
 class _Residual(nn.Module):

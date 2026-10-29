@@ -20,6 +20,7 @@
 ├── datasets/raw/                   # DIV2K_train_HR/（800 枚），DIV2K_valid_HR/（100 枚），kodak/（24 枚）（Git 管理外）
 ├── datasets/download/              # 公式配布元から取得した zip（Git 管理外）
 ├── outputs/ex0011_div2k_bfr_cae_div2kval/  # 新プロトコル（検証 = DIV2K 公式 Validation）の結果（Git 管理外）
+├── outputs/ex0012_div2k_bfr_cae_obj_bsc/   # order_005 の目的関数 x BSC 勾配方式の比較（条件 B / C / D）とコードのスナップショット
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -66,6 +67,13 @@ bpp は $`C (H/8)(W/8) / (HW) = C/64`$ である．
 | `cae` | $`{\rm MSE}({\mathbf X}, \hat{\mathbf X})`$ | （記録用のみ $`p_{\max}`$） |
 | `bfr_cae_fixed` | $`({\rm MSE}({\mathbf X}, \hat{\mathbf X}) + {\rm MSE}({\mathbf X}, \tilde{\mathbf X}))/2`$ | 常に $`p_{\max}`$ |
 | `bfr_cae_uniform` | 同上 | バッチごとに $`U[0, p_{\max}]`$ |
+| `bfr_cae_fixed_xor` | 2 項（同上），BSC の逆伝播は代数的 XOR | 常に $`p_{\max}`$（専用の乱数生成器） |
+| `bfr_cae_fixed_flip` | $`{\rm MSE}({\mathbf X}, \tilde{\mathbf X})`$（1 項），BSC の逆伝播は Abs | 常に $`p_{\max}`$（専用の乱数生成器） |
+| `bfr_cae_fixed_flip_xor` | 1 項，代数的 XOR | 常に $`p_{\max}`$（専用の乱数生成器） |
+
+BSC の順伝播は両方式で同一である（$`\tilde{\mathbf Z} = |\hat{\mathbf Z} - {\mathbf M}|`$ と $`\hat{\mathbf Z} \odot (1 - {\mathbf M}) + (1 - \hat{\mathbf Z}) \odot {\mathbf M}`$）．
+逆伝播は，Abs が $`{\rm sign}(\hat z - m)`$，代数的 XOR が $`1 - 2m`$ である．
+`train_mask_rng="dedicated"` の手法は，学習時の反転マスクを `seed * 1_000_003 + 7919` で初期化した専用の乱数生成器から生成し，同一 seed の手法間でデータとマスクの系列が一致する（ログの `train_fp_data` と `train_fp_mask_ones` で確認できる）．
 
 既定の学習条件は参照実装 Notebook と同一である（Adam，学習率 $`10^{-4}`$，ReduceLROnPlateau（factor 0.3，patience 3，監視は検証損失），勾配クリップ 1.0，バッチ 32，パッチ 128，50 エポック，検証 BER $`= p_{\max}`$）．
 
@@ -118,6 +126,10 @@ uv pip install --python .venv_pytorch/bin/python -r requirements_pytorch.txt --i
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --config outputs/ex0011_div2k_bfr_cae_div2kval/order004_config.json --save-epochs 75 100 --parallel 3
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate.py --run-dir RUN_DIR --which epoch --epoch 75
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate.py --run-dir RUN_DIR --which best --out-name eval_kodak_best_order004.json
+
+# order_005 の新規 3 条件（seed ごとに 3 条件を並列）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --config outputs/ex0012_div2k_bfr_cae_obj_bsc/order005_config.json \
+    --output-root outputs/ex0012_div2k_bfr_cae_obj_bsc --seeds 0 --save-epochs 50 75 100 --parallel 3
 
 # 代表画像の比較図
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR
