@@ -92,22 +92,27 @@ def main(argv=None):
     p.add_argument("--images", nargs="*", type=int, help="表示する画像 index（省略時は自動選定）")
     p.add_argument("--kodak-dir", type=str, default=str(KODAK_DIR))
     p.add_argument("--out-dir", type=str, required=True)
+    p.add_argument("--checkpoint-name", type=str, default="last_checkpoint.pth", help="run ディレクトリ内の重みファイル名")
+    p.add_argument("--eval-name", type=str, default="eval_kodak_last.json", help="同じ重みの評価結果 JSON の名前")
     a = p.parse_args(argv)
 
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     runs = [Path(r) for r in a.run_dirs]
-    evals = [json.load(open(r / "eval_kodak_last.json")) for r in runs]
+    evals = [json.load(open(r / a.eval_name)) for r in runs]
+    assert all(Path(e["checkpoint"]["path"]).name == a.checkpoint_name for e in evals), "評価 JSON と重みが対応しない"
     mask_seed = evals[0]["mask_seed"]
     assert all(e["mask_seed"] == mask_seed for e in evals), "手法間で mask_seed が異なる"
     sel = select_images(evals, a.ber)
     indices = a.images if a.images else [sel["typical"], sel["worst"]]
     dataset = kodak_dataset(a.kodak_dir)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    models = [load_model(CAE, r / "last_checkpoint.pth", latent_channels=e["latent_channels"]).to(device).eval()
+    models = [load_model(CAE, r / a.checkpoint_name, latent_channels=e["latent_channels"]).to(device).eval()
               for r, e in zip(runs, evals)]
 
+    epochs = [e["checkpoint"]["epoch"] for e in evals]
     record = {"ber": a.ber, "mask_seed": mask_seed, "runs": [str(r) for r in runs],
+              "checkpoint_name": a.checkpoint_name, "eval_name": a.eval_name, "checkpoint_epochs": epochs,
               "selection": "指定" if a.images else
               "ΔPSNR = PSNR(BER=0) − PSNR(BER=p) を手法平均し，中央値に最も近い画像（typical）と最大の画像（worst）",
               "mean_psnr_drop_per_image": sel["mean_drop"], "images": []}
@@ -136,7 +141,8 @@ def main(argv=None):
     for ax in axes.flat:
         ax.axis("off")
     seed = json.load(open(runs[0] / "config.json"))["seed"]
-    fig.suptitle(f"Kodak reconstructions (last checkpoint, seed {seed}, same flip masks across methods)", fontsize=9)
+    fig.suptitle(f"Kodak reconstructions ({a.checkpoint_name}, epoch {epochs[0]}, seed {seed}, "
+                 f"same flip masks across methods)", fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "reconstructions.png", dpi=150)
     with open(out / "selection.json", "w") as f:

@@ -156,3 +156,52 @@ def test_evaluate_records_checkpoint_and_refuses_overwrite(tmp_path, cpu_only):
 def test_train_module_has_no_kodak_reference():
     """train.py は Kodak の読み込み関数・パスを import していない．"""
     assert not hasattr(train_mod, "kodak_dataset") and not hasattr(train_mod, "KODAK_DIR")
+
+
+def test_save_epochs_and_run_history(tmp_path, cpu_only):
+    """save_epochs のチェックポイントはそのエポックの last と同一であり，再開履歴が config.json に追記される．"""
+    hp, run = _hp("bfr_cae_fixed", tmp_path), tmp_path / "run"
+    train(run, CAE, load_dataloader, 2, 4, 0, hp, save_epochs=(2,))
+    last2 = torch.load(run / "last_checkpoint.pth", weights_only=False)
+    train(run, CAE, load_dataloader, 4, 4, 0, hp, save_epochs=(3, 4))
+    for ep in (2, 3, 4):
+        ck = torch.load(run / f"checkpoint_epoch{ep:03d}.pth", weights_only=False)
+        assert ck["epoch"] == ep and set(ck) >= {"model", "optimizer", "scheduler", "rng", "best_epoch"}
+    ck2 = torch.load(run / "checkpoint_epoch002.pth", weights_only=False)
+    assert all(torch.equal(ck2["model"][k], last2["model"][k]) for k in ck2["model"])
+    ck4 = torch.load(run / "checkpoint_epoch004.pth", weights_only=False)
+    last4 = torch.load(run / "last_checkpoint.pth", weights_only=False)
+    assert all(torch.equal(ck4["model"][k], last4["model"][k]) for k in ck4["model"])
+    hist = json.load(open(run / "config.json"))["run_history"]
+    assert [(h["requested_epochs"], h["resumed_from_epoch"]) for h in hist] == [(2, None), (4, 2)]
+
+
+def test_run_history_from_legacy_config(tmp_path, cpu_only):
+    """run_history を持たない config.json（order_003 形式）は 1 件目の履歴として引き継がれる．"""
+    hp, run = _hp("cae", tmp_path), tmp_path / "run"
+    train(run, CAE, load_dataloader, 1, 4, 0, hp)
+    cfg = json.load(open(run / "config.json"))
+    cfg.pop("run_history")
+    json.dump(cfg, open(run / "config.json", "w"))
+    train(run, CAE, load_dataloader, 2, 4, 0, hp)
+    hist = json.load(open(run / "config.json"))["run_history"]
+    assert [(h["requested_epochs"], h["resumed_from_epoch"]) for h in hist] == [(1, None), (2, 1)]
+    assert hist[0]["git"] == cfg["git"]
+
+
+def test_evaluate_epoch_checkpoint(tmp_path, cpu_only):
+    """--which epoch はエポック別チェックポイントを評価し，eval_kodak_epoch{NNN}.json にエポックを記録する．"""
+    hp, run = _hp("cae", tmp_path), tmp_path / "run"
+    train(run, CAE, load_dataloader, 2, 4, 0, hp, save_epochs=(1, 2))
+    kodak = make_png_dir(tmp_path / "kodak", ["kodim01.png"], (128, 128))
+    base = ["--run-dir", str(run), "--kodak-dir", str(kodak), "--ber-list", "0", "0.1"]
+    evaluate.main(base + ["--which", "epoch", "--epoch", "1"])
+    evaluate.main(base + ["--which", "epoch", "--epoch", "2"])
+    evaluate.main(base + ["--which", "last"])
+    e1, e2, el = (json.load(open(run / n)) for n in
+                  ["eval_kodak_epoch001.json", "eval_kodak_epoch002.json", "eval_kodak_last.json"])
+    assert (e1["checkpoint"]["epoch"], e2["checkpoint"]["epoch"]) == (1, 2)
+    assert [r["psnr"] for r in e2["results"]] == [r["psnr"] for r in el["results"]]
+    assert [r["psnr"] for r in e1["results"]] != [r["psnr"] for r in e2["results"]]
+    evaluate.main(base + ["--which", "best", "--out-name", "eval_kodak_best_custom.json"])
+    assert (run / "eval_kodak_best_custom.json").exists()

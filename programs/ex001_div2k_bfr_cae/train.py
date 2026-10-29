@@ -26,6 +26,7 @@ import itertools
 import json
 import multiprocessing as mp
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -312,6 +313,23 @@ def _run_signature(hp):
     return json.loads(json.dumps(sig))
 
 
+def _run_history(cfg_path):
+    """既存の config.json から学習の実行履歴を取り出す（履歴が無い旧形式は 1 件目として復元する）．
+
+    Args:
+        cfg_path (Path): config.json のパス．
+    Returns:
+        list[dict]: 実行ごとの requested_epochs，resumed_from_epoch，git，started_at．
+    """
+    if not cfg_path.exists():
+        return []
+    old = json.load(open(cfg_path))
+    if "run_history" in old:
+        return old["run_history"]
+    return [{"requested_epochs": old.get("epochs"), "resumed_from_epoch": None, "git": old.get("git"),
+             "started_at": None}]
+
+
 def git_info():
     """実行時のコードの Git コミット識別子と，コミットされていない変更の一覧を返す．
 
@@ -346,10 +364,13 @@ def _check_protocol(target_dir, hp):
         raise RuntimeError(f"{target_dir} の既存設定と今回の設定が異なるため上書きしない．")
 
 
-def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, hp=None):
+def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, hp=None, save_epochs=()):
     """モデルを学習し，ログ・重みを target_dir に保存する．
 
     既に epochs 以上学習済みならスキップし，未満なら last_checkpoint.pth から再開する．
+    再開時は重み・Adam・ReduceLROnPlateau・乱数状態（torch，CUDA，DataLoader の generator，BER 抽出）を復元する．
+    ただし DataLoader の永続ワーカー内部の乱数状態は保存できないため，num_workers > 0 の場合，再開後のデータ拡張の
+    実現値は中断しなかった場合と異なる（同じチェックポイントからの再開は決定論的）．
 
     Args:
         target_dir (str | Path): 保存先ディレクトリ．
@@ -359,6 +380,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
         batch_size (int): ミニバッチサイズ．
         seed (int): 乱数シード．
         hp (dict): ハイパーパラメータ（METHODS の内容，latent_channels，lr，train_ber_max，data 等）．
+        save_epochs (Iterable[int]): last_checkpoint.pth と同じ内容を checkpoint_epoch{NNN}.pth として残すエポック．
     Returns:
         None
     """
@@ -366,8 +388,8 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
     target_dir.mkdir(parents=True, exist_ok=True)
     _check_protocol(target_dir, hp)
     log_path, ckpt_path = target_dir / "log.json", target_dir / "last_checkpoint.pth"
-    done = ckpt_path.exists() and torch.load(ckpt_path, weights_only=False)["epoch"] >= epochs
-    if done:
+    resumed_from = torch.load(ckpt_path, weights_only=False)["epoch"] if ckpt_path.exists() else None
+    if resumed_from is not None and resumed_from >= epochs:
         print(f"[skip] 学習済み: {target_dir}")
         return
 
@@ -377,9 +399,12 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
     model.to(device)
     optimizer, scheduler = _make_optimizer(model, hp)
     ber_rng = np.random.default_rng(seed)
+    history = _run_history(target_dir / "config.json")
+    history.append({"requested_epochs": epochs, "resumed_from_epoch": resumed_from, "git": git_info(),
+                    "started_at": time.strftime("%Y-%m-%d %H:%M:%S")})
     with open(target_dir / "config.json", "w") as f:
         json.dump({**hp, "protocol": PROTOCOL, "epochs": epochs, "batch_size": batch_size, "seed": seed,
-                   "device": device, "torch": torch.__version__, "git": git_info(),
+                   "device": device, "torch": torch.__version__, "git": git_info(), "run_history": history,
                    "data_split": {"train": _split_summary(train_loader), "valid": _split_summary(val_loader),
                                   "test": "Kodak（evaluate.py でのみ使用）"}},
                   f, indent=4, ensure_ascii=False)
@@ -419,6 +444,8 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
             torch.save(model.state_dict(), target_dir / "best_model.pth")
         _save_checkpoint(ckpt_path, model, optimizer, scheduler, ep, best,
                          _rng_state(train_loader, ber_rng))
+        if ep in save_epochs:
+            shutil.copyfile(ckpt_path, target_dir / f"checkpoint_epoch{ep:03d}.pth")
         logger.save(str(log_path))
     logger.save(str(log_path))
 
@@ -482,6 +509,7 @@ def parse_args(argv=None):
     p.add_argument("--num-workers", type=int)
     p.add_argument("--output-root", type=str, default=str(PROJECT_ROOT / "outputs" / EXPERIMENT))
     p.add_argument("--parallel", type=int, default=1, help="同時に学習する条件数（プロセス数）")
+    p.add_argument("--save-epochs", nargs="*", type=int, default=[], help="完全なチェックポイントを残すエポック")
     a = p.parse_args(argv)
 
     space, common = dict(SEARCH_SPACE), _merge(DEFAULTS, {})
@@ -499,27 +527,27 @@ def parse_args(argv=None):
                 "num_workers"]:
         if getattr(a, key) is not None:
             common["data"][key] = getattr(a, key)
-    return space, common, Path(a.output_root), a.parallel
+    return space, common, Path(a.output_root), a.parallel, tuple(a.save_epochs)
 
 
 def _run_job(job):
     """1 条件を学習する（並列実行時の子プロセスの入口）．
 
     Args:
-        job (tuple): (target_dir, epochs, batch_size, seed, hp)．
+        job (tuple): (target_dir, epochs, batch_size, seed, hp, save_epochs)．
     Returns:
         str: target_dir．
     """
-    target, epochs, batch_size, seed, hp = job
+    target, epochs, batch_size, seed, hp, save_epochs = job
     print(f"===== {hp['method']} | lc={hp['latent_channels']} (bpp={hp['bpp']:g}) | lr={hp['lr']:g} | "
           f"ber_max={hp['train_ber_max']:g} | seed={seed} =====", flush=True)
-    train(target, CAE, load_dataloader, epochs, batch_size, seed, hp)
+    train(target, CAE, load_dataloader, epochs, batch_size, seed, hp, save_epochs)
     return str(target)
 
 
 def main(argv=None):
     """探索空間の全組み合わせ x seed について学習を実行する（--parallel で複数プロセスに分配）．"""
-    space, common, root, parallel = parse_args(argv)
+    space, common, root, parallel, save_epochs = parse_args(argv)
     grid = itertools.product(space["methods"], space["latent_channels"], space["lr"],
                              space["train_ber_max"], space["seeds"])
     jobs = []
@@ -527,7 +555,7 @@ def main(argv=None):
         hp = {**common, **METHODS[method], "method": method, "latent_channels": lc, "lr": lr,
               "train_ber_max": ber_max, "bpp": lc / 64}
         target = root / method / hparam_dirname(lc, lr, ber_max, common["batch_size"]) / str(seed)
-        jobs.append((target, common["epochs"], common["batch_size"], seed, hp))
+        jobs.append((target, common["epochs"], common["batch_size"], seed, hp, save_epochs))
     if parallel <= 1:
         for job in jobs:
             _run_job(job)

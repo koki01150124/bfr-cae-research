@@ -114,26 +114,37 @@ def evaluate_checkpoint(weight_path, latent_channels, ber_list, kodak_dir=KODAK_
     return [evaluate_ber(model, dataset, p, mask_seed) for p in ber_list]
 
 
-def checkpoint_info(run_dir, which):
+def checkpoint_info(run_dir, which, epoch=None):
     """評価に使うチェックポイントのパスとエポックを返す．
 
     Args:
         run_dir (Path): train.py の出力ディレクトリ．
-        which (str): "last" または "best"．
+        which (str): "last"，"best"，または "epoch"（checkpoint_epoch{epoch:03d}.pth）．
+        epoch (int | None): which="epoch" のときのエポック．
     Returns:
         tuple[Path, dict]: 重みファイルのパス，{"which", "path", "epoch", "best_val_loss"}．
     """
     last = torch.load(run_dir / "last_checkpoint.pth", map_location="cpu", weights_only=False)
+    if which == "epoch":
+        weight = run_dir / f"checkpoint_epoch{epoch:03d}.pth"
+        ck = torch.load(weight, map_location="cpu", weights_only=False)
+        if ck["epoch"] != epoch:
+            raise ValueError(f"{weight} のエポック（{ck['epoch']}）がファイル名と一致しない")
+        return weight, {"which": "epoch", "path": str(weight), "epoch": ck["epoch"],
+                        "best_val_loss": ck.get("best_val_loss"), "best_epoch": ck.get("best_epoch")}
     weight = run_dir / ("last_checkpoint.pth" if which == "last" else "best_model.pth")
     ep = last["epoch"] if which == "last" else last.get("best_epoch")
-    return weight, {"which": which, "path": str(weight), "epoch": ep, "best_val_loss": last.get("best_val_loss")}
+    return weight, {"which": which, "path": str(weight), "epoch": ep, "best_val_loss": last.get("best_val_loss"),
+                    "trained_epochs": last["epoch"]}
 
 
 def main(argv=None):
     """CLI のエントリポイント．run-dir 内に eval_kodak_{which}.json を保存する．"""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--run-dir", type=str, required=True, help="train.py の出力ディレクトリ（config.json を含む）")
-    p.add_argument("--which", choices=["last", "best"], default="last")
+    p.add_argument("--which", choices=["last", "best", "epoch"], default="last")
+    p.add_argument("--epoch", type=int, help="--which epoch のとき評価する checkpoint_epoch{NNN}.pth のエポック")
+    p.add_argument("--out-name", type=str, help="結果ファイル名（省略時は eval_kodak_{which}.json，epoch なら eval_kodak_epoch{NNN}.json）")
     p.add_argument("--ber-list", nargs="+", type=float, default=DEFAULT_BER_LIST)
     p.add_argument("--kodak-dir", type=str, default=str(KODAK_DIR))
     p.add_argument("--kodak-limit", type=int)
@@ -142,11 +153,12 @@ def main(argv=None):
     a = p.parse_args(argv)
 
     run_dir = Path(a.run_dir)
-    out_path = run_dir / f"eval_kodak_{a.which}.json"
+    default_name = f"eval_kodak_epoch{a.epoch:03d}.json" if a.which == "epoch" else f"eval_kodak_{a.which}.json"
+    out_path = run_dir / (a.out_name or default_name)
     if out_path.exists() and not a.overwrite:
         raise FileExistsError(f"{out_path} は既に存在する．上書きする場合は --overwrite を指定すること．")
     cfg = json.load(open(run_dir / "config.json"))
-    weight, ckpt = checkpoint_info(run_dir, a.which)
+    weight, ckpt = checkpoint_info(run_dir, a.which, a.epoch)
     results = evaluate_checkpoint(weight, cfg["latent_channels"], a.ber_list, a.kodak_dir, a.kodak_limit, a.mask_seed)
     out = {
         "checkpoint": ckpt,
