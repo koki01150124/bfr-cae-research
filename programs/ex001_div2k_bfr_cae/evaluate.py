@@ -27,7 +27,7 @@ from tqdm import tqdm
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import KODAK_DIR, kodak_dataset, list_kodak  # noqa: E402
 from model import CAE, bpp_from_shapes, bsc, load_model  # noqa: E402
-from train import per_image_mse, psnr_from_mse  # noqa: E402
+from train import git_info, per_image_mse, psnr_from_mse  # noqa: E402
 
 DEFAULT_BER_LIST = [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1]
 
@@ -56,6 +56,19 @@ def image_metrics(x, x_hat, x_tilde, z_hat):
     }
 
 
+def mask_generator(device, mask_seed, ber):
+    """評価用の反転マスク乱数生成器を返す．(mask_seed, BER) が同じなら全モデルで同じマスク列となる．
+
+    Args:
+        device (torch.device | str): マスクを生成するデバイス．
+        mask_seed (int): 反転マスクの乱数シード．
+        ber (float): ビット反転確率．
+    Returns:
+        torch.Generator: 画像順にマスクを生成するための乱数生成器．
+    """
+    return torch.Generator(device=device).manual_seed(mask_seed * 1_000_003 + round(ber * 1e6))
+
+
 @torch.no_grad()
 def evaluate_ber(model, dataset, ber, mask_seed=0):
     """1 つの BER でデータセット全体を評価する．
@@ -70,9 +83,7 @@ def evaluate_ber(model, dataset, ber, mask_seed=0):
     """
     model.eval()
     device = next(model.parameters()).device
-    gen = None
-    if mask_seed is not None:
-        gen = torch.Generator(device=device).manual_seed(mask_seed * 1_000_003 + round(ber * 1e6))
+    gen = None if mask_seed is None else mask_generator(device, mask_seed, ber)
     per_image = []
     for i in tqdm(range(len(dataset)), leave=False, desc=f"BER={ber:g}"):
         x = dataset[i].unsqueeze(0).to(device)
@@ -147,6 +158,7 @@ def main(argv=None):
                  "files": [f.name for f in list_kodak(a.kodak_dir, a.kodak_limit)]},
         "mask_seed": a.mask_seed,
         "ber_list": a.ber_list,
+        "eval_git": git_info(),
         "train_config": cfg,
         "results": results,
     }

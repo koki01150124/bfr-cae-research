@@ -24,9 +24,12 @@
 import argparse
 import itertools
 import json
+import multiprocessing as mp
 import os
+import subprocess
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -309,6 +312,19 @@ def _run_signature(hp):
     return json.loads(json.dumps(sig))
 
 
+def git_info():
+    """実行時のコードの Git コミット識別子と，コミットされていない変更の一覧を返す．
+
+    Returns:
+        dict: {"commit": str | None, "dirty_files": list[str]}（programs/ と tests/ 配下の未コミット変更）．
+    """
+    def run(*args):
+        return subprocess.run(["git", "-C", str(PROJECT_ROOT), *args], capture_output=True, text=True).stdout
+    commit = run("rev-parse", "HEAD").strip() or None
+    dirty = [line[3:] for line in run("status", "--porcelain", "--", "programs", "tests").splitlines()]
+    return {"commit": commit, "dirty_files": dirty}
+
+
 def _check_protocol(target_dir, hp):
     """既存の run ディレクトリが別プロトコル・別設定の結果なら上書きを拒否する．
 
@@ -363,7 +379,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
     ber_rng = np.random.default_rng(seed)
     with open(target_dir / "config.json", "w") as f:
         json.dump({**hp, "protocol": PROTOCOL, "epochs": epochs, "batch_size": batch_size, "seed": seed,
-                   "device": device, "torch": torch.__version__,
+                   "device": device, "torch": torch.__version__, "git": git_info(),
                    "data_split": {"train": _split_summary(train_loader), "valid": _split_summary(val_loader),
                                   "test": "Kodak（evaluate.py でのみ使用）"}},
                   f, indent=4, ensure_ascii=False)
@@ -465,6 +481,7 @@ def parse_args(argv=None):
     p.add_argument("--val-limit", type=int)
     p.add_argument("--num-workers", type=int)
     p.add_argument("--output-root", type=str, default=str(PROJECT_ROOT / "outputs" / EXPERIMENT))
+    p.add_argument("--parallel", type=int, default=1, help="同時に学習する条件数（プロセス数）")
     a = p.parse_args(argv)
 
     space, common = dict(SEARCH_SPACE), _merge(DEFAULTS, {})
@@ -482,20 +499,42 @@ def parse_args(argv=None):
                 "num_workers"]:
         if getattr(a, key) is not None:
             common["data"][key] = getattr(a, key)
-    return space, common, Path(a.output_root)
+    return space, common, Path(a.output_root), a.parallel
+
+
+def _run_job(job):
+    """1 条件を学習する（並列実行時の子プロセスの入口）．
+
+    Args:
+        job (tuple): (target_dir, epochs, batch_size, seed, hp)．
+    Returns:
+        str: target_dir．
+    """
+    target, epochs, batch_size, seed, hp = job
+    print(f"===== {hp['method']} | lc={hp['latent_channels']} (bpp={hp['bpp']:g}) | lr={hp['lr']:g} | "
+          f"ber_max={hp['train_ber_max']:g} | seed={seed} =====", flush=True)
+    train(target, CAE, load_dataloader, epochs, batch_size, seed, hp)
+    return str(target)
 
 
 def main(argv=None):
-    """探索空間の全組み合わせ x seed について学習を実行する．"""
-    space, common, root = parse_args(argv)
+    """探索空間の全組み合わせ x seed について学習を実行する（--parallel で複数プロセスに分配）．"""
+    space, common, root, parallel = parse_args(argv)
     grid = itertools.product(space["methods"], space["latent_channels"], space["lr"],
                              space["train_ber_max"], space["seeds"])
+    jobs = []
     for method, lc, lr, ber_max, seed in grid:
         hp = {**common, **METHODS[method], "method": method, "latent_channels": lc, "lr": lr,
               "train_ber_max": ber_max, "bpp": lc / 64}
         target = root / method / hparam_dirname(lc, lr, ber_max, common["batch_size"]) / str(seed)
-        print(f"===== {method} | lc={lc} (bpp={lc / 64:g}) | lr={lr:g} | ber_max={ber_max:g} | seed={seed} =====")
-        train(target, CAE, load_dataloader, common["epochs"], common["batch_size"], seed, hp)
+        jobs.append((target, common["epochs"], common["batch_size"], seed, hp))
+    if parallel <= 1:
+        for job in jobs:
+            _run_job(job)
+        return
+    with ProcessPoolExecutor(max_workers=parallel, mp_context=mp.get_context("spawn")) as pool:
+        for done in pool.map(_run_job, jobs):
+            print(f"[done] {done}", flush=True)
 
 
 if __name__ == "__main__":
