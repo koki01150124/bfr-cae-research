@@ -14,15 +14,18 @@
 │   ├── evaluate.py                 # Kodak（Test）での BER スイープ評価 CLI（Kodak を読むのはここだけ）
 │   ├── show_reconstructions.py     # 代表 Kodak 画像の入力・BER=0・BER=p の復元を手法間で並べる（評価と同一マスク）
 │   ├── check_matched_runs.py       # order_006 の全 run の BER の適用・2 手法の乱数系列の対応・設定・評価ファイルの検査
+│   ├── prepare_continuation.py     # order_007：100 エポックの run を ex0014 へ複製（元は変更しない，100 エポック時点の保存用ファイルを残す）
+│   ├── check_continued_runs.py     # order_007：継続学習の再開・ログの引き継ぎ・評価条件・複製元の不変性の検査
 │   ├── check_data.py               # Train / Validation / Test の枚数・名前・SHA-256・重複・公式 zip との照合
 │   └── compare_reference.py        # 参照実装との数値比較（読み取り専用で import）
-├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py）
+├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py，test_continuation.py）
 ├── visualize_result.ipynb          # outputs/ を走査して seed 平均 ± 標準偏差を描画
 ├── datasets/raw/                   # DIV2K_train_HR/（800 枚），DIV2K_valid_HR/（100 枚），kodak/（24 枚）（Git 管理外）
 ├── datasets/download/              # 公式配布元から取得した zip（Git 管理外）
 ├── outputs/ex0011_div2k_bfr_cae_div2kval/  # 新プロトコル（検証 = DIV2K 公式 Validation）の結果（Git 管理外）
 ├── outputs/ex0012_div2k_bfr_cae_obj_bsc/   # order_005 の目的関数 x BSC 勾配方式の比較（条件 B / C / D）とコードのスナップショット
 ├── outputs/ex0013_div2k_bfr_cae_ber_matched/  # order_006 の Train/Test BER 一致条件（Train BER 0.01〜0.09，2 項 / 1 項 XOR）
+├── outputs/ex0014_div2k_bfr_cae_ep200/        # order_007 の 200 エポックへの継続学習（Train BER 0.01〜0.10 x 2 手法 x 3 seed）
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -138,6 +141,12 @@ outputs/ex0013_div2k_bfr_cae_ber_matched/run_order006.sh     # train.py --config
 outputs/ex0013_div2k_bfr_cae_ber_matched/eval_order006.sh    # evaluate.py --which last / best（eval_kodak_epoch100.json，eval_kodak_best_ep100.json）
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/check_matched_runs.py   # 60 run（Train BER 0.1 は order_005 の B / D）の検査
 
+# order_007 の継続学習（100 → 200 エポック）．複製 → 学習（並列数 3，150 / 200 のチェックポイントを保存）→ 評価 → 検査
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/prepare_continuation.py   # 複製済みの run は照合のみ（再実行してよい）
+outputs/ex0014_div2k_bfr_cae_ep200/run_order007.sh    # train.py --config order007_config.json --train-ber-max {b} --parallel 3 --save-epochs 150 200
+outputs/ex0014_div2k_bfr_cae_ep200/eval_order007.sh   # evaluate.py --which epoch --epoch 100 / 150 / 200，--which best（eval_kodak_best_ep200.json）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/check_continued_runs.py
+
 # 代表画像の比較図
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR
 
@@ -173,6 +182,14 @@ outputs/ex0013_div2k_bfr_cae_ber_matched/{method}/lc128_lr0.0001_ber{p}_bs32/{se
 outputs/ex0013_div2k_bfr_cae_ber_matched/matched_runs_check.json  # check_matched_runs.py の出力
 outputs/ex0013_div2k_bfr_cae_ber_matched/code_snapshot/           # 学習開始時のコミット，未コミット状態，SHA-256，ライブラリ版
 outputs/ex0013_div2k_bfr_cae_ber_matched/figures/order006_matched_ber_ep100/  # 一致 BER の主図，Train BER 別スイープ，ヒートマップ，seed 対応差，収束の表
+outputs/ex0014_div2k_bfr_cae_ep200/{method}/lc128_lr0.0001_ber{p}_bs32/{seed}/   # order_007（p = 0.01〜0.1，200 エポック）
+    seeded_from.json                     # 複製元の run と，複製時の各ファイルの SHA-256
+    checkpoint_epoch{100,150,200}.pth    # 100 は複製した 100 エポック時点，150 / 200 は継続学習で保存
+    best_model_ep100.pth，log_ep100.json，config_ep100.json   # 100 エポック時点の保存用（継続学習で上書きしない）
+    eval_kodak_epoch{100,150,200}.json，eval_kodak_best_ep200.json   # Kodak 評価（mask_seed 0，Test BER 0.00〜0.10）
+outputs/ex0014_div2k_bfr_cae_ep200/source_sha256_before_order007.txt   # 継続前の ex0012 / ex0013 の全ファイルの SHA-256
+outputs/ex0014_div2k_bfr_cae_ep200/continued_runs_check.json           # check_continued_runs.py の出力
+outputs/ex0014_div2k_bfr_cae_ep200/figures/order007_ep200/             # 100 / 150 / 200 エポックの比較図と表（EPOCH_COMPARE 指定時）
 ```
 
 ## 文書・設定ファイルと Git 管理
@@ -189,3 +206,4 @@ DataLoader の `num_workers` は，データ拡張（RandomCrop と反転）の�
 `num_workers` は run の同一性の判定（`_run_signature`）には含めていないため，比較する run 間では同じ値（既定 8）を用いる．
 また，永続ワーカー内部の乱数状態はチェックポイントに保存されないため，`num_workers > 0` で途中から再開した場合，再開後のデータ拡張の実現値は中断しなかった場合と異なる（同じチェックポイントからの再開は決定論的である）．
 `outputs/ex0011_div2k_bfr_cae_div2kval/snapshots/order003_epoch050/` は order_004 で継続する前の 50 エポック時点の状態（読み取り専用）であり，各 run ディレクトリの `eval_kodak_last.json` と `eval_kodak_best.json` は order_003 時点（50 エポック以前）の評価である．
+`outputs/ex0014_div2k_bfr_cae_ep200/` の run は `ex0012`，`ex0013` の 100 エポックの run の複製から継続したものであり，元の run は変更していない．100 エポック時点の評価（`eval_kodak_epoch100.json`）は複製したチェックポイントを再評価したもので，元の評価と一致することを `check_continued_runs.py` で確認する．
