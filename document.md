@@ -195,6 +195,8 @@ outputs/ex0014_div2k_bfr_cae_ep200/figures/order007_ep200/             # 100 / 1
 ## 文書・設定ファイルと Git 管理
 
 - 作業報告は `.reports/report_{n:03}.md`，作業指示は `.orders/order_{n:03}.md` に保存する．
+- `.reports/report_008.md` は追加技術（Residual Block，ビット反転感度正則化，誤り局所化正則化，潜在コンテキスト復号，誤り耐性型 VQ）の先行研究調査と実験計画であり，実装・学習は伴わない．
+- `.reports/report_009.md` は改良候補 α の広範な探索（14 候補の比較，先行研究との対応，優先順位付きの 8 案，学習を伴わない予備実験 P1〜P3 の提案）であり，実装・学習は伴わない．
 - `datasets/`，`outputs/`，`.venv_*/`，`tokens.json` は `.gitignore` で除外している．
 - `tokens.json`（Gemini API キー）は `.ai/ai-agent/` の実行に必要であるが，現時点では存在しない．
 - 参照実装 `../autoencoder/` は読み取り専用で扱い，変更しない．
