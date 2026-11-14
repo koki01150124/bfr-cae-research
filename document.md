@@ -16,9 +16,14 @@
 │   ├── check_matched_runs.py       # order_006 の全 run の BER の適用・2 手法の乱数系列の対応・設定・評価ファイルの検査
 │   ├── prepare_continuation.py     # order_007：100 エポックの run を ex0014 へ複製（元は変更しない，100 エポック時点の保存用ファイルを残す）
 │   ├── check_continued_runs.py     # order_007：継続学習の再開・ログの引き継ぎ・評価条件・複製元の不変性の検査
+│   ├── probe_common.py             # order_010：予備実験の共通部品（対象モデル，DIV2K の分割，評価マスク，ビット単位の検出指標）
+│   ├── probe_reencode.py           # order_010 P1：再符号化の不一致による反転ビットの推定と簡易補正（学習なし）
+│   ├── flip_detector.py            # order_010 P2：B0 を固定した小規模な反転検出 CNN の学習と評価
+│   ├── probe_single_flip.py        # order_010 P3：1 ビット反転の誤差の空間的な広がりとチャネル別の感度
+│   ├── evaluate_valid.py           # order_011 以降：DIV2K Validation での BER スイープ評価と代表画像の保存（Kodak は読まない）
 │   ├── check_data.py               # Train / Validation / Test の枚数・名前・SHA-256・重複・公式 zip との照合
 │   └── compare_reference.py        # 参照実装との数値比較（読み取り専用で import）
-├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py，test_continuation.py）
+├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py，test_continuation.py，test_probe.py，test_c9.py）
 ├── visualize_result.ipynb          # outputs/ を走査して seed 平均 ± 標準偏差を描画
 ├── datasets/raw/                   # DIV2K_train_HR/（800 枚），DIV2K_valid_HR/（100 枚），kodak/（24 枚）（Git 管理外）
 ├── datasets/download/              # 公式配布元から取得した zip（Git 管理外）
@@ -26,6 +31,8 @@
 ├── outputs/ex0012_div2k_bfr_cae_obj_bsc/   # order_005 の目的関数 x BSC 勾配方式の比較（条件 B / C / D）とコードのスナップショット
 ├── outputs/ex0013_div2k_bfr_cae_ber_matched/  # order_006 の Train/Test BER 一致条件（Train BER 0.01〜0.09，2 項 / 1 項 XOR）
 ├── outputs/ex0014_div2k_bfr_cae_ep200/        # order_007 の 200 エポックへの継続学習（Train BER 0.01〜0.10 x 2 手法 x 3 seed）
+├── outputs/ex0015_div2k_bfr_cae_probe/        # order_010 の予備実験 P1〜P3（B0 の 200 エポックのモデルを読み取りのみで使用）
+├── outputs/ex0016_div2k_bfr_cae_c9/           # order_011 の C9（自己蒸留）と C13（2 項損失の重み）の比較（B0 を同条件で再学習）
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -147,6 +154,18 @@ outputs/ex0014_div2k_bfr_cae_ep200/run_order007.sh    # train.py --config order0
 outputs/ex0014_div2k_bfr_cae_ep200/eval_order007.sh   # evaluate.py --which epoch --epoch 100 / 150 / 200，--which best（eval_kodak_best_ep200.json）
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/check_continued_runs.py
 
+# order_010 の予備実験（DIV2K Validation で評価．Kodak は用いない．結果が存在する条件はスキップ）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/probe_reencode.py      # P1（B0 の Train BER 0.05 / 0.10 x seed 0〜2）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/flip_detector.py --parallel 2   # P2（幅 64）．--width 128 --seeds 0 で補助
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/probe_single_flip.py   # P3（B0 と参照の CAE）
+outputs/ex0015_div2k_bfr_cae_probe/run_order010.sh   # P2 と P3 の一括実行（P3 は P1 の終了後）
+
+# order_011 の C9 / C13（条件は train.py の PRESETS．出力は outputs/ex0016_div2k_bfr_cae_c9/）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --preset order011_screening --parallel 3 --save-epochs 100          # スクリーニング（seed 0，100 エポック）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --preset order011_screening_lam0.003 --parallel 2 --save-epochs 100 # λ = 0.003 の追加
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/train.py --preset order011_main --parallel 3 --save-epochs 100 200            # 本実験（seed 0〜2，200 エポック．seed 0 は再開）
+.venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate_valid.py --root outputs/ex0016_div2k_bfr_cae_c9 --epoch 200 --parallel 3   # 評価済みの run はスキップ
+
 # 代表画像の比較図
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR
 
@@ -190,6 +209,17 @@ outputs/ex0014_div2k_bfr_cae_ep200/{method}/lc128_lr0.0001_ber{p}_bs32/{seed}/  
 outputs/ex0014_div2k_bfr_cae_ep200/source_sha256_before_order007.txt   # 継続前の ex0012 / ex0013 の全ファイルの SHA-256
 outputs/ex0014_div2k_bfr_cae_ep200/continued_runs_check.json           # check_continued_runs.py の出力
 outputs/ex0014_div2k_bfr_cae_ep200/figures/order007_ep200/             # 100 / 150 / 200 エポックの比較図と表（EPOCH_COMPARE 指定時）
+outputs/ex0015_div2k_bfr_cae_probe/p1_reencode/{b0_ber0.05,b0_ber0.1}/{seed}/   # result.json（検出指標，補正の軌跡，holdout の閾値），hist.npz，example.npz
+outputs/ex0015_div2k_bfr_cae_probe/p2_detector/{b0_ber0.05,b0_ber0.1}_w{64,128}/{seed}/   # config.json，log.json，last_checkpoint.pth，best_model.pth，eval_div2k_valid.json
+outputs/ex0015_div2k_bfr_cae_probe/p3_single_flip/{b0_ber0.05,b0_ber0.1,cae_ber0}/{seed}/   # result.json，per_flip.npz，examples.npz
+outputs/ex0015_div2k_bfr_cae_probe/figures/order010_probe/   # 予備実験の図と表（visualize_result.ipynb の PROBE の設定）
+outputs/ex0016_div2k_bfr_cae_c9/{method}/lc128_lr0.0001_ber{p}_bs32[_lam{λ}|_w{w}]/{seed}/   # order_011（method = bfr_cae_fixed_xor（B0），bfr_cae_c9，bfr_cae_c13）
+    checkpoint_epoch{100,200}.pth                      # 100 / 200 エポック時点の完全なチェックポイント（スクリーニングのみの条件は 100 のみ）
+    eval_div2k_valid_epoch{100,200}.json               # evaluate_valid.py の結果（mask_seed 0，Test BER 0〜0.10，DIV2K Validation 100 枚）
+    recon_div2k_valid_epoch{100,200}.npz               # 代表画像（0801，0826，0851，0876）の中央 256 四方の復元（BER 0 / 0.05 / 0.1）
+outputs/ex0016_div2k_bfr_cae_c9/code_snapshot/          # 基準コミット，差分，SHA-256，損失スケールの測定と発散の診断のスクリプト
+outputs/ex0016_div2k_bfr_cae_c9/loss_scale_measurement.json，divergence_diagnosis2.txt   # λ の決定と発散の原因の切り分け
+outputs/ex0016_div2k_bfr_cae_c9/figures/{order011_screening_ep100,order011_main_ep100,order011_main_ep200}/   # 学習曲線，BER スイープ，B0 との差，代表画像，要約表（visualize_result.ipynb の C9_CFG）
 ```
 
 ## 文書・設定ファイルと Git 管理
@@ -197,6 +227,17 @@ outputs/ex0014_div2k_bfr_cae_ep200/figures/order007_ep200/             # 100 / 1
 - 作業報告は `.reports/report_{n:03}.md`，作業指示は `.orders/order_{n:03}.md` に保存する．
 - `.reports/report_008.md` は追加技術（Residual Block，ビット反転感度正則化，誤り局所化正則化，潜在コンテキスト復号，誤り耐性型 VQ）の先行研究調査と実験計画であり，実装・学習は伴わない．
 - `.reports/report_009.md` は改良候補 α の広範な探索（14 候補の比較，先行研究との対応，優先順位付きの 8 案，学習を伴わない予備実験 P1〜P3 の提案）であり，実装・学習は伴わない．
+- `.reports/report_010.md` は予備実験 P1〜P3 の結果である（DIV2K Validation で判断し，Kodak24 は不使用）．
+  - P1（再符号化）は学習なしで反転を高い精度で検出した（ROC-AUC 0.96〜0.98）．τ = 0.7 の 1 回の補正で PSNR が +0.09〜+0.64 dB 改善した（BER 0.05〜0.1）．反復による上積みは無く，BER 0 では −0.03 dB の誤補正が生じた．
+  - P2（潜在のみを入力とする検出器）は ROC-AUC 0.75〜0.79 に留まり，8 run 中 3 run の学習が崩壊した．
+  - P3（単一ビット反転）では，誤差の約 80% が 8×8 ブロックの外に出るが，5×5 ブロック内に 99.6% が収まった．広がりは劣化と無相関であった．
+  - 判断：C3 は条件付きで採用，C2 は現形では不採用，C8 は保留．
+- `.reports/report_011.md` は C9（クリーン経路の Decoder 中間特徴を教師とする自己蒸留）と対照 C13（2 項損失の重み）の結果である（DIV2K Validation で判断し，Kodak24 は不使用）．
+  - 定義どおりの C9 は λ = 0.03〜0.3 で全て発散した．λ = 0.003 のみ学習が完了した．
+  - Train BER 0.05 では，C9 は 200 エポック・3 seed の全てで B0 を上回った（PSNR +0.28 dB，BER 0 でも +0.30 dB）．
+  - Train BER 0.1 では，3 seed 中 2 seed で 100 エポック以降に特徴距離が増大し，B0 を下回った（−0.16 dB）．
+  - C13（w = 0.7）は seed 間のばらつきが大きく，B0 との差は一貫しなかった．
+  - 判断：C9 は現形では不採用（条件付きで継続検討）．
 - `datasets/`，`outputs/`，`.venv_*/`，`tokens.json` は `.gitignore` で除外している．
 - `tokens.json`（Gemini API キー）は `.ai/ai-agent/` の実行に必要であるが，現時点では存在しない．
 - 参照実装 `../autoencoder/` は読み取り専用で扱い，変更しない．
@@ -209,3 +250,4 @@ DataLoader の `num_workers` は，データ拡張（RandomCrop と反転）の�
 また，永続ワーカー内部の乱数状態はチェックポイントに保存されないため，`num_workers > 0` で途中から再開した場合，再開後のデータ拡張の実現値は中断しなかった場合と異なる（同じチェックポイントからの再開は決定論的である）．
 `outputs/ex0011_div2k_bfr_cae_div2kval/snapshots/order003_epoch050/` は order_004 で継続する前の 50 エポック時点の状態（読み取り専用）であり，各 run ディレクトリの `eval_kodak_last.json` と `eval_kodak_best.json` は order_003 時点（50 エポック以前）の評価である．
 `outputs/ex0014_div2k_bfr_cae_ep200/` の run は `ex0012`，`ex0013` の 100 エポックの run の複製から継続したものであり，元の run は変更していない．100 エポック時点の評価（`eval_kodak_epoch100.json`）は複製したチェックポイントを再評価したもので，元の評価と一致することを `check_continued_runs.py` で確認する．
+`outputs/ex0016_div2k_bfr_cae_c9/` の本実験の seed 0 は，スクリーニングの run を同じディレクトリで 100 エポックから再開したものであり，seed 1，2 は中断せずに 200 エポック学習したものである．上記の理由により，seed 0 の 101 エポック以降のデータ拡張の実現値は中断しなかった場合と異なる．100 エポック時点の状態は `checkpoint_epoch100.pth` と `eval_div2k_valid_epoch100.json` に残している（`best_model.pth`，`last_checkpoint.pth`，`log.json` は 200 エポックの学習で更新されている）．

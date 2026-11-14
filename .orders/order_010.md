@@ -39,3 +39,15 @@
 - `.reports/report_010.md` に実施条件，結果表，図への相対パス，失敗例，C2・C3・C8の次段階の採否判断を記載する．
 - 実験中はターミナルに進捗を表示する．時間・メモリ不足の場合は，実施できた範囲と未実施項目を明記する．
 - 自動commit・pushは行わない．
+
+---
+
+## AIエディタによる解釈（作業開始時に追記）
+
+- 利用可能なチェックポイント：`outputs/ex0014_div2k_bfr_cae_ep200/bfr_cae_fixed_xor/lc128_lr0.0001_ber{0.05,0.1}_bs32/{0,1,2}/checkpoint_epoch200.pth`（6 run，200 エポック，`last_checkpoint.pth` と同一）．P3 の参照として CAE（`outputs/ex0011_div2k_bfr_cae_div2kval/cae/lc128_lr0.0001_ber0.1_bs32/{0,1,2}/checkpoint_epoch100.pth`，学習 BER = 0）も用いる．重み・結果は読み取りのみとする．
+- 出力は新しい実験ディレクトリ `outputs/ex0015_div2k_bfr_cae_probe/{p1_reencode,p2_detector,p3_single_flip}/{対象モデル}/{seed}/` に保存する．コードは `programs/ex001_div2k_bfr_cae/` に `probe_common.py`，`probe_reencode.py`（P1），`flip_detector.py`（P2），`probe_single_flip.py`（P3）として追加し，既存のコードは変更しない．
+- 評価は DIV2K Validation（100 枚，学習時の検証と同じ中央切り出し）で行い，反転マスクは evaluate.py と同じ仕様（mask_seed 0，(mask_seed, BER) ごとに画像順）で生成する．これにより P1 と P2 は同一のマスクで比較できる．
+- 閾値の選択（P1 の補正の閾値，P2 の F1 最大の閾値）は，DIV2K Validation とは独立な DIV2K Train 0721-0800（中央 512×512，mask_seed 1）で行う．P2 の検出器は DIV2K Train 0001-0720 のみで学習する．DIV2K Validation で選んだ閾値の値は参考として「独立でない」と明記して記録する．
+- P2 の検出器は幅 64（約 39 万パラメータ）の膨張畳み込みの残差 CNN とし，最終エポックのモデルを評価に用いる．補助として幅 128（seed 0 のみ）も評価する．
+- P3 は DIV2K Validation から等間隔に選んだ 20 枚の中央 512×512 で，各画像・各チャネルについて 4 か所（端から 4 ブロック以上内側）を一様に抽出し，モデルあたり 10,240 回の 1 ビット反転を評価する．
+- `visualize_result.ipynb` は，既存の解析セルを `MAIN_ANALYSIS = False` で実行しないよう保護し（既存の図を再生成しない），予備実験の集計セルを追加して実行する．

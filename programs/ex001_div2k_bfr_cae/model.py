@@ -215,6 +215,24 @@ class CAE(nn.Module):
         """
         return clip_ste(self.decoder(z_bits))
 
+    def decode_with_features(self, z_bits, layer):
+        """二値潜在から画像を復元し，Decoder の中間特徴も返す（order_011，C9 の自己蒸留用）．
+
+        decode と同じモジュールを同じ順に実行するため，復元画像は decode(z_bits) と一致する．
+        layer は self.decoder（nn.Sequential）の添字で，その層の出力を特徴とする．
+        例: layer=5 は 3 個目の残差ブロックの出力（形状 (B, 128, H/4, W/4)）．
+
+        Args:
+            z_bits (torch.Tensor): 二値潜在．形状 (B, C, H/8, W/8)．
+            layer (int): 特徴を取り出す self.decoder の添字（0 <= layer < len(self.decoder)）．
+        Returns:
+            tuple[torch.Tensor, torch.Tensor]: 復元画像 (B, 3, H, W)，中間特徴（形状は layer に依存）．
+        """
+        if not 0 <= layer < len(self.decoder):
+            raise ValueError(f"layer は 0 以上 {len(self.decoder)} 未満で指定する: {layer}")
+        feat = self.decoder[:layer + 1](z_bits)
+        return clip_ste(self.decoder[layer + 1:](feat)), feat
+
     def forward(self, x):
         """クリーン経路の順伝播．
 
