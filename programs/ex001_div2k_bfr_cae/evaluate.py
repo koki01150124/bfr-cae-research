@@ -26,7 +26,7 @@ from tqdm import tqdm
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import KODAK_DIR, kodak_dataset, list_kodak  # noqa: E402
-from model import CAE, bpp_from_shapes, bsc, load_model  # noqa: E402
+from model import BER_NORM, CAE, bpp_from_shapes, bsc, decode_with_ber, load_model  # noqa: E402
 from train import git_info, per_image_mse, psnr_from_mse  # noqa: E402
 
 DEFAULT_BER_LIST = [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1]
@@ -69,29 +69,52 @@ def mask_generator(device, mask_seed, ber):
     return torch.Generator(device=device).manual_seed(mask_seed * 1_000_003 + round(ber * 1e6))
 
 
+def decoder_ber(ber, cond=None):
+    """BER を条件とする Decoder（order_012 の C10）に与える p を決める．CAE ではこの値は用いられない．
+
+    Args:
+        ber (float): 通信路の設定 BER．
+        cond (str | None): None または "true"（設定 BER をそのまま与える），"fixed:X"（常に X），
+            "reverse"（BER_NORM - ber．真の BER と逆の大小関係の値）．
+    Returns:
+        float: Decoder に与える p．
+    """
+    if cond is None or cond == "true":
+        return ber
+    if cond.startswith("fixed:"):
+        return float(cond.split(":", 1)[1])
+    if cond == "reverse":
+        return round(BER_NORM - ber, 10)
+    raise ValueError(f"未知の条件入力の指定: {cond}")
+
+
 @torch.no_grad()
-def evaluate_ber(model, dataset, ber, mask_seed=0):
+def evaluate_ber(model, dataset, ber, mask_seed=0, cond=None):
     """1 つの BER でデータセット全体を評価する．
+
+    反転マスクは cond によらず (mask_seed, ber) で決まるため，cond を変えても受信ビット列は同一である．
 
     Args:
         model (CAE): 評価するモデル．
         dataset (Dataset): 画像 (3, H, W) を返すデータセット．
         ber (float): ビット反転確率．
         mask_seed (int | None): 反転マスクの乱数シード．None なら大域乱数（参照実装と同じ挙動）．
+        cond (str | None): C10 の反転経路の Decoder に与える p の指定（decoder_ber を参照）．クリーン経路は常に p = 0．
     Returns:
-        dict: "ber"，各指標の画像平均，"per_image"（画像ごとの指標のリスト）．
+        dict: "ber"，"decoder_p"，各指標の画像平均，"per_image"（画像ごとの指標のリスト）．
     """
     model.eval()
     device = next(model.parameters()).device
     gen = None if mask_seed is None else mask_generator(device, mask_seed, ber)
+    p_in = decoder_ber(ber, cond)
     per_image = []
     for i in tqdm(range(len(dataset)), leave=False, desc=f"BER={ber:g}"):
         x = dataset[i].unsqueeze(0).to(device)
         x_hat, _, z_hat = model(x)
-        x_tilde = model.decode(bsc(z_hat, ber, gen))
+        x_tilde = decode_with_ber(model, bsc(z_hat, ber, gen), p_in)
         per_image.append(image_metrics(x, x_hat, x_tilde, z_hat))
     summary = {k: float(np.mean([m[k] for m in per_image])) for k in per_image[0]}
-    return {"ber": ber, **summary, "per_image": per_image}
+    return {"ber": ber, "decoder_p": p_in, **summary, "per_image": per_image}
 
 
 def evaluate_checkpoint(weight_path, latent_channels, ber_list, kodak_dir=KODAK_DIR, kodak_limit=None,

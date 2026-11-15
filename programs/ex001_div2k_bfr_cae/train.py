@@ -16,6 +16,12 @@
     bfr_cae_c13 : L = w * MSE(x, x_hat) + (1 - w) * MSE(x, x_tilde)（w = clean_weight ≠ 0.5．B0 は w = 0.5）
     order_011 の実行（--preset order011_screening / order011_main）では，全手法で distill_layer = 5 の特徴距離を
     記録し，ReduceLROnPlateau と best の選択は共通の検証 L_B0（scheduler_monitor = "loss_b0"）で行う．
+    order_012 の C10（BER を条件とする Decoder，oracle：BSC の設定 BER p を Decoder に与える）と対照:
+    bfr_cae_multi_xor : A．B0 と同じ CAE・損失を，ミニバッチごとに p ∈ train_ber_values から一様抽出して学習
+    bfr_cae_c10       : B．CAEBerCond（cond_mode="ber"），x_hat = D(z, 0)，x_tilde = D(z⊕m, p)
+    bfr_cae_c10_const : C．CAEBerCond（cond_mode="const"），FiLM の入力を定数に固定（構造・パラメータ数の対照）
+    order_012 の実行（--preset order012_*）では，検証を val_bers の各 BER で行い，ReduceLROnPlateau と best の選択は
+    その B0 形式の検証損失の単純平均（val の "loss"）で行う．
 
 学習条件の既定値は参照実装 Notebook（01_train.ipynb）と同一:
     Adam(lr=1e-4)，ReduceLROnPlateau(min, factor=0.3, patience=3, 監視=検証損失)，
@@ -52,7 +58,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".ai", "ai-dev-kit", "src"))
 from data import PROJECT_ROOT, load_dataloader  # noqa: E402
 from machine_learning_utils import ResultLogger  # noqa: E402
-from model import CAE, flip_bits, load_model, sample_flip_mask  # noqa: E402
+from model import CAE, decode_with_ber, flip_bits, load_model, model_spec, sample_flip_mask  # noqa: E402
 
 EXPERIMENT = "ex0011_div2k_bfr_cae_div2kval"
 PROTOCOL = "div2k_official_val"
@@ -72,6 +78,13 @@ METHODS = {
                    "train_mask_rng": "dedicated"},
     "bfr_cae_c13": {"objective": "weighted", "ber_sampling": "fixed", "bsc_grad": "xor",
                     "train_mask_rng": "dedicated"},
+    # order_012（学習 BER は train_ber_values からミニバッチごとに一様抽出．train_ber_max はその最大値）
+    "bfr_cae_multi_xor": {"objective": "average", "ber_sampling": "discrete", "bsc_grad": "xor",
+                          "train_mask_rng": "dedicated", "model": "cae"},
+    "bfr_cae_c10": {"objective": "average", "ber_sampling": "discrete", "bsc_grad": "xor",
+                    "train_mask_rng": "dedicated", "model": "ber_cond", "cond_mode": "ber"},
+    "bfr_cae_c10_const": {"objective": "average", "ber_sampling": "discrete", "bsc_grad": "xor",
+                          "train_mask_rng": "dedicated", "model": "ber_cond", "cond_mode": "const"},
 }
 # 手法ごとのハイパーパラメータ（キー名，ディレクトリ名の接頭辞）
 METHOD_PARAMS = {"bfr_cae_c9": ("distill_lambda", "lam"), "bfr_cae_c13": ("clean_weight", "w")}
@@ -112,6 +125,8 @@ DEFAULTS = {
 # clean_weight: C13 の対照．B0（0.5）の両側の 2 値とする．
 _ORDER011_COMMON = {"distill_layer": DISTILL_LAYER, "distill_lambda": 0.0, "clean_weight": 0.5,
                     "scheduler_monitor": "loss_b0"}
+TRAIN_BER_VALUES_012 = [round(0.01 * i, 2) for i in range(11)]  # 0, 0.01, ..., 0.10
+_ORDER012_COMMON = {"train_ber_values": TRAIN_BER_VALUES_012, "val_bers": [0.0, 0.05, 0.1]}
 PRESETS = {
     "order011_screening": {
         "search_space": {"methods": ["bfr_cae_fixed_xor", "bfr_cae_c9", "bfr_cae_c13"], "latent_channels": [128],
@@ -136,6 +151,21 @@ PRESETS = {
                          "method_values": {"bfr_cae_c9": [0.003], "bfr_cae_c13": [0.7]}},
         "common": {**_ORDER011_COMMON, "epochs": 200},
         "output_root": "ex0016_div2k_bfr_cae_c9",
+    },
+    # order_012：C10（oracle）．A / B / C は同じ学習 BER 分布・マスク・最適化・検証で比較する．
+    # 学習 BER: ミニバッチごとに {0, 0.01, ..., 0.10} から一様抽出（np.random.default_rng(seed)）．
+    # 検証: BER {0, 0.05, 0.10}（val_mask_seed 1234，BER ごとに生成器を初期化）の B0 形式の損失の単純平均．
+    "order012_screening": {
+        "search_space": {"methods": ["bfr_cae_multi_xor", "bfr_cae_c10", "bfr_cae_c10_const"], "latent_channels": [128],
+                         "lr": [1e-4], "train_ber_max": [0.1], "seeds": [0]},
+        "common": {**_ORDER012_COMMON, "epochs": 100},
+        "output_root": "ex0017_div2k_bfr_cae_c10",
+    },
+    "order012_main": {
+        "search_space": {"methods": ["bfr_cae_multi_xor", "bfr_cae_c10", "bfr_cae_c10_const"], "latent_channels": [128],
+                         "lr": [1e-4], "train_ber_max": [0.1], "seeds": [0, 1, 2]},
+        "common": {**_ORDER012_COMMON, "epochs": 200},
+        "output_root": "ex0017_div2k_bfr_cae_c10",
     },
 }
 
@@ -275,7 +305,7 @@ def _forward_paths(model, inputs, flip_grad, ber, generator, bsc_grad, distill_l
         mask = sample_flip_mask(z_in, ber, generator) if ber > 0 else None  # bsc と同じ乱数消費
         z_tilde = flip_bits(z_in, mask, bsc_grad) if mask is not None else z_in
         if distill_layer is None:
-            outputs["x_tilde"] = model.decode(z_tilde)
+            outputs["x_tilde"] = decode_with_ber(model, z_tilde, ber)  # C10 には設定 BER を与える．CAE は従来どおり
         else:
             outputs["x_tilde"], outputs["feat_noisy"] = model.decode_with_features(z_tilde, distill_layer)
     return outputs, mask
@@ -328,6 +358,8 @@ def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean",
         loss.backward()
         result["grad_norm_encoder"] = _grad_norm(model.encoder)
         result["grad_norm_decoder"] = _grad_norm(model.decoder)
+        if hasattr(model, "film"):
+            result["grad_norm_film"] = _grad_norm(model.film)
         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip)
         optimizer.step()
     with torch.no_grad():
@@ -347,6 +379,9 @@ def _batch_ber(hp, training, ber_rng):
     """
     if training and hp["ber_sampling"] == "uniform":
         return float(ber_rng.uniform(0.0, hp["train_ber_max"]))
+    if training and hp["ber_sampling"] == "discrete":  # order_012：候補から一様抽出（p = 0 を含む）
+        values = hp["train_ber_values"]
+        return float(values[int(ber_rng.integers(len(values)))])
     return float(hp["train_ber_max"])
 
 
@@ -386,6 +421,29 @@ def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None, mask_gen=Non
         count += n
         bar.set_postfix(loss=totals["loss"] / count, psnr=totals["psnr_clean"] / count)
     return {k: (v if k in FP_KEYS else v / count) for k, v in totals.items()}
+
+
+def validate(model, val_loader, hp):
+    """DIV2K Validation で検証する．val_bers があれば各 BER で検証し，全指標を BER 間で単純平均する（order_012）．
+
+    各 BER の検証は epoch（検証）と同じく val_mask_seed で初期化した生成器を用いるため，全エポック・全モデルで同一のマスクとなる．
+    C10 の反転経路には各検証 BER（設定値）を与える．
+
+    Args:
+        model (CAE): モデル．
+        val_loader (DataLoader): 検証データローダ．
+        hp (dict): ハイパーパラメータ（val_bers が無ければ従来どおり train_ber_max の 1 点で検証）．
+    Returns:
+        dict[str, float]: 指標の BER 平均（"loss" は B0 形式の検証損失の平均）と，BER ごとの値（キー "b{BER}_{指標}"）．
+    """
+    if not hp.get("val_bers"):
+        return epoch(model, val_loader, None, hp)
+    per = {b: epoch(model, val_loader, None, {**hp, "train_ber_max": b}) for b in hp["val_bers"]}
+    first = per[hp["val_bers"][0]]
+    res = {k: float(np.mean([r[k] for r in per.values()])) for k in first}
+    for b, r in per.items():
+        res.update({f"b{b:g}_{k}": r[k] for k in LOG_KEYS})
+    return res
 
 
 def _rng_state(train_loader, ber_rng, mask_gen=None):
@@ -441,6 +499,10 @@ def _log_names(hp=None):
         names += [f"{s}_{k}" for s in ("train", "val") for k in DISTILL_KEYS]
     if hp is not None and _with_fp(hp):
         names += [f"train_{k}" for k in FP_KEYS]
+    if hp is not None and hp.get("model") == "ber_cond":
+        names += ["train_grad_norm_film"]
+    if hp is not None and hp.get("val_bers"):
+        names += [f"val_b{b:g}_{k}" for b in hp["val_bers"] for k in LOG_KEYS]
     return names
 
 
@@ -453,6 +515,10 @@ def _log_row(ep, lr, elapsed, train_res, val_res, hp=None):
         row += [res.get(k) for res in (train_res, val_res) for k in DISTILL_KEYS]
     if hp is not None and _with_fp(hp):
         row += [train_res.get(k) for k in FP_KEYS]
+    if hp is not None and hp.get("model") == "ber_cond":
+        row += [train_res.get("grad_norm_film")]
+    if hp is not None and hp.get("val_bers"):
+        row += [val_res.get(f"b{b:g}_{k}") for b in hp["val_bers"] for k in LOG_KEYS]
     return row
 
 
@@ -569,7 +635,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
 
     monitor = hp.get("scheduler_monitor", "loss")  # ReduceLROnPlateau と best の選択に用いる検証の指標
     train_loader, val_loader = load_dataloader(seed, batch_size, hp["data"])
-    model = load_model(ModelClass, seed=seed, latent_channels=hp["latent_channels"])
+    model = load_model(ModelClass, seed=seed, **model_spec(hp)[1])
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
     optimizer, scheduler = _make_optimizer(model, hp)
@@ -600,7 +666,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
         logger.set_names(*_log_names(hp))
         with torch.no_grad():
             train_res = epoch(model, train_loader, None, hp)
-            val_res = epoch(model, val_loader, None, hp)
+            val_res = validate(model, val_loader, hp)
         logger(*_log_row(0, hp["lr"], 0.0, train_res, val_res, hp))
         start, best = 1, {"loss": val_res[monitor], "epoch": 0}
         torch.save(model.state_dict(), target_dir / "best_model.pth")
@@ -609,11 +675,11 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
         t0 = time.time()
         train_res = epoch(model, train_loader, optimizer, hp, ber_rng, mask_gen)
         with torch.no_grad():
-            val_res = epoch(model, val_loader, None, hp)
+            val_res = validate(model, val_loader, hp)
         lr = optimizer.param_groups[0]["lr"]
         scheduler.step(val_res[monitor])
         logger(*_log_row(ep, lr, time.time() - t0, train_res, val_res, hp))
-        print(f"epoch {ep:03d} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
+        print(f"[{hp['method']} s{seed}] epoch {ep:03d}/{epochs} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
               f"val PSNR clean {val_res['psnr_clean']:.2f} flip {val_res['psnr_flip']:.2f} | lr {lr:.2e}")
         if val_res[monitor] < best["loss"]:  # best の選択は DIV2K Validation の損失（monitor）のみに基づく
             best = {"loss": val_res[monitor], "epoch": ep}
@@ -640,10 +706,11 @@ def validate_checkpoint(run_dir, which="last", num_workers=0):
     cfg = json.load(open(run_dir / "config.json"))
     weight = run_dir / ("last_checkpoint.pth" if which == "last" else "best_model.pth")
     _, val_loader = load_dataloader(cfg["seed"], cfg["batch_size"], {**cfg["data"], "num_workers": num_workers})
-    model = load_model(CAE, weight, seed=cfg["seed"], latent_channels=cfg["latent_channels"])
+    ModelClass, kwargs = model_spec(cfg)
+    model = load_model(ModelClass, weight, seed=cfg["seed"], **kwargs)
     model.to("cuda" if torch.cuda.is_available() else "cpu")
     with torch.no_grad():
-        return epoch(model, val_loader, None, cfg)
+        return validate(model, val_loader, cfg)
 
 
 def hparam_dirname(latent_channels, lr, train_ber_max, batch_size, method_param=None):
@@ -752,9 +819,13 @@ def _run_job(job):
     """
     target, epochs, batch_size, seed, hp, save_epochs = job
     extra = "".join(f" | {k}={hp[k]:g}" for k in ("distill_lambda", "clean_weight") if k in hp)
+    if hp.get("ber_sampling") == "discrete":
+        extra += f" | train BER ~ U{{{', '.join(f'{b:g}' for b in hp['train_ber_values'])}}} | val BERs {hp.get('val_bers')}"
+    if hp.get("model") == "ber_cond":
+        extra += f" | cond_mode={hp['cond_mode']}"
     print(f"===== {hp['method']} | lc={hp['latent_channels']} (bpp={hp['bpp']:g}) | lr={hp['lr']:g} | "
           f"ber_max={hp['train_ber_max']:g}{extra} | seed={seed} =====", flush=True)
-    train(target, CAE, load_dataloader, epochs, batch_size, seed, hp, save_epochs)
+    train(target, model_spec(hp)[0], load_dataloader, epochs, batch_size, seed, hp, save_epochs)
     return str(target)
 
 

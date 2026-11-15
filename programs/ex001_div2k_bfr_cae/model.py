@@ -245,6 +245,145 @@ class CAE(nn.Module):
         return self.decode(z_hat), z, z_hat
 
 
+# ===== order_012：BER を条件とする Decoder（C10）=====
+FILM_LAYER = 2        # FiLM を適用する Decoder の添字（最初の PixelShuffle + LeakyReLU の出力，128 ch，H/4 x W/4）
+FILM_CHANNELS = 128   # FILM_LAYER の出力チャネル数
+FILM_HIDDEN = 64      # FiLM 係数を生成する MLP の中間次元
+BER_NORM = 0.1        # p の正規化（p / BER_NORM．学習・評価の BER 範囲 0〜0.10 を 0〜1 に写す）
+CONST_COND = 0.5      # cond_mode="const"（容量対照 C）の正規化後の固定入力（p = 0.05 相当）
+COND_MODES = ("ber", "const")
+
+
+class FiLM(nn.Module):
+    """スカラー条件 p からチャネル別の scale / shift を生成し，特徴に適用する（Feature-wise Linear Modulation）．
+
+    h' = (1 + Δγ(c)) ⊙ h + β(c)，[Δγ, β] = W2 LeakyReLU(W1 c + b1) + b2，c = p / BER_NORM．
+    W2，b2 を 0 で初期化するため，学習開始時は恒等変換となる．
+    """
+
+    def __init__(self, channels=FILM_CHANNELS, hidden=FILM_HIDDEN):
+        """
+        Args:
+            channels (int): 変調する特徴のチャネル数．
+            hidden (int): MLP の中間次元．
+        """
+        super().__init__()
+        self.channels = channels
+        self.mlp = nn.Sequential(nn.Linear(1, hidden), nn.LeakyReLU(), nn.Linear(hidden, 2 * channels))
+        nn.init.zeros_(self.mlp[2].weight)
+        nn.init.zeros_(self.mlp[2].bias)
+
+    def coefficients(self, c):
+        """正規化済みの条件から (Δγ, β) を求める．
+
+        Args:
+            c (torch.Tensor): 正規化済みの条件．形状 (B,)．
+        Returns:
+            tuple[torch.Tensor, torch.Tensor]: Δγ，β．いずれも形状 (B, channels)．
+        """
+        out = self.mlp(c.view(-1, 1))
+        return out[:, :self.channels], out[:, self.channels:]
+
+    def forward(self, h, c):
+        """特徴を変調する．
+
+        Args:
+            h (torch.Tensor): 特徴．形状 (B, channels, h, w)．
+            c (torch.Tensor): 正規化済みの条件．形状 (B,)．
+        Returns:
+            torch.Tensor: 変調後の特徴．形状 (B, channels, h, w)．
+        """
+        d_gamma, beta = self.coefficients(c)
+        return (1 + d_gamma)[:, :, None, None] * h + beta[:, :, None, None]
+
+
+class CAEBerCond(CAE):
+    """Decoder に通信路の BER を条件入力する CAE（order_012 の C10）．
+
+    Encoder，二値化，潜在の形状，Decoder の各層は CAE と同一であり，Decoder の FILM_LAYER の出力に FiLM を挿入する．
+    CAE の部分を先に生成するため，同じ seed では CAE の部分の初期値が CAE と一致する．
+    cond_mode="ber"  : FiLM の入力は p / BER_NORM（B：C10-oracle）．
+    cond_mode="const": FiLM の入力は p によらず CONST_COND（C：構造・パラメータ数の対照）．
+    """
+
+    def __init__(self, latent_channels=128, cond_mode="ber"):
+        """
+        Args:
+            latent_channels (int): 潜在チャネル数 C．
+            cond_mode (str): "ber" または "const"．
+        """
+        if cond_mode not in COND_MODES:
+            raise ValueError(f"未知の cond_mode: {cond_mode}")
+        super().__init__(latent_channels)
+        self.cond_mode = cond_mode
+        self.film = FiLM()
+
+    def condition(self, p, batch, device):
+        """BER p を FiLM の入力（正規化済み，(B,)）に変換する．
+
+        Args:
+            p (float | torch.Tensor | None): 設定 BER．スカラーまたは形状 (B,)．None は 0 とみなす．
+            batch (int): バッチサイズ B．
+            device (torch.device): デバイス．
+        Returns:
+            torch.Tensor: 形状 (B,) の正規化済み条件．
+        """
+        if self.cond_mode == "const":
+            return torch.full((batch,), CONST_COND, device=device)
+        p = torch.as_tensor(0.0 if p is None else p, dtype=torch.float32, device=device)
+        if p.dim() == 0:
+            p = p.expand(batch)
+        if p.shape != (batch,):
+            raise ValueError(f"p の形状が不正: {tuple(p.shape)}（期待値 ({batch},)）")
+        return p / BER_NORM
+
+    def decode(self, z_bits, p=0.0):
+        """二値潜在と BER から画像を復元する（Clip STE 込み）．
+
+        Args:
+            z_bits (torch.Tensor): 二値潜在．形状 (B, C, H/8, W/8)．
+            p (float | torch.Tensor): Decoder に与える BER（スカラーまたは (B,)）．クリーン経路は 0．
+        Returns:
+            torch.Tensor: 復元画像．形状 (B, 3, H, W)．
+        """
+        h = self.decoder[:FILM_LAYER + 1](z_bits)
+        h = self.film(h, self.condition(p, z_bits.size(0), z_bits.device))
+        return clip_ste(self.decoder[FILM_LAYER + 1:](h))
+
+    def decode_with_features(self, z_bits, layer, p=0.0):
+        """C10 では中間特徴の取り出しに対応しない（自己蒸留とは組み合わせない）．"""
+        raise NotImplementedError("CAEBerCond は decode_with_features に対応しない")
+
+
+def model_spec(cfg):
+    """学習設定からモデルのクラスと引数を決める（CAE / CAEBerCond）．
+
+    Args:
+        cfg (dict): 学習設定（config.json または hp）．"model"（"cae" または "ber_cond"），"cond_mode"，"latent_channels" を参照する．
+    Returns:
+        tuple[type, dict]: モデルのクラスと，load_model に渡すキーワード引数．
+    """
+    kwargs = {"latent_channels": cfg["latent_channels"]}
+    if cfg.get("model", "cae") == "ber_cond":
+        return CAEBerCond, {**kwargs, "cond_mode": cfg.get("cond_mode", "ber")}
+    return CAE, kwargs
+
+
+def decode_with_ber(model, z_bits, p):
+    """モデルの種類によらず復元する（CAEBerCond には p を渡し，CAE は p を用いない）．
+
+    Args:
+        model (CAE): モデル．
+        z_bits (torch.Tensor): 二値潜在．形状 (B, C, H/8, W/8)．
+        p (float | torch.Tensor): Decoder に与える BER．
+    Returns:
+        torch.Tensor: 復元画像．形状 (B, 3, H, W)．
+    """
+    if isinstance(model, CAEBerCond):
+        return model.decode(z_bits, p)
+    return model.decode(z_bits)
+
+
 def bpp_from_shapes(latent_shape, image_shape):
     """二値潜在のビット数から bpp（bits per pixel）を計算する．
 
