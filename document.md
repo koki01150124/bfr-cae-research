@@ -2,6 +2,7 @@
 
 潜在ビット列のビット反転に頑健な画像圧縮オートエンコーダ（Bit-Flip Robust Compressive Autoencoder，BFR-CAE）を研究するための実験基盤である．
 既存研究コード `../autoencoder/`（参照 SHA `769153bd6aac2a4124cd93e85f05186cce64075b`）の計算仕様を，独立した構成で再実装している．
+実験 ex002 では，実数潜在の Autoencoder の特徴量をベクトルパターンの和で近似して二値フラグを送る方式（BP-AE）を，シンプルな畳み込み Autoencoder で検証する．
 
 ## ディレクトリとファイルの役割
 
@@ -23,7 +24,19 @@
 │   ├── evaluate_valid.py           # order_011 以降：DIV2K Validation での BER スイープ評価と代表画像の保存（Kodak は読まない．--cond で C10 の Decoder に渡す p を変更）
 │   ├── check_data.py               # Train / Validation / Test の枚数・名前・SHA-256・重複・公式 zip との照合
 │   └── compare_reference.py        # 参照実装との数値比較（読み取り専用で import）
-├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py，test_continuation.py，test_probe.py，test_c9.py，test_c10.py）
+├── programs/ex002_div2k_ae_binary_pattern/   # 実験 ex002（order_013：BP-AE．DIV2K 学習・評価，Kodak は不使用）
+│   ├── model.py                    # SimpleAE（通常 AE：mode="real"，二値 CAE：mode="binary"），load_model，import_ex001
+│   ├── data.py                     # ex001 の load_dataloader の再利用，反射パディングと切り戻し，特徴量用パッチ，潜在と行列の変換
+│   ├── train.py                    # 通常 AE と二値 CAE の学習（loss_func / metrics_func / iteration / epoch / train）
+│   ├── features.py                 # 通常 AE の Encoder による特徴量行列 Z（学習用と held-out）の抽出と統計量
+│   ├── patterns.py                 # ベクトルパターン V と二値フラグ A の交互最適化（V：最小二乗，A：Binary Coordinate Descent）と推論
+│   ├── evaluate.py                 # DIV2K Validation 100 枚での評価（画質，bpp，スパース率，潜在の誤差，符号化・復号時間，復元 PNG）
+│   └── qualitative.py              # 代表画像の事前選定，横並びの比較図，拡大比較図
+├── programs/slides/                # 発表スライドの作成（order_014）
+│   ├── make_bp_ae_figures.py       # BP-AE のスライド用の図と数値（.venv_pytorch で実行）
+│   └── build_bp_ae_slides.py       # research.pptx のテンプレートからスライドを組み立てる（.ai/pptx-render/.venv_render で実行）
+├── slides_bp_ae_20261201.pptx / .pdf   # order_013 の発表スライド（PDF は pptx-render で描画）
+├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py，test_continuation.py，test_probe.py，test_c9.py，test_c10.py，test_bp_ae.py）
 ├── visualize_result.ipynb          # outputs/ を走査して seed 平均 ± 標準偏差を描画
 ├── datasets/raw/                   # DIV2K_train_HR/（800 枚），DIV2K_valid_HR/（100 枚），kodak/（24 枚）（Git 管理外）
 ├── datasets/download/              # 公式配布元から取得した zip（Git 管理外）
@@ -34,6 +47,7 @@
 ├── outputs/ex0015_div2k_bfr_cae_probe/        # order_010 の予備実験 P1〜P3（B0 の 200 エポックのモデルを読み取りのみで使用）
 ├── outputs/ex0016_div2k_bfr_cae_c9/           # order_011 の C9（自己蒸留）と C13（2 項損失の重み）の比較（B0 を同条件で再学習）
 ├── outputs/ex0017_div2k_bfr_cae_c10/          # order_012 の C10（BER 条件付き Decoder，oracle）．A：複数 BER の B0，B：C10，C：定数入力の対照
+├── outputs/ex002_div2k_ae_binary_pattern/     # order_013 の BP-AE（通常 AE，二値 CAE，BP-AE，参考：ex001 の CAE）
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -68,6 +82,32 @@ flowchart LR
 学習の呼び出し関係は `main → train → epoch → iteration → (CAE.forward, bsc, CAE.decode, loss_func, metrics_func)` である．
 `train` は探索空間（`SEARCH_SPACE`）の全組み合わせと seed について `itertools.product` で呼び出される．
 
+実験 ex002（`programs/ex002_div2k_ae_binary_pattern/`）の依存関係を次に示す．ex001 の `data.py` と `model.py` は，同名のモジュールとの衝突を避けるため `model.import_ex001` で別名（`ex001_data`，`ex001_model`）として読み取り専用で読み込む．
+
+```mermaid
+flowchart LR
+    X1["ex001 data.py / model.py<br/>(読み取り専用)"]
+    M2["model.py<br/>SimpleAE / load_model"]
+    D2["data.py<br/>load_dataloader / pad / rows"]
+    T2["train.py<br/>AE・CAE の学習"]
+    F2["features.py<br/>Z の抽出"]
+    P2["patterns.py<br/>交互最適化 / BCD / encode"]
+    E2["evaluate.py<br/>DIV2K Validation の評価"]
+    Q2["qualitative.py<br/>比較図"]
+    O2[("outputs/ex002_*")]
+    X1 --> M2 & D2
+    M2 --> T2 & F2 & E2
+    D2 --> T2 & F2 & E2 & Q2
+    T2 -->|checkpoint_epoch100.pth| F2
+    F2 -->|features.pt| P2
+    P2 -->|patterns.pt| E2
+    E2 -->|eval/*.json, recon/*.png| Q2
+    T2 & P2 & E2 & Q2 --> O2
+    O2 --> V2["visualize_result.ipynb（BP_CFG）"]
+```
+
+BP-AE の処理は `通常 AE の学習（train.py）→ 特徴量の抽出（features.py）→ V の学習（patterns.py．反復ごとに BCD で A を更新し，最小二乗で V を更新）→ 評価（evaluate.py．画像ごとに Encoder → BCD → Va → Decoder）` の順である．
+
 ## 計算仕様
 
 入力画像 $`{\mathbf X} \in [0,1]^{3 \times H \times W}`$ に対し，Encoder $`f`$ が連続潜在 $`{\mathbf Z} = f({\mathbf X}) \in (0,1)^{C \times H/8 \times W/8}`$ を出力し，二値化 $`\hat{\mathbf Z} = {\mathbb 1}[{\mathbf Z} \ge 0.5]`$ を行う（逆伝播は恒等写像とする Straight-Through Estimator（STE））．
@@ -96,6 +136,7 @@ BSC の順伝播は両方式で同一である（$`\tilde{\mathbf Z} = |\hat{\ma
 | :---: | :---: | :---: | :---: | :---: |
 | `div2k_official_val`（現行） | DIV2K 公式 Train HR（0001–0800） | DIV2K 公式 Validation HR（0801–0900，中央を 8 の倍数に切り出した全体画像，反転マスクは `val_mask_seed` で固定） | Kodak 24 枚（`evaluate.py` のみ） | `outputs/ex0011_div2k_bfr_cae_div2kval/` |
 | `legacy_kodak_val`（order_001） | DIV2K Train HR | Kodak | Kodak | `outputs/ex001_div2k_bfr_cae/` |
+| ex002（order_013） | DIV2K 公式 Train HR（AE / CAE の学習．Z は 0001–0700，held-out 特徴量は 0701–0800） | DIV2K 公式 Validation HR（学習中の検証は中央切り出し，最終評価は画像全体を反射パディング） | なし（Kodak は不使用） | `outputs/ex002_div2k_ae_binary_pattern/` |
 
 `train.py` と `load_dataloader` は Kodak を読み込まない．
 `train.py` は，既存の run ディレクトリの `config.json` が別プロトコルまたは別設定（エポック数と `num_workers` 以外）であれば，上書きせずに例外を送出する．
@@ -173,6 +214,21 @@ outputs/ex0015_div2k_bfr_cae_probe/run_order010.sh   # P2 と P3 の一括実行
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/evaluate_valid.py --root outputs/ex0017_div2k_bfr_cae_c10 --epoch 200 --parallel 3 \
     --cond true fixed:0 fixed:0.05 fixed:0.1 reverse   # true 以外は C10（cond_mode = ber）のみ．同じ受信ビット列で Decoder の p だけを変える
 
+# order_013 の BP-AE（出力は outputs/ex002_div2k_ae_binary_pattern/．run_main.sh はパターン学習から評価までの一括実行）
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/train.py --parallel 2       # 通常 AE と二値 CAE（seed 0，100 エポック）
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/features.py                 # 特徴量行列 Z の抽出
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/patterns.py --tag prelim_v0.125_bern --n-train 10000 --v-scale 0.125 --lambda-primes 0 0.01   # 予備実験（初期化の比較）
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/patterns.py --tag main --n-train 100000 --v-scale 0.125 --a-init bernoulli --infer-init bernoulli
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/patterns.py --tag main_v0.0156 --n-train 100000 --v-scale 0.015625 --infer-init bernoulli --lambda-primes 0   # 補助条件
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/evaluate.py --tag main --extra main_v0.0156:0
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/qualitative.py select         # 代表画像の事前選定（評価前に実行）
+.venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/qualitative.py figures --tag main --extra "bp_main_v0.0156_lam0:BP-AE (V init ×2/128)"   # 拡大図のみ再作成は zoom
+
+# order_014 の発表スライド（図 → スライド → PDF）
+.venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
+.ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
+PYTHONPATH=.ai/pptx-render/programs .ai/pptx-render/.venv_render/bin/python -m pptx_renderer.cli slides_bp_ae_20261201.pptx -o slides_bp_ae_20261201.pdf
+
 # 代表画像の比較図
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR
 
@@ -234,6 +290,19 @@ outputs/ex0017_div2k_bfr_cae_c10/{method}/lc128_lr0.0001_ber0.1_bs32/{seed}/   #
 outputs/ex0017_div2k_bfr_cae_c10/code_snapshot/         # 基準コミット，差分，SHA-256（スクリーニング時と本実験時），学習時のコード
 outputs/ex0017_div2k_bfr_cae_c10/{screening,main,eval_ep100,eval_ep100_main,eval_ep200_main}.{log,err}   # 学習と評価のログ
 outputs/ex0017_div2k_bfr_cae_c10/figures/{order012_screening_ep100,order012_main_ep100,order012_main_ep200}/   # 学習曲線，BER スイープ，対応差（B−A，C−A，B−C），p のアブレーション，FiLM 係数，代表画像（visualize_result.ipynb の C10_CFG）
+outputs/ex002_div2k_ae_binary_pattern/{ae,cae}/lr0.0001_bs32/0/   # order_013 の通常 AE と二値 CAE（config.json，log.json，checkpoint_epoch100.pth，best_model.pth，last_checkpoint.pth）
+outputs/ex002_div2k_ae_binary_pattern/features/            # features.pt（学習用 179,200 本，held-out 20,000 本，抽出元），stats.json（チャネル別の平均・分散，二乗ノルムの分布）
+outputs/ex002_div2k_ae_binary_pattern/bp_ae/{tag}/lam{λ'}/  # patterns.pt（V，λ，s，tol），A_train.npz（packbits），history.json（反復ごとの記録），summary.json
+    # tag = main（本条件），main_v0.0156（補助条件），prelim_*（予備実験．初期化の比較）
+outputs/ex002_div2k_ae_binary_pattern/eval/{condition}.json   # 画像ごとの値と平均（ae，cae，bp_{tag}_lam{λ'}，ex001_cae_s{0,1,2}）
+outputs/ex002_div2k_ae_binary_pattern/recon/{condition}/{画像名}.png   # Validation 100 枚の復元画像（ex001 の CAE は保存しない）
+outputs/ex002_div2k_ae_binary_pattern/timing_warm.json      # GPU を温めた状態での符号化・復号・BCD の時間
+outputs/ex002_div2k_ae_binary_pattern/figures/order013_quantitative/   # 学習曲線，交互最適化，λ' との関係，散布図，手法の比較，summary.csv，prelim_init_comparison.csv（visualize_result.ipynb の BP_CFG）
+outputs/ex002_div2k_ae_binary_pattern/figures/qualitative/  # representatives.json（事前選定），side_by_side/，lambda_sweep/，zoom（PNG と PDF）
+outputs/ex002_div2k_ae_binary_pattern/figures/order015_vpcae/{en,ja}/   # 手法名を VP-CAE に変更した図（en：notebook の解析図と拡大比較図，ja：スライド用の図）．PNG と PDF
+outputs/ex002_div2k_ae_binary_pattern/figures/slides/       # 発表スライド用の図，代表画像の拡大，numbers.json（スライドに載せた数値）
+outputs/ex002_div2k_ae_binary_pattern/code_snapshot/        # 基準コミット，git status，各段階の SHA-256 とコード
+outputs/ex002_div2k_ae_binary_pattern/{train,prelim,main,qualitative}.log   # 学習・予備実験・本実験・図の作成のログ
 ```
 
 ## 文書・設定ファイルと Git 管理
@@ -257,6 +326,13 @@ outputs/ex0017_div2k_bfr_cae_c10/figures/{order012_screening_ep100,order012_main
   - ただし，同じ構造で入力を定数とした C も A を +0.57 dB 上回り，p を入力した固有の寄与（B − C）は +0.26 dB（seed により +0.09〜+0.51 dB）に留まった．
   - Decoder に誤った p を与えると最大 2.3 dB 低下し，B は p を利用していた．
   - 判断：C10 は保留（BER 推定器は実装しない）．
+- `.reports/report_013.md` は BP-AE（通常 AE の特徴量をベクトルパターンの二値の和で近似する方式）の実現性の検証である（seed 0，DIV2K Validation，Kodak24 は不使用）．
+  - 2 bpp での PSNR は，通常 AE 25.76 dB，二値 CAE 24.25 dB である．BP-AE は，主条件（V の初期値を学習特徴量の 1/8）で λ' = 0 のとき 23.70 dB であり，λ' の増加とともに低下した（λ' = 0.1 で 12.38 dB）．
+  - V の初期値を学習特徴量の 2/128 とした補助条件（λ' = 0）は 25.27 dB であり，100 枚全てで二値 CAE を上回った（平均 +1.02 dB）．
+  - BP-AE の結果は V の初期値に強く依存し，BCD による符号化は Encoder の約 270〜350 倍の時間を要した．AE と CAE は 100 エポックで未収束である．
+- `.reports/report_014.md` は order_013 の発表スライド（10 分発表，本編 14 枚と付録 3 枚）の作成記録であり，構成，作成方法，未解決の事項（発表者の氏名，PowerPoint での表示の未確認）を記載している．
+- スライドの作成には，pptx-render の仮想環境 `.ai/pptx-render/.venv_render`（python-pptx，latex2mathml，mathml2omml を含む）を用いる．
+- `.reports/report_015.md` は，BP-AE の表示名を VP-CAE に変更したグラフ（英語版と日本語版）の作成記録である．数値は変更していない．
 - `datasets/`，`outputs/`，`.venv_*/`，`tokens.json` は `.gitignore` で除外している．
 - `tokens.json`（Gemini API キー）は `.ai/ai-agent/` の実行に必要であるが，現時点では存在しない．
 - 参照実装 `../autoencoder/` は読み取り専用で扱い，変更しない．
