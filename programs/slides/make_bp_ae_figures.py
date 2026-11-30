@@ -9,7 +9,7 @@
 実行例:
     .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
     .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py --method-name VP-CAE \
-        --out-dir outputs/ex002_div2k_ae_binary_pattern/figures/order015_vpcae/ja
+        --out-dir outputs/ex002_div2k_ae_binary_pattern/figures/order015_vpcae/ja --lambda-only-method
 """
 
 import argparse
@@ -33,6 +33,7 @@ FONT = ROOT / ".ai" / "pptx-render" / "programs" / "pptx_renderer" / "fonts" / "
 LPS = [0.0, 0.001, 0.01, 0.1]
 METHOD = "BP-AE"  # 図に表示する手法名（main で引数から設定する）
 CONDS = {}        # 条件名 -> 表示名（set_method で設定する）
+LAMBDA_ONLY = False  # True なら fig_lambda に手法（評価画像）の線のみを描く
 COLORS = {"ae": "#7f7f7f", "cae": "#d62728", "bp_main_lam0": "#2ca02c", "bp_main_v0.0156_lam0": "#ff7f0e"}
 CROP_IMAGES = ["0844.png", "0839.png"]  # 代表画像（評価前に選定）のうち smooth と typical
 
@@ -81,15 +82,21 @@ def fig_lambda(ev, numbers):
     psnr = [ev[f"bp_main_lam{lp:g}"]["psnr"].mean() for lp in LPS]
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8))
     ax = axes[0]
-    ax.plot(x, sp_val, "o-", color="#2ca02c", lw=2.5, ms=9, label=f"{METHOD}（評価画像）")
-    ax.plot(x, sp_train, "s--", color="#1f77b4", lw=2, ms=8, label=f"{METHOD}（学習特徴量）")
-    ax.axhline(ev["cae"]["sparsity"].mean(), color=COLORS["cae"], ls=":", lw=2.5, label="二値CAE")
+    if LAMBDA_ONLY:
+        ax.plot(x, sp_val, "o-", color="#2ca02c", lw=2.5, ms=9, label=METHOD)
+    else:
+        ax.plot(x, sp_val, "o-", color="#2ca02c", lw=2.5, ms=9, label=f"{METHOD}（評価画像）")
+        ax.plot(x, sp_train, "s--", color="#1f77b4", lw=2, ms=8, label=f"{METHOD}（学習特徴量）")
+        ax.axhline(ev["cae"]["sparsity"].mean(), color=COLORS["cae"], ls=":", lw=2.5, label="二値CAE")
     ax.set_ylabel("スパース率（0の割合）")
     ax.set_ylim(0.35, 1.02)
     ax = axes[1]
-    ax.plot(x, psnr, "o-", color="#2ca02c", lw=2.5, ms=9, label=f"{METHOD}（主条件）")
-    ax.axhline(ev["ae"]["psnr"].mean(), color=COLORS["ae"], ls="--", lw=2.5, label="通常AE")
-    ax.axhline(ev["cae"]["psnr"].mean(), color=COLORS["cae"], ls=":", lw=2.5, label="二値CAE")
+    if LAMBDA_ONLY:
+        ax.plot(x, psnr, "o-", color="#2ca02c", lw=2.5, ms=9, label=METHOD)
+    else:
+        ax.plot(x, psnr, "o-", color="#2ca02c", lw=2.5, ms=9, label=f"{METHOD}（主条件）")
+        ax.axhline(ev["ae"]["psnr"].mean(), color=COLORS["ae"], ls="--", lw=2.5, label="通常AE")
+        ax.axhline(ev["cae"]["psnr"].mean(), color=COLORS["cae"], ls=":", lw=2.5, label="二値CAE")
     ax.set_ylabel("PSNR [dB]")
     for ax in axes:
         ax.set_xticks(x)
@@ -172,11 +179,14 @@ def fig_curves(numbers):
 
 def main():
     """スライド用の図と数値を作る．"""
-    global OUT
+    global OUT, LAMBDA_ONLY
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--method-name", default="BP-AE")
     p.add_argument("--out-dir", default=str(OUT))
+    p.add_argument("--lambda-only-method", action="store_true",
+                   help="fig_lambda に手法（評価画像）の線のみを描き，比較手法と学習特徴量の線を省く")
     args = p.parse_args()
+    LAMBDA_ONLY = args.lambda_only_method
     set_method(args.method_name)
     OUT = Path(args.out_dir) if Path(args.out_dir).is_absolute() else ROOT / args.out_dir
     OUT.mkdir(parents=True, exist_ok=True)
