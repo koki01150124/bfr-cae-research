@@ -1,0 +1,55 @@
+{
+ "rule": "輝度のラプラシアンの絶対値の平均（detail）が最大＝texture，最小＝smooth，colorfulness 最大＝color，平均輝度最小＝dark，detail が中央値に最も近い＝typical（既選択を除く）．拡大領域は 256×256（32 画素刻み）で，texture / typical は detail，smooth / dark は輝度の標準偏差，color は色差の標準偏差が最大の位置．",
+ "selected": [
+  {
+   "criterion": "texture",
+   "image": "0807.png",
+   "top": 640,
+   "left": 1344,
+   "size": 256,
+   "detail": 0.2034815400838852,
+   "colorfulness": 0.3577060103416443,
+   "mean_luma": 0.35807135701179504
+  },
+  {
+   "criterion": "smooth",
+   "image": "0844.png",
+   "top": 1152,
+   "left": 704,
+   "size": 256,
+   "detail": 0.0077878558076918125,
+   "colorfulness": 0.2651955783367157,
+   "mean_luma": 0.7306224703788757
+  },
+  {
+   "criterion": "color",
+   "image": "0817.png",
+   "top": 0,
+   "left": 1280,
+   "size": 256,
+   "detail": 0.04019860923290253,
+   "colorfulness": 0.42898204922676086,
+   "mean_luma": 0.4847787618637085
+  },
+  {
+   "criterion": "dark",
+   "image": "0852.png",
+   "top": 288,
+   "left": 704,
+   "size": 256,
+   "detail": 0.04606061428785324,
+   "colorfulness": 0.10043283551931381,
+   "mean_luma": 0.06472950428724289
+  },
+  {
+   "criterion": "typical",
+   "image": "0839.png",
+   "top": 736,
+   "left": 96,
+   "size": 256,
+   "detail": 0.057104017585515976,
+   "colorfulness": 0.15045662224292755,
+   "mean_luma": 0.24897423386573792
+  }
+ ]
+}

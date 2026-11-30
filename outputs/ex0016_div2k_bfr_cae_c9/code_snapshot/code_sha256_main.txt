@@ -1,0 +1,4 @@
+0b070644ca6b7f44329392270178c05bf556a5be0709788ac1ba75557e504c15  ../../programs/ex001_div2k_bfr_cae/train.py
+e9acab017f276caeb6f626950fdc5995990c38b797aaaea99aa0f1c9b89dbb80  ../../programs/ex001_div2k_bfr_cae/model.py
+78e50bd812657e0b0428dbaebe4ddd30dc9d927fa9ea2452e0835e94a625a064  ../../programs/ex001_div2k_bfr_cae/evaluate_valid.py
+699c40df27191184428e47a0f14248a79d88f92996ba119f1afe2a2da677c1a2  ../../tests/test_c9.py

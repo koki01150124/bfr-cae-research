@@ -1,0 +1,36 @@
+{
+    "width": 128,
+    "dilations": [
+        1,
+        2,
+        4,
+        8,
+        1
+    ],
+    "lr": 0.001,
+    "epochs": 60,
+    "milestones": [
+        45
+    ],
+    "gamma": 0.1,
+    "batch_size": 16,
+    "repeats": 8,
+    "patch_size": 256,
+    "num_workers": 8,
+    "monitor_ber": 0.05,
+    "holdout_mask_seed": 1,
+    "source": "b0_ber0.1",
+    "seed": 0,
+    "num_params": 1508864,
+    "b0_checkpoint": "/home/user/workspace/bfr-cae-research/outputs/ex0014_div2k_bfr_cae_ep200/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/0/checkpoint_epoch200.pth",
+    "git": {
+        "commit": "2222da9e59acfc0948267c5b32ff3ed962f9279a",
+        "dirty_files": [
+            "programs/ex001_div2k_bfr_cae/flip_detector.py",
+            "programs/ex001_div2k_bfr_cae/probe_common.py",
+            "programs/ex001_div2k_bfr_cae/probe_reencode.py",
+            "programs/ex001_div2k_bfr_cae/probe_single_flip.py",
+            "tests/test_probe.py"
+        ]
+    }
+}

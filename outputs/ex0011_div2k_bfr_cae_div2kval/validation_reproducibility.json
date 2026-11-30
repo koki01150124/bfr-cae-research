@@ -1,0 +1,107 @@
+{
+    "bfr_cae_fixed": {
+        "loss": {
+            "log_last": 0.026852991129271687,
+            "recomputed_last": 0.026852991129271687,
+            "recomputed_last_again": 0.026852991129271687,
+            "log_best": 0.026852991129271687,
+            "recomputed_best": 0.026852991129271687
+        },
+        "mse_clean": {
+            "log_last": 0.02589595619123429,
+            "recomputed_last": 0.02589595619123429,
+            "recomputed_last_again": 0.02589595619123429,
+            "log_best": 0.02589595619123429,
+            "recomputed_best": 0.02589595619123429
+        },
+        "mse_flip": {
+            "log_last": 0.027810026123188437,
+            "recomputed_last": 0.027810026123188437,
+            "recomputed_last_again": 0.027810026123188437,
+            "log_best": 0.027810026123188437,
+            "recomputed_best": 0.027810026123188437
+        },
+        "mse_hat_tilde": {
+            "log_last": 0.0023873051023110747,
+            "recomputed_last": 0.0023873051023110747,
+            "recomputed_last_again": 0.0023873051023110747,
+            "log_best": 0.0023873051023110747,
+            "recomputed_best": 0.0023873051023110747
+        },
+        "best_epoch": 5,
+        "peak_vram_MB": 750.4873046875,
+        "max_absdiff_last": 0.0,
+        "max_absdiff_best": 0.0,
+        "rerun_identical": true
+    },
+    "bfr_cae_uniform": {
+        "loss": {
+            "log_last": 0.02618461487814784,
+            "recomputed_last": 0.02618461487814784,
+            "recomputed_last_again": 0.02618461487814784,
+            "log_best": 0.02618461487814784,
+            "recomputed_best": 0.02618461487814784
+        },
+        "mse_clean": {
+            "log_last": 0.025286859970074148,
+            "recomputed_last": 0.025286859970074148,
+            "recomputed_last_again": 0.025286859970074148,
+            "log_best": 0.025286859970074148,
+            "recomputed_best": 0.025286859970074148
+        },
+        "mse_flip": {
+            "log_last": 0.027082369746640324,
+            "recomputed_last": 0.027082369746640324,
+            "recomputed_last_again": 0.027082369746640324,
+            "log_best": 0.027082369746640324,
+            "recomputed_best": 0.027082369746640324
+        },
+        "mse_hat_tilde": {
+            "log_last": 0.0025354440684895964,
+            "recomputed_last": 0.0025354440684895964,
+            "recomputed_last_again": 0.0025354440684895964,
+            "log_best": 0.0025354440684895964,
+            "recomputed_best": 0.0025354440684895964
+        },
+        "best_epoch": 5,
+        "peak_vram_MB": 750.4873046875,
+        "max_absdiff_last": 0.0,
+        "max_absdiff_best": 0.0,
+        "rerun_identical": true
+    },
+    "cae": {
+        "loss": {
+            "log_last": 0.02096631107851863,
+            "recomputed_last": 0.02096631107851863,
+            "recomputed_last_again": 0.02096631107851863,
+            "log_best": 0.02096631107851863,
+            "recomputed_best": 0.02096631107851863
+        },
+        "mse_clean": {
+            "log_last": 0.02096631107851863,
+            "recomputed_last": 0.02096631107851863,
+            "recomputed_last_again": 0.02096631107851863,
+            "log_best": 0.02096631107851863,
+            "recomputed_best": 0.02096631107851863
+        },
+        "mse_flip": {
+            "log_last": 0.022799350116401912,
+            "recomputed_last": 0.022799350116401912,
+            "recomputed_last_again": 0.022799350116401912,
+            "log_best": 0.022799350116401912,
+            "recomputed_best": 0.022799350116401912
+        },
+        "mse_hat_tilde": {
+            "log_last": 0.0028863065876066686,
+            "recomputed_last": 0.0028863065876066686,
+            "recomputed_last_again": 0.0028863065876066686,
+            "log_best": 0.0028863065876066686,
+            "recomputed_best": 0.0028863065876066686
+        },
+        "best_epoch": 5,
+        "peak_vram_MB": 751.1748046875,
+        "max_absdiff_last": 0.0,
+        "max_absdiff_best": 0.0,
+        "rerun_identical": true
+    }
+}

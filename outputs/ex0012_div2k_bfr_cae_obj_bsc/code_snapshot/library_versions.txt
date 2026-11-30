@@ -1,0 +1,1 @@
+torch 2.13.0+cu130 torchvision 0.28.0+cu130 numpy 2.3.4 pytorch_msssim 1.0.0 cudnn 92000

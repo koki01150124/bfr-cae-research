@@ -1,0 +1,15 @@
+{
+    "search_space": {
+        "methods": ["cae", "bfr_cae_fixed"],
+        "latent_channels": [128],
+        "lr": [0.0001],
+        "train_ber_max": [0.1],
+        "seeds": [0, 1, 2]
+    },
+    "common": {
+        "epochs": 100,
+        "batch_size": 32,
+        "data": {"data_source": "div2k", "patch_size": 128, "train_limit": null, "val_limit": null,
+                 "val_crop": null, "num_workers": 8}
+    }
+}

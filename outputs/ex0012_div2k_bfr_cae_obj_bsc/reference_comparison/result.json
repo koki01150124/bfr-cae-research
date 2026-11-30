@@ -1,0 +1,143 @@
+{
+    "reference_dir": "/home/user/workspace/autoencoder",
+    "reference_sha": "769153bd6aac2a4124cd93e85f05186cce64075b",
+    "device": "cuda",
+    "torch": "2.13.0+cu130",
+    "init": {
+        "init_param_maxdiff": 0.0,
+        "num_params": [
+            3283212,
+            3283212
+        ]
+    },
+    "patch_128": {
+        "forward_z": 0.0,
+        "forward_z_hat": 0.0,
+        "forward_x_hat": 0.0,
+        "bsc_p0_maxdiff": 0.0,
+        "bsc_p0_flip_rate": 0.0,
+        "bsc_p0.05_maxdiff": 0.0,
+        "bsc_p0.05_flip_rate": 0.0519561767578125,
+        "bsc_p1_maxdiff": 0.0,
+        "bsc_p1_flip_rate": 1.0,
+        "cae_loss_ref": 0.14019715785980225,
+        "cae_loss_absdiff": 0.0,
+        "cae_grad_maxdiff": 0.0,
+        "cae_grad_maxabs": 0.08623211085796356,
+        "bfr_average_loss_ref": 0.14009299874305725,
+        "bfr_average_loss_absdiff": 0.0,
+        "bfr_average_grad_maxdiff": 0.0,
+        "bfr_average_grad_maxabs": 0.08620407432317734
+    },
+    "kodak_full": {
+        "forward_z": 0.0,
+        "forward_z_hat": 0.0,
+        "forward_x_hat": 0.0,
+        "bsc_p0_maxdiff": 0.0,
+        "bsc_p0_flip_rate": 0.0,
+        "bsc_p0.05_maxdiff": 0.0,
+        "bsc_p0.05_flip_rate": 0.05003102868795395,
+        "bsc_p1_maxdiff": 0.0,
+        "bsc_p1_flip_rate": 1.0,
+        "cae_loss_ref": 0.16769452393054962,
+        "cae_loss_absdiff": 0.0,
+        "cae_grad_maxdiff": 0.0,
+        "cae_grad_maxabs": 0.07794354110956192,
+        "bfr_average_loss_ref": 0.16763122379779816,
+        "bfr_average_loss_absdiff": 0.0,
+        "bfr_average_grad_maxdiff": 0.0,
+        "bfr_average_grad_maxabs": 0.07791990041732788
+    },
+    "one_epoch": {
+        "cae_after_1epoch_param_maxdiff": 0.0,
+        "cae_param_change_maxabs": 0.004009264521300793,
+        "bfr_cae_fixed_after_1epoch_param_maxdiff": 0.0,
+        "bfr_cae_fixed_param_change_maxabs": 0.0040102144703269005
+    },
+    "evaluation": [
+        {
+            "ber": 0.0,
+            "ref": {
+                "mse": 0.145807933062315,
+                "psnr": 8.408071308814726,
+                "ssim": 0.061550015583634377,
+                "ms_ssim": 0.33943112567067146,
+                "mse_hat_tilde": 0.0,
+                "psnr_hat_tilde": 100.0,
+                "bpp": 2.0
+            },
+            "new": {
+                "mse": 0.145807933062315,
+                "psnr": 8.408071398735046,
+                "ssim": 0.061550015583634377,
+                "ms_ssim": 0.33943112567067146,
+                "mse_hat_tilde": 0.0,
+                "psnr_hat_tilde": 100.0,
+                "bpp": 2.0
+            },
+            "absdiff": {
+                "mse": 0.0,
+                "psnr": 8.99203200788179e-08,
+                "ssim": 0.0,
+                "ms_ssim": 0.0,
+                "mse_hat_tilde": 0.0,
+                "psnr_hat_tilde": 0.0,
+                "bpp": 0.0
+            }
+        },
+        {
+            "ber": 0.05,
+            "ref": {
+                "mse": 0.14561963826417923,
+                "psnr": 8.41415949277707,
+                "ssim": 0.061828773468732834,
+                "ms_ssim": 0.3392660692334175,
+                "mse_hat_tilde": 0.00025058401661226526,
+                "psnr_hat_tilde": 36.010747986426146
+            },
+            "new": {
+                "mse": 0.14561963826417923,
+                "psnr": 8.414159774780273,
+                "ssim": 0.061828773468732834,
+                "ms_ssim": 0.3392660692334175,
+                "mse_hat_tilde": 0.00025058401661226526,
+                "psnr_hat_tilde": 36.010748863220215
+            },
+            "absdiff": {
+                "mse": 0.0,
+                "psnr": 2.8200320301152715e-07,
+                "ssim": 0.0,
+                "ms_ssim": 0.0,
+                "mse_hat_tilde": 0.0,
+                "psnr_hat_tilde": 8.767940684606401e-07
+            }
+        },
+        {
+            "ber": 0.1,
+            "ref": {
+                "mse": 0.14548365771770477,
+                "psnr": 8.418524564206374,
+                "ssim": 0.06193752959370613,
+                "ms_ssim": 0.33911190927028656,
+                "mse_hat_tilde": 0.00046642943925689906,
+                "psnr_hat_tilde": 33.31239349712375
+            },
+            "new": {
+                "mse": 0.14548365771770477,
+                "psnr": 8.418524861335754,
+                "ssim": 0.06193752959370613,
+                "ms_ssim": 0.33911190927028656,
+                "mse_hat_tilde": 0.00046642943925689906,
+                "psnr_hat_tilde": 33.31239414215088
+            },
+            "absdiff": {
+                "mse": 0.0,
+                "psnr": 2.9712938065529215e-07,
+                "ssim": 0.0,
+                "ms_ssim": 0.0,
+                "mse_hat_tilde": 0.0,
+                "psnr_hat_tilde": 6.450271285984854e-07
+            }
+        }
+    ]
+}

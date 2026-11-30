@@ -1,0 +1,2 @@
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.003/0 epoch 100 | BER 0 PSNR 26.270 | BER 0.1 PSNR 24.553 | 339 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.003/0 epoch 100 | BER 0 PSNR 26.269 | BER 0.1 PSNR 25.340 | 339 s

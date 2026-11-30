@@ -1,0 +1,32 @@
+{
+    "outputs/ex0011_div2k_bfr_cae_div2kval/bfr_cae_fixed/lc128_lr0.0001_ber0.1_bs32/0": {
+        "maxdiff_last": 0.0,
+        "maxdiff_best": 0.0,
+        "best_epoch": 50
+    },
+    "outputs/ex0011_div2k_bfr_cae_div2kval/bfr_cae_fixed/lc128_lr0.0001_ber0.1_bs32/1": {
+        "maxdiff_last": 0.0,
+        "maxdiff_best": 0.0,
+        "best_epoch": 48
+    },
+    "outputs/ex0011_div2k_bfr_cae_div2kval/bfr_cae_fixed/lc128_lr0.0001_ber0.1_bs32/2": {
+        "maxdiff_last": 0.0,
+        "maxdiff_best": 0.0,
+        "best_epoch": 49
+    },
+    "outputs/ex0011_div2k_bfr_cae_div2kval/cae/lc128_lr0.0001_ber0.1_bs32/0": {
+        "maxdiff_last": 0.0,
+        "maxdiff_best": 0.0,
+        "best_epoch": 50
+    },
+    "outputs/ex0011_div2k_bfr_cae_div2kval/cae/lc128_lr0.0001_ber0.1_bs32/1": {
+        "maxdiff_last": 0.0,
+        "maxdiff_best": 0.0,
+        "best_epoch": 50
+    },
+    "outputs/ex0011_div2k_bfr_cae_div2kval/cae/lc128_lr0.0001_ber0.1_bs32/2": {
+        "maxdiff_last": 0.0,
+        "maxdiff_best": 0.0,
+        "best_epoch": 47
+    }
+}

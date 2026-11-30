@@ -1,0 +1,36 @@
+{
+    "epoch50_eval_vs_order003": {
+        "bfr_cae_fixed/seed0": 0.0,
+        "bfr_cae_fixed/seed1": 0.0,
+        "bfr_cae_fixed/seed2": 0.0,
+        "cae/seed0": 0.0,
+        "cae/seed1": 0.0,
+        "cae/seed2": 0.0
+    },
+    "validation_recompute": {
+        "bfr_cae_fixed/seed0": {
+            "75": 0.0,
+            "100": 0.0
+        },
+        "bfr_cae_fixed/seed1": {
+            "75": 0.0,
+            "100": 0.0
+        },
+        "bfr_cae_fixed/seed2": {
+            "75": 0.0,
+            "100": 0.0
+        },
+        "cae/seed0": {
+            "75": 0.0,
+            "100": 0.0
+        },
+        "cae/seed1": {
+            "75": 0.0,
+            "100": 0.0
+        },
+        "cae/seed2": {
+            "75": 0.0,
+            "100": 0.0
+        }
+    }
+}

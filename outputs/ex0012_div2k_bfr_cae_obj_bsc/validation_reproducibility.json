@@ -1,0 +1,47 @@
+{
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip/lc128_lr0.0001_ber0.1_bs32/0": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip/lc128_lr0.0001_ber0.1_bs32/1": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip/lc128_lr0.0001_ber0.1_bs32/2": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/0": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/1": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/2": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/0": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/1": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    },
+    "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/2": {
+        "checkpoint_epoch050.pth": 0.0,
+        "checkpoint_epoch100.pth": 0.0,
+        "best_model.pth": 0.0
+    }
+}

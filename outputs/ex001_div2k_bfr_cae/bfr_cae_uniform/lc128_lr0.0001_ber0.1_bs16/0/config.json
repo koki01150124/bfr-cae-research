@@ -1,0 +1,26 @@
+{
+    "epochs": 40,
+    "batch_size": 16,
+    "grad_clip": 1.0,
+    "scheduler_factor": 0.3,
+    "scheduler_patience": 3,
+    "val_mask_seed": 1234,
+    "data": {
+        "data_source": "div2k",
+        "val_source": "kodak",
+        "patch_size": 128,
+        "train_limit": 128,
+        "val_limit": null,
+        "num_workers": 8
+    },
+    "objective": "average",
+    "ber_sampling": "uniform",
+    "method": "bfr_cae_uniform",
+    "latent_channels": 128,
+    "lr": 0.0001,
+    "train_ber_max": 0.1,
+    "bpp": 2.0,
+    "seed": 0,
+    "device": "cuda",
+    "torch": "2.13.0+cu130"
+}

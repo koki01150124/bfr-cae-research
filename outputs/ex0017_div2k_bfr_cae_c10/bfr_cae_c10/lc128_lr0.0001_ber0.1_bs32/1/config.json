@@ -1,0 +1,93 @@
+{
+    "epochs": 200,
+    "batch_size": 32,
+    "grad_clip": 1.0,
+    "scheduler_factor": 0.3,
+    "scheduler_patience": 3,
+    "val_mask_seed": 1234,
+    "data": {
+        "data_source": "div2k",
+        "div2k_train_dir": null,
+        "div2k_valid_dir": null,
+        "patch_size": 128,
+        "train_limit": null,
+        "val_limit": null,
+        "val_crop": null,
+        "num_workers": 8
+    },
+    "train_ber_values": [
+        0.0,
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1
+    ],
+    "val_bers": [
+        0.0,
+        0.05,
+        0.1
+    ],
+    "objective": "average",
+    "ber_sampling": "discrete",
+    "bsc_grad": "xor",
+    "train_mask_rng": "dedicated",
+    "model": "ber_cond",
+    "cond_mode": "ber",
+    "method": "bfr_cae_c10",
+    "latent_channels": 128,
+    "lr": 0.0001,
+    "train_ber_max": 0.1,
+    "bpp": 2.0,
+    "protocol": "div2k_official_val",
+    "seed": 1,
+    "device": "cuda",
+    "torch": "2.13.0+cu130",
+    "git": {
+        "commit": "9ce58851afd5d9b85542c425d96813c3b6120e53",
+        "dirty_files": [
+            "programs/ex001_div2k_bfr_cae/evaluate.py",
+            "programs/ex001_div2k_bfr_cae/evaluate_valid.py",
+            "programs/ex001_div2k_bfr_cae/model.py",
+            "programs/ex001_div2k_bfr_cae/train.py",
+            "tests/test_c10.py"
+        ]
+    },
+    "run_history": [
+        {
+            "requested_epochs": 200,
+            "resumed_from_epoch": null,
+            "git": {
+                "commit": "9ce58851afd5d9b85542c425d96813c3b6120e53",
+                "dirty_files": [
+                    "programs/ex001_div2k_bfr_cae/evaluate.py",
+                    "programs/ex001_div2k_bfr_cae/evaluate_valid.py",
+                    "programs/ex001_div2k_bfr_cae/model.py",
+                    "programs/ex001_div2k_bfr_cae/train.py",
+                    "tests/test_c10.py"
+                ]
+            },
+            "started_at": "2026-11-15 02:17:46"
+        }
+    ],
+    "data_split": {
+        "train": {
+            "num_images": 800,
+            "dir": "/home/user/workspace/bfr-cae-research/datasets/raw/DIV2K_train_HR",
+            "first": "0001.png",
+            "last": "0800.png"
+        },
+        "valid": {
+            "num_images": 100,
+            "dir": "/home/user/workspace/bfr-cae-research/datasets/raw/DIV2K_valid_HR",
+            "first": "0801.png",
+            "last": "0900.png"
+        },
+        "test": "Kodak（evaluate.py でのみ使用）"
+    }
+}

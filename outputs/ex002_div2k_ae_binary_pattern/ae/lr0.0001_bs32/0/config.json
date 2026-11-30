@@ -1,0 +1,38 @@
+{
+    "grad_clip": 1.0,
+    "scheduler_factor": 0.3,
+    "scheduler_patience": 3,
+    "data": {
+        "data_source": "div2k",
+        "patch_size": 128,
+        "val_crop": null,
+        "num_workers": 8,
+        "train_limit": null,
+        "val_limit": null,
+        "div2k_train_dir": null,
+        "div2k_valid_dir": null
+    },
+    "mode": "real",
+    "method": "ae",
+    "lr": 0.0001,
+    "save_epochs": [
+        100
+    ],
+    "epochs": 100,
+    "batch_size": 32,
+    "seed": 0,
+    "device": "cuda",
+    "num_parameters": 331075,
+    "torch": "2.13.0+cu130",
+    "git": {
+        "commit": "94559397dc38121f1454012cb4e6f8003b53bf24",
+        "dirty_files": [
+            "programs/ex002_div2k_ae_binary_pattern/"
+        ]
+    },
+    "steps_per_epoch": 25,
+    "num_train_images": 800,
+    "num_valid_images": 100,
+    "loss": "画像の MSE（全画素平均）",
+    "eval_checkpoint": "checkpoint_epoch100.pth"
+}

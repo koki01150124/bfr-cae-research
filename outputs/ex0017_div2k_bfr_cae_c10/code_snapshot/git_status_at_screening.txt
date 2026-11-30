@@ -1,0 +1,6 @@
+ M programs/ex001_div2k_bfr_cae/evaluate.py
+ M programs/ex001_div2k_bfr_cae/evaluate_valid.py
+ M programs/ex001_div2k_bfr_cae/model.py
+ M programs/ex001_div2k_bfr_cae/train.py
+?? .orders/order_012.md
+?? tests/test_c10.py

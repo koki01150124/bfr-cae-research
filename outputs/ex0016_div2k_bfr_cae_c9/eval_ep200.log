@@ -1,0 +1,26 @@
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.05_bs32_w0.3/0 epoch 200
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.05_bs32_w0.7/0 epoch 200 | BER 0 PSNR 26.746 | BER 0.1 PSNR 25.007 | 424 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.05_bs32_w0.7/1 epoch 200 | BER 0 PSNR 26.968 | BER 0.1 PSNR 24.995 | 412 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.05_bs32_w0.7/2 epoch 200 | BER 0 PSNR 26.295 | BER 0.1 PSNR 24.489 | 428 s
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.1_bs32_w0.3/0 epoch 200
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.1_bs32_w0.7/0 epoch 200 | BER 0 PSNR 26.648 | BER 0.1 PSNR 25.436 | 418 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.1_bs32_w0.7/1 epoch 200 | BER 0 PSNR 26.429 | BER 0.1 PSNR 25.232 | 426 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c13/lc128_lr0.0001_ber0.1_bs32_w0.7/2 epoch 200 | BER 0 PSNR 25.865 | BER 0.1 PSNR 24.756 | 419 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.003/0 epoch 200 | BER 0 PSNR 26.850 | BER 0.1 PSNR 25.201 | 419 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.003/1 epoch 200 | BER 0 PSNR 26.527 | BER 0.1 PSNR 25.028 | 423 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.003/2 epoch 200 | BER 0 PSNR 26.973 | BER 0.1 PSNR 25.338 | 423 s
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.03/0 epoch 200
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.1/0 epoch 200
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.05_bs32_lam0.3/0 epoch 200
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.003/0 epoch 200 | BER 0 PSNR 26.587 | BER 0.1 PSNR 25.591 | 425 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.003/1 epoch 200 | BER 0 PSNR 26.230 | BER 0.1 PSNR 25.267 | 427 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.003/2 epoch 200 | BER 0 PSNR 25.740 | BER 0.1 PSNR 24.904 | 423 s
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.03/0 epoch 200
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.1/0 epoch 200
+[missing] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_c9/lc128_lr0.0001_ber0.1_bs32_lam0.3/0 epoch 200
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.05_bs32/0 epoch 200 | BER 0 PSNR 26.524 | BER 0.1 PSNR 24.906 | 418 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.05_bs32/1 epoch 200 | BER 0 PSNR 26.215 | BER 0.1 PSNR 24.750 | 433 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.05_bs32/2 epoch 200 | BER 0 PSNR 26.701 | BER 0.1 PSNR 25.114 | 422 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/0 epoch 200 | BER 0 PSNR 26.719 | BER 0.1 PSNR 25.668 | 429 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/1 epoch 200 | BER 0 PSNR 26.243 | BER 0.1 PSNR 25.255 | 423 s
+[done] outputs/ex0016_div2k_bfr_cae_c9/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/2 epoch 200 | BER 0 PSNR 26.197 | BER 0.1 PSNR 25.217 | 419 s

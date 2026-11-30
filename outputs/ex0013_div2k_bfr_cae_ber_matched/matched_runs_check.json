@@ -1,0 +1,2937 @@
+{
+    "runs": [
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.01,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.01_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.01000228042602539,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 60.24881828625997,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.01,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.01_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.01000228042602539,
+            "mask_ratio_ok": true,
+            "best_epoch": 98,
+            "train_time_min": 57.991590543588,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 98,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.01,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.01_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.010001008987426759,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.33835911353429,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.01,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.01_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.010001008987426759,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 57.809918475151065,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.01,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.01_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.010000835037231447,
+            "mask_ratio_ok": true,
+            "best_epoch": 98,
+            "train_time_min": 60.14114825725555,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 98,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.01,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.01_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.010000835037231447,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 57.87533470789592,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.02,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.02_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.020002728271484374,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 67.21516668399175,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.02,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.02_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.020002728271484374,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 63.75323681036631,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.02,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.02_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.020000194549560545,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 66.56845692396163,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.02,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.02_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.020000194549560545,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 63.98359510103862,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.02,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.02_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.020001529693603515,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 67.351238155365,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.02,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.02_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.020001529693603515,
+            "mask_ratio_ok": true,
+            "best_epoch": 97,
+            "train_time_min": 63.97570298512777,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 97,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.03,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.03_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.030003086853027345,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 63.54243963956833,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.03,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.03_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.030003086853027345,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 60.24281673431396,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.03,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.03_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.029999800872802736,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 63.727294560273485,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.03,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.03_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.029999800872802736,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.29447549184163,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.03,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.03_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.030002251052856446,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 64.16904052098592,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.03,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.03_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.030002251052856446,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.44602984984716,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.04,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.04_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.04000530586242676,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 65.3890935699145,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.04,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.04_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.04000530586242676,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.251176516215004,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.04,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.04_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.039999640655517574,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 64.1702965537707,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.04,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.04_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.039999640655517574,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.26952416102092,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.04,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.04_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.04000307388305664,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 65.6610235452652,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.04,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.04_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.04000307388305664,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.461496722698215,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.05,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.05_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.050001435089111326,
+            "mask_ratio_ok": true,
+            "best_epoch": 98,
+            "train_time_min": 61.72922076781591,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 98,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.05,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.05_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.050001435089111326,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 62.629333488146465,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.05,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.05_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.050000342178344724,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 61.70616886218389,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.05,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.05_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.050000342178344724,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 62.94392708142598,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.05,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.05_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.05000105209350586,
+            "mask_ratio_ok": true,
+            "best_epoch": 96,
+            "train_time_min": 61.90259034236272,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 96,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.05,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.05_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.05000105209350586,
+            "mask_ratio_ok": true,
+            "best_epoch": 98,
+            "train_time_min": 63.21737234989802,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 98,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.06,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.06_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06000037078857422,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 66.87051370938619,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.06,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.06_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06000037078857422,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 58.38298234144847,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.06,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.06_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06000039710998535,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 65.38666346867879,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.06,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.06_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06000039710998535,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 58.03589391708374,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.06,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.06_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.0600004623413086,
+            "mask_ratio_ok": true,
+            "best_epoch": 97,
+            "train_time_min": 67.23147006432215,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 97,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.06,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.06_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.0600004623413086,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 57.94796733458837,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.07,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.07_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06999864692687989,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 62.23336659669876,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.07,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.07_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06999864692687989,
+            "mask_ratio_ok": true,
+            "best_epoch": 98,
+            "train_time_min": 63.778324731191,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 98,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.07,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.07_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06999912834167481,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 61.98080077966054,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.07,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.07_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06999912834167481,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 64.42263165314992,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.07,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.07_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06999802474975586,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 62.51345821619034,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.07,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.07_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.06999802474975586,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 63.45585609674454,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.08,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.08_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.07999963035583496,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 66.27006832361221,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.08,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.08_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.07999963035583496,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 66.6420563697815,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.08,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.08_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.07999809036254883,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 66.2893801132838,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.08,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.08_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.07999809036254883,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 66.72846777836482,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.08,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.08_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.07999648475646973,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 65.4274263938268,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.08,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.08_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.07999648475646973,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 66.98305307626724,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.09,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.09_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.08999734649658203,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 67.79979766607285,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.09,
+            "seed": 0,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.09_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.08999734649658203,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 57.72364986340205,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.09,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.09_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.09000145034790039,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 67.3800583600998,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.09,
+            "seed": 1,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.09_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.09000145034790039,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 57.54821431239446,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.09,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.09_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.08999634132385254,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 66.55768753290177,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.09,
+            "seed": 2,
+            "dir": "outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.09_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.08999634132385254,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 57.379873430728914,
+            "git_commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                "tests/test_ber_matched.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.1,
+            "seed": 0,
+            "dir": "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.09999644775390625,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.443682662645976,
+            "git_commit": "cb853127e46b2ede047049be6f368d473bc1c0b8",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/model.py",
+                "programs/ex001_div2k_bfr_cae/train.py",
+                "tests/test_bsc_objective.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.1,
+            "seed": 0,
+            "dir": "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/0",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.09999644775390625,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 60.33235625823339,
+            "git_commit": "cb853127e46b2ede047049be6f368d473bc1c0b8",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/model.py",
+                "programs/ex001_div2k_bfr_cae/train.py",
+                "tests/test_bsc_objective.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.1,
+            "seed": 1,
+            "dir": "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.10000144577026367,
+            "mask_ratio_ok": true,
+            "best_epoch": 98,
+            "train_time_min": 63.79905888636907,
+            "git_commit": "cb853127e46b2ede047049be6f368d473bc1c0b8",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/model.py",
+                "programs/ex001_div2k_bfr_cae/train.py",
+                "tests/test_bsc_objective.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 98,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.1,
+            "seed": 1,
+            "dir": "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/1",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.10000144577026367,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 64.54141698280971,
+            "git_commit": "cb853127e46b2ede047049be6f368d473bc1c0b8",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/model.py",
+                "programs/ex001_div2k_bfr_cae/train.py",
+                "tests/test_bsc_objective.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_xor",
+            "ber": 0.1,
+            "seed": 2,
+            "dir": "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.09999720573425293,
+            "mask_ratio_ok": true,
+            "best_epoch": 99,
+            "train_time_min": 61.05779210329056,
+            "git_commit": "cb853127e46b2ede047049be6f368d473bc1c0b8",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/model.py",
+                "programs/ex001_div2k_bfr_cae/train.py",
+                "tests/test_bsc_objective.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 99,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        },
+        {
+            "method": "bfr_cae_fixed_flip_xor",
+            "ber": 0.1,
+            "seed": 2,
+            "dir": "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/2",
+            "exists": true,
+            "epochs": 100,
+            "complete": true,
+            "finite": true,
+            "train_ber_ok": true,
+            "val_ber_ok": true,
+            "config_ber_ok": true,
+            "mask_ratio_mean": 0.09999720573425293,
+            "mask_ratio_ok": true,
+            "best_epoch": 100,
+            "train_time_min": 60.87423272132874,
+            "git_commit": "cb853127e46b2ede047049be6f368d473bc1c0b8",
+            "dirty_files": [
+                "programs/ex001_div2k_bfr_cae/model.py",
+                "programs/ex001_div2k_bfr_cae/train.py",
+                "tests/test_bsc_objective.py"
+            ],
+            "eval": {
+                "epoch100": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                },
+                "best": {
+                    "exists": true,
+                    "checkpoint_epoch": 100,
+                    "checkpoint_ok": true,
+                    "mask_seed_ok": true,
+                    "ber_list_ok": true,
+                    "train_ber_ok": true,
+                    "finite": true
+                }
+            },
+            "config_equal_across_ber": true,
+            "all_ok": true
+        }
+    ],
+    "pairs": [
+        {
+            "ber": 0.01,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.01,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.01,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.02,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.02,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.02,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.03,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.03,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.03,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.04,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.04,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.04,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.05,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.05,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.05,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.06,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.06,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.06,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.07,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.07,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.07,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.08,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.08,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.08,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.09,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.09,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.09,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.1,
+            "seed": 0,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.1,
+            "seed": 1,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        },
+        {
+            "ber": 0.1,
+            "seed": 2,
+            "fp_data_equal": true,
+            "fp_mask_ones_equal": true,
+            "initial_val_equal": true,
+            "config_equal_except_method": true,
+            "all_ok": true
+        }
+    ],
+    "summary": {
+        "num_runs_found": 60,
+        "num_runs_ok": 60,
+        "num_pairs_ok": 30,
+        "num_pairs_expected": 30,
+        "git_commits": [
+            "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+            "cb853127e46b2ede047049be6f368d473bc1c0b8"
+        ],
+        "dirty_files": [
+            "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+            "programs/ex001_div2k_bfr_cae/model.py",
+            "programs/ex001_div2k_bfr_cae/train.py",
+            "tests/test_ber_matched.py",
+            "tests/test_bsc_objective.py"
+        ],
+        "all_ok": true
+    }
+}

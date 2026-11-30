@@ -1,0 +1,17 @@
+[patterns] tag=main | N=100000 | held-out=20000 | D=128 | K=128 | s=574.7038 | λ'=[0.0, 0.001, 0.01, 0.1]
+[λ'=0] iters 100（max_iters）| train rel_err 0.0032 ones 0.098 | held-out rel_err 0.0050 ones 0.157 | used 112/128 | 38.1 s
+[λ'=0.001] iters 71（objective_plateau）| train rel_err 0.0052 ones 0.072 | held-out rel_err 0.0070 ones 0.074 | used 114/128 | 23.0 s
+[λ'=0.01] iters 100（max_iters）| train rel_err 0.0104 ones 0.035 | held-out rel_err 0.0141 ones 0.046 | used 112/128 | 27.5 s
+[λ'=0.1] iters 100（max_iters）| train rel_err 0.0447 ones 0.010 | held-out rel_err 0.1443 ones 0.039 | used 48/128 | 24.3 s
+[patterns] tag=main_v0.0156 | N=100000 | held-out=20000 | D=128 | K=128 | s=574.7038 | λ'=[0.0]
+[λ'=0] iters 100（max_iters）| train rel_err 0.0010 ones 0.502 | held-out rel_err 0.0014 ones 0.502 | used 128/128 | 41.1 s
+[ae] PSNR 25.760 | SSIM 0.6995 | MS-SSIM 0.9218 | bpp None | ones None | enc 0.008 s dec 0.016 s
+[cae] PSNR 24.252 | SSIM 0.6453 | MS-SSIM 0.8718 | bpp 2.004272458518386 | ones 0.5647631576657295 | enc 0.009 s dec 0.016 s
+[bp_main_lam0] PSNR 23.705 | SSIM 0.6158 | MS-SSIM 0.8192 | bpp 2.004272458518386 | ones 0.1582766529917717 | enc 0.566 s dec 0.005 s
+[bp_main_lam0.001] PSNR 22.551 | SSIM 0.5818 | MS-SSIM 0.7696 | bpp 2.004272458518386 | ones 0.07505926765501499 | enc 0.560 s dec 0.005 s
+[bp_main_lam0.01] PSNR 20.468 | SSIM 0.4949 | MS-SSIM 0.6308 | bpp 2.004272458518386 | ones 0.04691504586488009 | enc 0.547 s dec 0.005 s
+[bp_main_lam0.1] PSNR 12.378 | SSIM 0.1879 | MS-SSIM 0.2168 | bpp 2.004272458518386 | ones 0.03843392249196768 | enc 0.613 s dec 0.005 s
+[bp_main_v0.0156_lam0] PSNR 25.269 | SSIM 0.6765 | MS-SSIM 0.9004 | bpp 2.004272458518386 | ones 0.515988698899746 | enc 0.718 s dec 0.005 s
+[ex001_cae_s0] PSNR 26.740 | SSIM 0.7368 | MS-SSIM 0.9299 | bpp 2.004272458518386 | ones 0.4984512317180634 | enc 0.026 s dec 0.021 s
+[ex001_cae_s1] PSNR 25.995 | SSIM 0.6959 | MS-SSIM 0.9168 | bpp 2.004272458518386 | ones 0.497471082508564 | enc 0.025 s dec 0.020 s
+[ex001_cae_s2] PSNR 26.075 | SSIM 0.7084 | MS-SSIM 0.9212 | bpp 2.004272458518386 | ones 0.49495099276304244 | enc 0.025 s dec 0.021 s

@@ -1,0 +1,589 @@
+diff --git a/programs/ex001_div2k_bfr_cae/evaluate.py b/programs/ex001_div2k_bfr_cae/evaluate.py
+index 063172f..2600207 100644
+--- a/programs/ex001_div2k_bfr_cae/evaluate.py
++++ b/programs/ex001_div2k_bfr_cae/evaluate.py
+@@ -26,7 +26,7 @@ from tqdm import tqdm
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ from data import KODAK_DIR, kodak_dataset, list_kodak  # noqa: E402
+-from model import CAE, bpp_from_shapes, bsc, load_model  # noqa: E402
++from model import BER_NORM, CAE, bpp_from_shapes, bsc, decode_with_ber, load_model  # noqa: E402
+ from train import git_info, per_image_mse, psnr_from_mse  # noqa: E402
+ 
+ DEFAULT_BER_LIST = [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1]
+@@ -69,29 +69,52 @@ def mask_generator(device, mask_seed, ber):
+     return torch.Generator(device=device).manual_seed(mask_seed * 1_000_003 + round(ber * 1e6))
+ 
+ 
++def decoder_ber(ber, cond=None):
++    """BER を条件とする Decoder（order_012 の C10）に与える p を決める．CAE ではこの値は用いられない．
++
++    Args:
++        ber (float): 通信路の設定 BER．
++        cond (str | None): None または "true"（設定 BER をそのまま与える），"fixed:X"（常に X），
++            "reverse"（BER_NORM - ber．真の BER と逆の大小関係の値）．
++    Returns:
++        float: Decoder に与える p．
++    """
++    if cond is None or cond == "true":
++        return ber
++    if cond.startswith("fixed:"):
++        return float(cond.split(":", 1)[1])
++    if cond == "reverse":
++        return round(BER_NORM - ber, 10)
++    raise ValueError(f"未知の条件入力の指定: {cond}")
++
++
+ @torch.no_grad()
+-def evaluate_ber(model, dataset, ber, mask_seed=0):
++def evaluate_ber(model, dataset, ber, mask_seed=0, cond=None):
+     """1 つの BER でデータセット全体を評価する．
+ 
++    反転マスクは cond によらず (mask_seed, ber) で決まるため，cond を変えても受信ビット列は同一である．
++
+     Args:
+         model (CAE): 評価するモデル．
+         dataset (Dataset): 画像 (3, H, W) を返すデータセット．
+         ber (float): ビット反転確率．
+         mask_seed (int | None): 反転マスクの乱数シード．None なら大域乱数（参照実装と同じ挙動）．
++        cond (str | None): C10 の反転経路の Decoder に与える p の指定（decoder_ber を参照）．クリーン経路は常に p = 0．
+     Returns:
+-        dict: "ber"，各指標の画像平均，"per_image"（画像ごとの指標のリスト）．
++        dict: "ber"，"decoder_p"，各指標の画像平均，"per_image"（画像ごとの指標のリスト）．
+     """
+     model.eval()
+     device = next(model.parameters()).device
+     gen = None if mask_seed is None else mask_generator(device, mask_seed, ber)
++    p_in = decoder_ber(ber, cond)
+     per_image = []
+     for i in tqdm(range(len(dataset)), leave=False, desc=f"BER={ber:g}"):
+         x = dataset[i].unsqueeze(0).to(device)
+         x_hat, _, z_hat = model(x)
+-        x_tilde = model.decode(bsc(z_hat, ber, gen))
++        x_tilde = decode_with_ber(model, bsc(z_hat, ber, gen), p_in)
+         per_image.append(image_metrics(x, x_hat, x_tilde, z_hat))
+     summary = {k: float(np.mean([m[k] for m in per_image])) for k in per_image[0]}
+-    return {"ber": ber, **summary, "per_image": per_image}
++    return {"ber": ber, "decoder_p": p_in, **summary, "per_image": per_image}
+ 
+ 
+ def evaluate_checkpoint(weight_path, latent_channels, ber_list, kodak_dir=KODAK_DIR, kodak_limit=None,
+diff --git a/programs/ex001_div2k_bfr_cae/evaluate_valid.py b/programs/ex001_div2k_bfr_cae/evaluate_valid.py
+index a102174..cb52b9a 100644
+--- a/programs/ex001_div2k_bfr_cae/evaluate_valid.py
++++ b/programs/ex001_div2k_bfr_cae/evaluate_valid.py
+@@ -5,9 +5,13 @@
+ 反転マスクは evaluate.mask_generator（mask_seed = 0，(mask_seed, BER) ごとに画像順に生成）で生成し，全モデルで同一．
+ 学習時の検証（val_mask_seed = 1234，学習 BER のみ）とは別のマスクである．Kodak は読み込まない．
+ 
++BER を条件とする Decoder（order_012 の C10）では，反転経路の Decoder に設定 BER（--cond true，既定）を与える．
++--cond で Decoder に与える p のみを変えると（fixed:X，reverse），受信ビット列を固定したまま条件入力の影響を調べられる
++（追加学習なしのアブレーション．CAE の run は条件入力を持たないため --cond true 以外ではスキップする）．
++
+ 出力（run ディレクトリ内．既存のファイルは --overwrite なしでは上書きしない）:
+-    eval_div2k_valid_epoch{NNN}.json : BER ごとの指標の画像平均と画像ごとの値，チェックポイント，学習設定
+-    recon_div2k_valid_epoch{NNN}.npz : 代表画像（RECON_IMAGES）の中央 RECON_CROP 四方の復元（BER = RECON_BERS，uint8）
++    eval_div2k_valid_epoch{NNN}[_cond{指定}].json : BER ごとの指標の画像平均と画像ごとの値，チェックポイント，学習設定
++    recon_div2k_valid_epoch{NNN}[_cond{指定}].npz : 代表画像（RECON_IMAGES）の中央 RECON_CROP 四方の復元（BER = RECON_BERS，uint8）
+ 
+ 実行例:
+     python programs/ex001_div2k_bfr_cae/evaluate_valid.py --root outputs/ex0016_div2k_bfr_cae_c9 --epoch 100 --parallel 3
+@@ -27,8 +31,8 @@ import torch
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ from data import DIV2K_VALID_DIR, ImageFiles, div2k_valid_transform, list_div2k  # noqa: E402
+-from evaluate import DEFAULT_BER_LIST, evaluate_ber, mask_generator  # noqa: E402
+-from model import CAE, bsc, load_model  # noqa: E402
++from evaluate import DEFAULT_BER_LIST, decoder_ber, evaluate_ber, mask_generator  # noqa: E402
++from model import CAEBerCond, bsc, decode_with_ber, load_model, model_spec  # noqa: E402
+ from train import git_info  # noqa: E402
+ 
+ MASK_SEED = 0
+@@ -63,14 +67,46 @@ def _center_crop_uint8(img, size):
+     return crop.permute(1, 2, 0).cpu().numpy()
+ 
+ 
++def output_suffix(cond):
++    """条件入力の指定から出力ファイル名の接尾辞を作る（"true" は接尾辞なし）．
++
++    Args:
++        cond (str): "true"，"fixed:X"，"reverse"．
++    Returns:
++        str: 例 ""，"_condfixed0.05"，"_condreverse"．
++    """
++    return "" if cond == "true" else "_cond" + cond.replace(":", "")
++
++
+ @torch.no_grad()
+-def save_reconstructions(model, dataset, path):
++def film_table(model, ps=None):
++    """C10 の FiLM 係数を p ごとに求める（条件入力の利用状況の記録用）．
++
++    Args:
++        model (CAEBerCond): モデル．
++        ps (list[float] | None): 調べる p．None なら 0〜0.10．
++    Returns:
++        list[dict]: p ごとの Δγ と β の平均絶対値・最大絶対値．
++    """
++    ps = ps or [round(0.01 * i, 2) for i in range(11)]
++    device = next(model.parameters()).device
++    rows = []
++    for p in ps:
++        dg, beta = model.film.coefficients(model.condition(p, 1, device))
++        rows.append({"p": p, "dgamma_absmean": dg.abs().mean().item(), "dgamma_absmax": dg.abs().max().item(),
++                     "beta_absmean": beta.abs().mean().item(), "beta_absmax": beta.abs().max().item()})
++    return rows
++
++
++@torch.no_grad()
++def save_reconstructions(model, dataset, path, cond="true"):
+     """代表画像の原画像と復元（BER ごと）の中央部分を保存する．反転マスクは評価と同じ生成器の先頭から生成する．
+ 
+     Args:
+         model (CAE): モデル．
+         dataset (ImageFiles): DIV2K Validation．
+         path (Path): 保存先（.npz）．
++        cond (str): C10 の Decoder に与える p の指定（evaluate.decoder_ber）．
+     Returns:
+         None
+     """
+@@ -82,7 +118,7 @@ def save_reconstructions(model, dataset, path):
+         for i in range(max(images) + 1):  # 評価と同じマスク列とするため，先頭から順に生成する
+             x = dataset[i].unsqueeze(0).to(device)
+             _, _, z_hat = model(x)
+-            x_tilde = model.decode(bsc(z_hat, ber, gen))
++            x_tilde = decode_with_ber(model, bsc(z_hat, ber, gen), decoder_ber(ber, cond))
+             if i in images:
+                 arrays[f"ber{ber:g}_img{i}"] = _center_crop_uint8(x_tilde, RECON_CROP)
+                 arrays[f"orig_img{i}"] = _center_crop_uint8(x, RECON_CROP)
+@@ -94,37 +130,45 @@ def evaluate_run(job):
+     """1 つの run を評価して保存する（並列実行時の子プロセスの入口）．
+ 
+     Args:
+-        job (tuple): (run_dir (str), epoch (int), ber_list (list[float]), val_limit (int | None), overwrite (bool))．
++        job (tuple): (run_dir (str), epoch (int), ber_list (list[float]), val_limit (int | None), overwrite (bool)，
++            cond (str))．cond は C10 の Decoder に与える p の指定（"true"，"fixed:X"，"reverse"）．
+     Returns:
+         str: 処理の結果の 1 行の要約．
+     """
+-    run_dir, epoch, ber_list, val_limit, overwrite = job
++    run_dir, epoch, ber_list, val_limit, overwrite, cond = job
+     run_dir = Path(run_dir)
+-    out = run_dir / f"eval_div2k_valid_epoch{epoch:03d}.json"
++    suffix = output_suffix(cond)
++    out = run_dir / f"eval_div2k_valid_epoch{epoch:03d}{suffix}.json"
+     if out.exists() and not overwrite:
+         return f"[skip] {out}"
++    cfg = json.load(open(run_dir / "config.json"))
++    ModelClass, kwargs = model_spec(cfg)
++    if cond != "true" and not (ModelClass is CAEBerCond and kwargs["cond_mode"] == "ber"):
++        return f"[skip] {run_dir}（条件入力を持たないモデルのため --cond {cond} は対象外）"
+     ckpt = checkpoint_path(run_dir, epoch)
+     if ckpt is None:
+         return f"[missing] {run_dir} epoch {epoch}"
+-    cfg = json.load(open(run_dir / "config.json"))
+     device = "cuda" if torch.cuda.is_available() else "cpu"
+-    model = load_model(CAE, ckpt, latent_channels=cfg["latent_channels"]).to(device).eval()
++    model = load_model(ModelClass, ckpt, **kwargs).to(device).eval()
+     dataset = ImageFiles(list_div2k(DIV2K_VALID_DIR, "valid", val_limit), div2k_valid_transform(None))
+     t0 = time.time()
+-    results = [evaluate_ber(model, dataset, p, MASK_SEED) for p in ber_list]
++    results = [evaluate_ber(model, dataset, p, MASK_SEED, cond) for p in ber_list]
+     elapsed = time.time() - t0
+-    save_reconstructions(model, dataset, run_dir / f"recon_div2k_valid_epoch{epoch:03d}.npz")
++    save_reconstructions(model, dataset, run_dir / f"recon_div2k_valid_epoch{epoch:03d}{suffix}.npz", cond)
+     summary = {"checkpoint": str(ckpt), "epoch": epoch, "mask_seed": MASK_SEED, "time_sec": elapsed,
++               "decoder_cond": cond, "film": film_table(model) if isinstance(model, CAEBerCond) else None,
+                "dataset": {"name": "DIV2K official Validation", "num_images": len(dataset),
+                            "files": [Path(f).name for f in dataset.files],
+                            "preprocess": "8 の倍数となる最大の中央切り出し"},
+                "train_config": {k: cfg.get(k) for k in ("method", "train_ber_max", "distill_lambda", "clean_weight",
+-                                                        "distill_layer", "scheduler_monitor", "seed", "epochs")},
++                                                        "distill_layer", "scheduler_monitor", "seed", "epochs",
++                                                        "model", "cond_mode", "ber_sampling", "train_ber_values",
++                                                        "val_bers")},
+                "git": git_info(), "results": results}
+     with open(out, "w") as f:
+         json.dump(summary, f, indent=1, ensure_ascii=False)
+     r0, r1 = results[0], results[-1]
+-    return (f"[done] {run_dir} epoch {epoch} | BER {r0['ber']:g} PSNR {r0['psnr']:.3f} | "
++    return (f"[done] {run_dir} epoch {epoch} cond {cond} | BER {r0['ber']:g} PSNR {r0['psnr']:.3f} | "
+             f"BER {r1['ber']:g} PSNR {r1['psnr']:.3f} | {elapsed:.0f} s")
+ 
+ 
+@@ -148,8 +192,12 @@ def main(argv=None):
+     p.add_argument("--val-limit", type=int)
+     p.add_argument("--parallel", type=int, default=1)
+     p.add_argument("--overwrite", action="store_true")
++    p.add_argument("--cond", nargs="+", default=["true"],
++                   help='C10 の Decoder に与える p（"true"，"fixed:X"，"reverse"．複数指定可）')
+     a = p.parse_args(argv)
+-    jobs = [(str(r), a.epoch, a.ber, a.val_limit, a.overwrite) for r in find_runs(a.root)]
++    for c in a.cond:
++        decoder_ber(0.05, c)  # 指定の書式を先に検査する
++    jobs = [(str(r), a.epoch, a.ber, a.val_limit, a.overwrite, c) for c in a.cond for r in find_runs(a.root)]
+     if a.parallel <= 1:
+         for job in jobs:
+             print(evaluate_run(job), flush=True)
+diff --git a/programs/ex001_div2k_bfr_cae/model.py b/programs/ex001_div2k_bfr_cae/model.py
+index 8719ea1..2127d7e 100644
+--- a/programs/ex001_div2k_bfr_cae/model.py
++++ b/programs/ex001_div2k_bfr_cae/model.py
+@@ -245,6 +245,145 @@ class CAE(nn.Module):
+         return self.decode(z_hat), z, z_hat
+ 
+ 
++# ===== order_012：BER を条件とする Decoder（C10）=====
++FILM_LAYER = 2        # FiLM を適用する Decoder の添字（最初の PixelShuffle + LeakyReLU の出力，128 ch，H/4 x W/4）
++FILM_CHANNELS = 128   # FILM_LAYER の出力チャネル数
++FILM_HIDDEN = 64      # FiLM 係数を生成する MLP の中間次元
++BER_NORM = 0.1        # p の正規化（p / BER_NORM．学習・評価の BER 範囲 0〜0.10 を 0〜1 に写す）
++CONST_COND = 0.5      # cond_mode="const"（容量対照 C）の正規化後の固定入力（p = 0.05 相当）
++COND_MODES = ("ber", "const")
++
++
++class FiLM(nn.Module):
++    """スカラー条件 p からチャネル別の scale / shift を生成し，特徴に適用する（Feature-wise Linear Modulation）．
++
++    h' = (1 + Δγ(c)) ⊙ h + β(c)，[Δγ, β] = W2 LeakyReLU(W1 c + b1) + b2，c = p / BER_NORM．
++    W2，b2 を 0 で初期化するため，学習開始時は恒等変換となる．
++    """
++
++    def __init__(self, channels=FILM_CHANNELS, hidden=FILM_HIDDEN):
++        """
++        Args:
++            channels (int): 変調する特徴のチャネル数．
++            hidden (int): MLP の中間次元．
++        """
++        super().__init__()
++        self.channels = channels
++        self.mlp = nn.Sequential(nn.Linear(1, hidden), nn.LeakyReLU(), nn.Linear(hidden, 2 * channels))
++        nn.init.zeros_(self.mlp[2].weight)
++        nn.init.zeros_(self.mlp[2].bias)
++
++    def coefficients(self, c):
++        """正規化済みの条件から (Δγ, β) を求める．
++
++        Args:
++            c (torch.Tensor): 正規化済みの条件．形状 (B,)．
++        Returns:
++            tuple[torch.Tensor, torch.Tensor]: Δγ，β．いずれも形状 (B, channels)．
++        """
++        out = self.mlp(c.view(-1, 1))
++        return out[:, :self.channels], out[:, self.channels:]
++
++    def forward(self, h, c):
++        """特徴を変調する．
++
++        Args:
++            h (torch.Tensor): 特徴．形状 (B, channels, h, w)．
++            c (torch.Tensor): 正規化済みの条件．形状 (B,)．
++        Returns:
++            torch.Tensor: 変調後の特徴．形状 (B, channels, h, w)．
++        """
++        d_gamma, beta = self.coefficients(c)
++        return (1 + d_gamma)[:, :, None, None] * h + beta[:, :, None, None]
++
++
++class CAEBerCond(CAE):
++    """Decoder に通信路の BER を条件入力する CAE（order_012 の C10）．
++
++    Encoder，二値化，潜在の形状，Decoder の各層は CAE と同一であり，Decoder の FILM_LAYER の出力に FiLM を挿入する．
++    CAE の部分を先に生成するため，同じ seed では CAE の部分の初期値が CAE と一致する．
++    cond_mode="ber"  : FiLM の入力は p / BER_NORM（B：C10-oracle）．
++    cond_mode="const": FiLM の入力は p によらず CONST_COND（C：構造・パラメータ数の対照）．
++    """
++
++    def __init__(self, latent_channels=128, cond_mode="ber"):
++        """
++        Args:
++            latent_channels (int): 潜在チャネル数 C．
++            cond_mode (str): "ber" または "const"．
++        """
++        if cond_mode not in COND_MODES:
++            raise ValueError(f"未知の cond_mode: {cond_mode}")
++        super().__init__(latent_channels)
++        self.cond_mode = cond_mode
++        self.film = FiLM()
++
++    def condition(self, p, batch, device):
++        """BER p を FiLM の入力（正規化済み，(B,)）に変換する．
++
++        Args:
++            p (float | torch.Tensor | None): 設定 BER．スカラーまたは形状 (B,)．None は 0 とみなす．
++            batch (int): バッチサイズ B．
++            device (torch.device): デバイス．
++        Returns:
++            torch.Tensor: 形状 (B,) の正規化済み条件．
++        """
++        if self.cond_mode == "const":
++            return torch.full((batch,), CONST_COND, device=device)
++        p = torch.as_tensor(0.0 if p is None else p, dtype=torch.float32, device=device)
++        if p.dim() == 0:
++            p = p.expand(batch)
++        if p.shape != (batch,):
++            raise ValueError(f"p の形状が不正: {tuple(p.shape)}（期待値 ({batch},)）")
++        return p / BER_NORM
++
++    def decode(self, z_bits, p=0.0):
++        """二値潜在と BER から画像を復元する（Clip STE 込み）．
++
++        Args:
++            z_bits (torch.Tensor): 二値潜在．形状 (B, C, H/8, W/8)．
++            p (float | torch.Tensor): Decoder に与える BER（スカラーまたは (B,)）．クリーン経路は 0．
++        Returns:
++            torch.Tensor: 復元画像．形状 (B, 3, H, W)．
++        """
++        h = self.decoder[:FILM_LAYER + 1](z_bits)
++        h = self.film(h, self.condition(p, z_bits.size(0), z_bits.device))
++        return clip_ste(self.decoder[FILM_LAYER + 1:](h))
++
++    def decode_with_features(self, z_bits, layer, p=0.0):
++        """C10 では中間特徴の取り出しに対応しない（自己蒸留とは組み合わせない）．"""
++        raise NotImplementedError("CAEBerCond は decode_with_features に対応しない")
++
++
++def model_spec(cfg):
++    """学習設定からモデルのクラスと引数を決める（CAE / CAEBerCond）．
++
++    Args:
++        cfg (dict): 学習設定（config.json または hp）．"model"（"cae" または "ber_cond"），"cond_mode"，"latent_channels" を参照する．
++    Returns:
++        tuple[type, dict]: モデルのクラスと，load_model に渡すキーワード引数．
++    """
++    kwargs = {"latent_channels": cfg["latent_channels"]}
++    if cfg.get("model", "cae") == "ber_cond":
++        return CAEBerCond, {**kwargs, "cond_mode": cfg.get("cond_mode", "ber")}
++    return CAE, kwargs
++
++
++def decode_with_ber(model, z_bits, p):
++    """モデルの種類によらず復元する（CAEBerCond には p を渡し，CAE は p を用いない）．
++
++    Args:
++        model (CAE): モデル．
++        z_bits (torch.Tensor): 二値潜在．形状 (B, C, H/8, W/8)．
++        p (float | torch.Tensor): Decoder に与える BER．
++    Returns:
++        torch.Tensor: 復元画像．形状 (B, 3, H, W)．
++    """
++    if isinstance(model, CAEBerCond):
++        return model.decode(z_bits, p)
++    return model.decode(z_bits)
++
++
+ def bpp_from_shapes(latent_shape, image_shape):
+     """二値潜在のビット数から bpp（bits per pixel）を計算する．
+ 
+diff --git a/programs/ex001_div2k_bfr_cae/train.py b/programs/ex001_div2k_bfr_cae/train.py
+index 126a987..9e9c21d 100644
+--- a/programs/ex001_div2k_bfr_cae/train.py
++++ b/programs/ex001_div2k_bfr_cae/train.py
+@@ -16,6 +16,12 @@
+     bfr_cae_c13 : L = w * MSE(x, x_hat) + (1 - w) * MSE(x, x_tilde)（w = clean_weight ≠ 0.5．B0 は w = 0.5）
+     order_011 の実行（--preset order011_screening / order011_main）では，全手法で distill_layer = 5 の特徴距離を
+     記録し，ReduceLROnPlateau と best の選択は共通の検証 L_B0（scheduler_monitor = "loss_b0"）で行う．
++    order_012 の C10（BER を条件とする Decoder，oracle：BSC の設定 BER p を Decoder に与える）と対照:
++    bfr_cae_multi_xor : A．B0 と同じ CAE・損失を，ミニバッチごとに p ∈ train_ber_values から一様抽出して学習
++    bfr_cae_c10       : B．CAEBerCond（cond_mode="ber"），x_hat = D(z, 0)，x_tilde = D(z⊕m, p)
++    bfr_cae_c10_const : C．CAEBerCond（cond_mode="const"），FiLM の入力を定数に固定（構造・パラメータ数の対照）
++    order_012 の実行（--preset order012_*）では，検証を val_bers の各 BER で行い，ReduceLROnPlateau と best の選択は
++    その B0 形式の検証損失の単純平均（val の "loss"）で行う．
+ 
+ 学習条件の既定値は参照実装 Notebook（01_train.ipynb）と同一:
+     Adam(lr=1e-4)，ReduceLROnPlateau(min, factor=0.3, patience=3, 監視=検証損失)，
+@@ -52,7 +58,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".ai", "ai-dev-kit", "src"))
+ from data import PROJECT_ROOT, load_dataloader  # noqa: E402
+ from machine_learning_utils import ResultLogger  # noqa: E402
+-from model import CAE, flip_bits, load_model, sample_flip_mask  # noqa: E402
++from model import CAE, decode_with_ber, flip_bits, load_model, model_spec, sample_flip_mask  # noqa: E402
+ 
+ EXPERIMENT = "ex0011_div2k_bfr_cae_div2kval"
+ PROTOCOL = "div2k_official_val"
+@@ -72,6 +78,13 @@ METHODS = {
+                    "train_mask_rng": "dedicated"},
+     "bfr_cae_c13": {"objective": "weighted", "ber_sampling": "fixed", "bsc_grad": "xor",
+                     "train_mask_rng": "dedicated"},
++    # order_012（学習 BER は train_ber_values からミニバッチごとに一様抽出．train_ber_max はその最大値）
++    "bfr_cae_multi_xor": {"objective": "average", "ber_sampling": "discrete", "bsc_grad": "xor",
++                          "train_mask_rng": "dedicated", "model": "cae"},
++    "bfr_cae_c10": {"objective": "average", "ber_sampling": "discrete", "bsc_grad": "xor",
++                    "train_mask_rng": "dedicated", "model": "ber_cond", "cond_mode": "ber"},
++    "bfr_cae_c10_const": {"objective": "average", "ber_sampling": "discrete", "bsc_grad": "xor",
++                          "train_mask_rng": "dedicated", "model": "ber_cond", "cond_mode": "const"},
+ }
+ # 手法ごとのハイパーパラメータ（キー名，ディレクトリ名の接頭辞）
+ METHOD_PARAMS = {"bfr_cae_c9": ("distill_lambda", "lam"), "bfr_cae_c13": ("clean_weight", "w")}
+@@ -112,6 +125,8 @@ DEFAULTS = {
+ # clean_weight: C13 の対照．B0（0.5）の両側の 2 値とする．
+ _ORDER011_COMMON = {"distill_layer": DISTILL_LAYER, "distill_lambda": 0.0, "clean_weight": 0.5,
+                     "scheduler_monitor": "loss_b0"}
++TRAIN_BER_VALUES_012 = [round(0.01 * i, 2) for i in range(11)]  # 0, 0.01, ..., 0.10
++_ORDER012_COMMON = {"train_ber_values": TRAIN_BER_VALUES_012, "val_bers": [0.0, 0.05, 0.1]}
+ PRESETS = {
+     "order011_screening": {
+         "search_space": {"methods": ["bfr_cae_fixed_xor", "bfr_cae_c9", "bfr_cae_c13"], "latent_channels": [128],
+@@ -137,6 +152,21 @@ PRESETS = {
+         "common": {**_ORDER011_COMMON, "epochs": 200},
+         "output_root": "ex0016_div2k_bfr_cae_c9",
+     },
++    # order_012：C10（oracle）．A / B / C は同じ学習 BER 分布・マスク・最適化・検証で比較する．
++    # 学習 BER: ミニバッチごとに {0, 0.01, ..., 0.10} から一様抽出（np.random.default_rng(seed)）．
++    # 検証: BER {0, 0.05, 0.10}（val_mask_seed 1234，BER ごとに生成器を初期化）の B0 形式の損失の単純平均．
++    "order012_screening": {
++        "search_space": {"methods": ["bfr_cae_multi_xor", "bfr_cae_c10", "bfr_cae_c10_const"], "latent_channels": [128],
++                         "lr": [1e-4], "train_ber_max": [0.1], "seeds": [0]},
++        "common": {**_ORDER012_COMMON, "epochs": 100},
++        "output_root": "ex0017_div2k_bfr_cae_c10",
++    },
++    "order012_main": {
++        "search_space": {"methods": ["bfr_cae_multi_xor", "bfr_cae_c10", "bfr_cae_c10_const"], "latent_channels": [128],
++                         "lr": [1e-4], "train_ber_max": [0.1], "seeds": [0, 1, 2]},
++        "common": {**_ORDER012_COMMON, "epochs": 200},
++        "output_root": "ex0017_div2k_bfr_cae_c10",
++    },
+ }
+ 
+ LOG_KEYS = ["loss", "mse_clean", "mse_flip", "psnr_clean", "psnr_flip", "mse_hat_tilde", "ber"]
+@@ -275,7 +305,7 @@ def _forward_paths(model, inputs, flip_grad, ber, generator, bsc_grad, distill_l
+         mask = sample_flip_mask(z_in, ber, generator) if ber > 0 else None  # bsc と同じ乱数消費
+         z_tilde = flip_bits(z_in, mask, bsc_grad) if mask is not None else z_in
+         if distill_layer is None:
+-            outputs["x_tilde"] = model.decode(z_tilde)
++            outputs["x_tilde"] = decode_with_ber(model, z_tilde, ber)  # C10 には設定 BER を与える．CAE は従来どおり
+         else:
+             outputs["x_tilde"], outputs["feat_noisy"] = model.decode_with_features(z_tilde, distill_layer)
+     return outputs, mask
+@@ -328,6 +358,8 @@ def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean",
+         loss.backward()
+         result["grad_norm_encoder"] = _grad_norm(model.encoder)
+         result["grad_norm_decoder"] = _grad_norm(model.decoder)
++        if hasattr(model, "film"):
++            result["grad_norm_film"] = _grad_norm(model.film)
+         torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip)
+         optimizer.step()
+     with torch.no_grad():
+@@ -347,6 +379,9 @@ def _batch_ber(hp, training, ber_rng):
+     """
+     if training and hp["ber_sampling"] == "uniform":
+         return float(ber_rng.uniform(0.0, hp["train_ber_max"]))
++    if training and hp["ber_sampling"] == "discrete":  # order_012：候補から一様抽出（p = 0 を含む）
++        values = hp["train_ber_values"]
++        return float(values[int(ber_rng.integers(len(values)))])
+     return float(hp["train_ber_max"])
+ 
+ 
+@@ -388,6 +423,29 @@ def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None, mask_gen=Non
+     return {k: (v if k in FP_KEYS else v / count) for k, v in totals.items()}
+ 
+ 
++def validate(model, val_loader, hp):
++    """DIV2K Validation で検証する．val_bers があれば各 BER で検証し，全指標を BER 間で単純平均する（order_012）．
++
++    各 BER の検証は epoch（検証）と同じく val_mask_seed で初期化した生成器を用いるため，全エポック・全モデルで同一のマスクとなる．
++    C10 の反転経路には各検証 BER（設定値）を与える．
++
++    Args:
++        model (CAE): モデル．
++        val_loader (DataLoader): 検証データローダ．
++        hp (dict): ハイパーパラメータ（val_bers が無ければ従来どおり train_ber_max の 1 点で検証）．
++    Returns:
++        dict[str, float]: 指標の BER 平均（"loss" は B0 形式の検証損失の平均）と，BER ごとの値（キー "b{BER}_{指標}"）．
++    """
++    if not hp.get("val_bers"):
++        return epoch(model, val_loader, None, hp)
++    per = {b: epoch(model, val_loader, None, {**hp, "train_ber_max": b}) for b in hp["val_bers"]}
++    first = per[hp["val_bers"][0]]
++    res = {k: float(np.mean([r[k] for r in per.values()])) for k in first}
++    for b, r in per.items():
++        res.update({f"b{b:g}_{k}": r[k] for k in LOG_KEYS})
++    return res
++
++
+ def _rng_state(train_loader, ber_rng, mask_gen=None):
+     """学習の再開に必要な乱数状態を収集する．"""
+     state = {
+@@ -441,6 +499,10 @@ def _log_names(hp=None):
+         names += [f"{s}_{k}" for s in ("train", "val") for k in DISTILL_KEYS]
+     if hp is not None and _with_fp(hp):
+         names += [f"train_{k}" for k in FP_KEYS]
++    if hp is not None and hp.get("model") == "ber_cond":
++        names += ["train_grad_norm_film"]
++    if hp is not None and hp.get("val_bers"):
++        names += [f"val_b{b:g}_{k}" for b in hp["val_bers"] for k in LOG_KEYS]
+     return names
+ 
+ 
+@@ -453,6 +515,10 @@ def _log_row(ep, lr, elapsed, train_res, val_res, hp=None):
+         row += [res.get(k) for res in (train_res, val_res) for k in DISTILL_KEYS]
+     if hp is not None and _with_fp(hp):
+         row += [train_res.get(k) for k in FP_KEYS]
++    if hp is not None and hp.get("model") == "ber_cond":
++        row += [train_res.get("grad_norm_film")]
++    if hp is not None and hp.get("val_bers"):
++        row += [val_res.get(f"b{b:g}_{k}") for b in hp["val_bers"] for k in LOG_KEYS]
+     return row
+ 
+ 
+@@ -569,7 +635,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
+ 
+     monitor = hp.get("scheduler_monitor", "loss")  # ReduceLROnPlateau と best の選択に用いる検証の指標
+     train_loader, val_loader = load_dataloader(seed, batch_size, hp["data"])
+-    model = load_model(ModelClass, seed=seed, latent_channels=hp["latent_channels"])
++    model = load_model(ModelClass, seed=seed, **model_spec(hp)[1])
+     device = "cuda" if torch.cuda.is_available() else "cpu"
+     model.to(device)
+     optimizer, scheduler = _make_optimizer(model, hp)
+@@ -600,7 +666,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
+         logger.set_names(*_log_names(hp))
+         with torch.no_grad():
+             train_res = epoch(model, train_loader, None, hp)
+-            val_res = epoch(model, val_loader, None, hp)
++            val_res = validate(model, val_loader, hp)
+         logger(*_log_row(0, hp["lr"], 0.0, train_res, val_res, hp))
+         start, best = 1, {"loss": val_res[monitor], "epoch": 0}
+         torch.save(model.state_dict(), target_dir / "best_model.pth")
+@@ -609,11 +675,11 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
+         t0 = time.time()
+         train_res = epoch(model, train_loader, optimizer, hp, ber_rng, mask_gen)
+         with torch.no_grad():
+-            val_res = epoch(model, val_loader, None, hp)
++            val_res = validate(model, val_loader, hp)
+         lr = optimizer.param_groups[0]["lr"]
+         scheduler.step(val_res[monitor])
+         logger(*_log_row(ep, lr, time.time() - t0, train_res, val_res, hp))
+-        print(f"epoch {ep:03d} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
++        print(f"[{hp['method']} s{seed}] epoch {ep:03d}/{epochs} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
+               f"val PSNR clean {val_res['psnr_clean']:.2f} flip {val_res['psnr_flip']:.2f} | lr {lr:.2e}")
+         if val_res[monitor] < best["loss"]:  # best の選択は DIV2K Validation の損失（monitor）のみに基づく
+             best = {"loss": val_res[monitor], "epoch": ep}
+@@ -640,10 +706,11 @@ def validate_checkpoint(run_dir, which="last", num_workers=0):
+     cfg = json.load(open(run_dir / "config.json"))
+     weight = run_dir / ("last_checkpoint.pth" if which == "last" else "best_model.pth")
+     _, val_loader = load_dataloader(cfg["seed"], cfg["batch_size"], {**cfg["data"], "num_workers": num_workers})
+-    model = load_model(CAE, weight, seed=cfg["seed"], latent_channels=cfg["latent_channels"])
++    ModelClass, kwargs = model_spec(cfg)
++    model = load_model(ModelClass, weight, seed=cfg["seed"], **kwargs)
+     model.to("cuda" if torch.cuda.is_available() else "cpu")
+     with torch.no_grad():
+-        return epoch(model, val_loader, None, cfg)
++        return validate(model, val_loader, cfg)
+ 
+ 
+ def hparam_dirname(latent_channels, lr, train_ber_max, batch_size, method_param=None):
+@@ -752,9 +819,13 @@ def _run_job(job):
+     """
+     target, epochs, batch_size, seed, hp, save_epochs = job
+     extra = "".join(f" | {k}={hp[k]:g}" for k in ("distill_lambda", "clean_weight") if k in hp)
++    if hp.get("ber_sampling") == "discrete":
++        extra += f" | train BER ~ U{{{', '.join(f'{b:g}' for b in hp['train_ber_values'])}}} | val BERs {hp.get('val_bers')}"
++    if hp.get("model") == "ber_cond":
++        extra += f" | cond_mode={hp['cond_mode']}"
+     print(f"===== {hp['method']} | lc={hp['latent_channels']} (bpp={hp['bpp']:g}) | lr={hp['lr']:g} | "
+           f"ber_max={hp['train_ber_max']:g}{extra} | seed={seed} =====", flush=True)
+-    train(target, CAE, load_dataloader, epochs, batch_size, seed, hp, save_epochs)
++    train(target, model_spec(hp)[0], load_dataloader, epochs, batch_size, seed, hp, save_epochs)
+     return str(target)
+ 
+ 

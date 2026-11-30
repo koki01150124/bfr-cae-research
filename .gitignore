@@ -11,7 +11,18 @@ __pycache__/
 
 # Machine Learning
 datasets/
-outputs/
+# outputs は結果の数値・ログ・図・実行スクリプトのみ追跡する（重み・特徴量・復元画像は除外）
+outputs/**
+!outputs/**/
+!outputs/**/*.json
+!outputs/**/*.csv
+!outputs/**/*.log
+!outputs/**/*.txt
+!outputs/**/*.sh
+!outputs/**/code_snapshot/**
+!outputs/**/figures/**
+outputs/**/figures/qualitative/side_by_side/**
+outputs/**/figures/qualitative/lambda_sweep/**
 
 # API tokens
 tokens.json

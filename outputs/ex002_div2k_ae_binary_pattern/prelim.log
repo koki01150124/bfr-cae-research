@@ -1,0 +1,24 @@
+[patterns] tag=prelim_v1_bern | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.0, 0.01]
+[λ'=0] iters 47（objective_plateau）| train rel_err 0.0205 ones 0.024 | held-out rel_err 0.0259 ones 0.026 | used 36/128 | 5.5 s
+[λ'=0.01] iters 33（no_flip）| train rel_err 0.0244 ones 0.017 | held-out rel_err 0.0356 ones 0.019 | used 39/128 | 3.9 s
+[patterns] tag=prelim_v1_zero | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.0, 0.01]
+[λ'=0] iters 52（objective_plateau）| train rel_err 0.0216 ones 0.023 | held-out rel_err 0.0313 ones 0.026 | used 26/128 | 6.4 s
+[λ'=0.01] iters 32（objective_plateau）| train rel_err 0.0263 ones 0.015 | held-out rel_err 0.0380 ones 0.020 | used 24/128 | 3.3 s
+[patterns] tag=prelim_v0.125_bern | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.0, 0.01]
+[λ'=0] iters 100（max_iters）| train rel_err 0.0030 ones 0.098 | held-out rel_err 0.0061 ones 0.102 | used 107/128 | 15.6 s
+[λ'=0.01] iters 100（max_iters）| train rel_err 0.0098 ones 0.035 | held-out rel_err 0.0164 ones 0.056 | used 110/128 | 12.9 s
+[patterns] tag=prelim_v0.0156_bern | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.0, 0.01]
+[λ'=0] iters 100（max_iters）| train rel_err 0.0009 ones 0.506 | held-out rel_err 0.0014 ones 0.501 | used 128/128 | 19.3 s
+[λ'=0.01] iters 100（max_iters）| train rel_err 0.0088 ones 0.030 | held-out rel_err 0.0208 ones 0.063 | used 90/128 | 15.3 s
+[patterns] tag=prelim_v0.125_bern | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.001, 0.1]
+[λ'=0.001] iters 71（objective_plateau）| train rel_err 0.0047 ones 0.072 | held-out rel_err 0.0075 ones 0.087 | used 109/128 | 9.0 s
+[λ'=0.1] iters 27（no_flip）| train rel_err 0.0484 ones 0.012 | held-out rel_err 0.0708 ones 0.019 | used 36/128 | 3.5 s
+[patterns] tag=prelim_v0.0156_bern | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.001, 0.1]
+[λ'=0.001] iters 100（max_iters）| train rel_err 0.0024 ones 0.115 | held-out rel_err 0.0052 ones 0.310 | used 128/128 | 23.1 s
+[λ'=0.1] iters 25（objective_plateau）| train rel_err 0.1813 ones 0.007 | held-out rel_err 0.1699 ones 0.007 | used 1/128 | 1.9 s
+[patterns] tag=prelim_v0.125_bern_it300 | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.0, 0.01]
+[λ'=0] iters 149（objective_plateau）| train rel_err 0.0030 ones 0.099 | held-out rel_err 0.0062 ones 0.102 | used 107/128 | 20.1 s
+[λ'=0.01] iters 119（no_flip）| train rel_err 0.0098 ones 0.035 | held-out rel_err 0.0163 ones 0.056 | used 110/128 | 14.1 s
+[patterns] tag=prelim_v0.125_bern_ib | N=10000 | held-out=20000 | D=128 | K=128 | s=574.1838 | λ'=[0.0, 0.01]
+[λ'=0] iters 100（max_iters）| train rel_err 0.0030 ones 0.098 | held-out rel_err 0.0051 ones 0.173 | used 107/128 | 15.3 s
+[λ'=0.01] iters 100（max_iters）| train rel_err 0.0098 ones 0.035 | held-out rel_err 0.0134 ones 0.054 | used 110/128 | 12.5 s

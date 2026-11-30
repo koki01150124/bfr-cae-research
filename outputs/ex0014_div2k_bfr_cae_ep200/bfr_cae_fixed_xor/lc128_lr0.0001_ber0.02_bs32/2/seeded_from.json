@@ -1,0 +1,44 @@
+{
+    "source_dir": "/home/user/workspace/bfr-cae-research/outputs/ex0013_div2k_bfr_cae_ber_matched/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.02_bs32/2",
+    "source_epoch": 100,
+    "source_sha256": {
+        "config.json": "46cf288a9cbeacc877724452f6c5481361c884ebe78e29e96433485da1eb351b",
+        "log.json": "dd1b0549ba2833dfa340265f1ce4873c4e843c3c3e94556825ff8eaa3b04063c",
+        "best_model.pth": "e9a6c75492463209faf455489cf5c4e8875e35877c1e81983589a654943f1bf6",
+        "last_checkpoint.pth": "e65129c68fa6aea5b699dc89c0f10eff551b9dcb0b3627da431ca81c280a3fa8"
+    },
+    "copy_map": [
+        [
+            "config.json",
+            "config.json"
+        ],
+        [
+            "config.json",
+            "config_ep100.json"
+        ],
+        [
+            "log.json",
+            "log.json"
+        ],
+        [
+            "log.json",
+            "log_ep100.json"
+        ],
+        [
+            "best_model.pth",
+            "best_model.pth"
+        ],
+        [
+            "best_model.pth",
+            "best_model_ep100.pth"
+        ],
+        [
+            "last_checkpoint.pth",
+            "last_checkpoint.pth"
+        ],
+        [
+            "last_checkpoint.pth",
+            "checkpoint_epoch100.pth"
+        ]
+    ]
+}

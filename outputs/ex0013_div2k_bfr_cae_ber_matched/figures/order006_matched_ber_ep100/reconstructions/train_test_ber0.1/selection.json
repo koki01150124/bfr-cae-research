@@ -1,0 +1,111 @@
+{
+    "ber": 0.1,
+    "mask_seed": 0,
+    "runs": [
+        "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_xor/lc128_lr0.0001_ber0.1_bs32/0",
+        "outputs/ex0012_div2k_bfr_cae_obj_bsc/bfr_cae_fixed_flip_xor/lc128_lr0.0001_ber0.1_bs32/0"
+    ],
+    "checkpoint_name": "checkpoint_epoch100.pth",
+    "eval_name": "eval_kodak_epoch100.json",
+    "checkpoint_epochs": [
+        100,
+        100
+    ],
+    "selection": "指定",
+    "mean_psnr_drop_per_image": [
+        0.12893009185791016,
+        -0.19089221954345703,
+        -0.1828756332397461,
+        -0.2948160171508789,
+        0.10637950897216797,
+        -0.4038276672363281,
+        -0.15658092498779297,
+        0.06299495697021484,
+        -0.6581354141235352,
+        -0.3525257110595703,
+        0.10434722900390625,
+        -1.9040346145629883,
+        0.041382789611816406,
+        -0.06006908416748047,
+        -0.9503679275512695,
+        -0.3584022521972656,
+        -0.056819915771484375,
+        0.0887308120727539,
+        -0.10822677612304688,
+        -0.5230484008789062,
+        -0.10110092163085938,
+        -0.2214488983154297,
+        -0.47522544860839844,
+        -0.014295578002929688
+    ],
+    "images": [
+        {
+            "index": 5,
+            "file": "kodim06.png",
+            "panels": [
+                {
+                    "method": "bfr_cae_fixed_xor",
+                    "ber": 0.0,
+                    "psnr": 24.176422119140625,
+                    "psnr_eval_json": 24.176422119140625,
+                    "matches_eval": true
+                },
+                {
+                    "method": "bfr_cae_fixed_xor",
+                    "ber": 0.1,
+                    "psnr": 23.631017684936523,
+                    "psnr_eval_json": 23.631017684936523,
+                    "matches_eval": true
+                },
+                {
+                    "method": "bfr_cae_fixed_flip_xor",
+                    "ber": 0.0,
+                    "psnr": 22.230655670166016,
+                    "psnr_eval_json": 22.230655670166016,
+                    "matches_eval": true
+                },
+                {
+                    "method": "bfr_cae_fixed_flip_xor",
+                    "ber": 0.1,
+                    "psnr": 23.583715438842773,
+                    "psnr_eval_json": 23.583715438842773,
+                    "matches_eval": true
+                }
+            ]
+        },
+        {
+            "index": 19,
+            "file": "kodim20.png",
+            "panels": [
+                {
+                    "method": "bfr_cae_fixed_xor",
+                    "ber": 0.0,
+                    "psnr": 26.402692794799805,
+                    "psnr_eval_json": 26.402692794799805,
+                    "matches_eval": true
+                },
+                {
+                    "method": "bfr_cae_fixed_xor",
+                    "ber": 0.1,
+                    "psnr": 25.59009552001953,
+                    "psnr_eval_json": 25.59009552001953,
+                    "matches_eval": true
+                },
+                {
+                    "method": "bfr_cae_fixed_flip_xor",
+                    "ber": 0.0,
+                    "psnr": 23.54191780090332,
+                    "psnr_eval_json": 23.54191780090332,
+                    "matches_eval": true
+                },
+                {
+                    "method": "bfr_cae_fixed_flip_xor",
+                    "ber": 0.1,
+                    "psnr": 25.400611877441406,
+                    "psnr_eval_json": 25.400611877441406,
+                    "matches_eval": true
+                }
+            ]
+        }
+    ]
+}

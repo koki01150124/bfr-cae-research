@@ -1,0 +1,7 @@
+which,method,n,corr_within_train_ber
+epoch100,2-term + XOR,30,0.9043614498851859
+epoch100,1-term + XOR,30,0.8087384836939981
+epoch150,2-term + XOR,30,0.8488556001337482
+epoch150,1-term + XOR,30,0.7758090145976241
+epoch200,2-term + XOR,30,0.8757510150483357
+epoch200,1-term + XOR,30,0.6521741092525977

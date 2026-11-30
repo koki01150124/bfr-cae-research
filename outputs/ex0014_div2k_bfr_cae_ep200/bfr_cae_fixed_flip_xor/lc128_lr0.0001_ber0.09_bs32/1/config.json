@@ -1,0 +1,81 @@
+{
+    "epochs": 200,
+    "batch_size": 32,
+    "grad_clip": 1.0,
+    "scheduler_factor": 0.3,
+    "scheduler_patience": 3,
+    "val_mask_seed": 1234,
+    "data": {
+        "data_source": "div2k",
+        "div2k_train_dir": null,
+        "div2k_valid_dir": null,
+        "patch_size": 128,
+        "train_limit": null,
+        "val_limit": null,
+        "val_crop": null,
+        "num_workers": 8
+    },
+    "objective": "flip",
+    "ber_sampling": "fixed",
+    "bsc_grad": "xor",
+    "train_mask_rng": "dedicated",
+    "method": "bfr_cae_fixed_flip_xor",
+    "latent_channels": 128,
+    "lr": 0.0001,
+    "train_ber_max": 0.09,
+    "bpp": 2.0,
+    "protocol": "div2k_official_val",
+    "seed": 1,
+    "device": "cuda",
+    "torch": "2.13.0+cu130",
+    "git": {
+        "commit": "4daf39e59763c660c82d38f996cf00cc62359705",
+        "dirty_files": [
+            "programs/ex001_div2k_bfr_cae/check_continued_runs.py",
+            "programs/ex001_div2k_bfr_cae/prepare_continuation.py",
+            "tests/test_continuation.py"
+        ]
+    },
+    "run_history": [
+        {
+            "requested_epochs": 100,
+            "resumed_from_epoch": null,
+            "git": {
+                "commit": "9a18a00745ccf0b18f7e84e1efce29085b4fc70c",
+                "dirty_files": [
+                    "programs/ex001_div2k_bfr_cae/check_matched_runs.py",
+                    "tests/test_ber_matched.py"
+                ]
+            },
+            "started_at": "2026-10-30 06:59:19"
+        },
+        {
+            "requested_epochs": 200,
+            "resumed_from_epoch": 100,
+            "git": {
+                "commit": "4daf39e59763c660c82d38f996cf00cc62359705",
+                "dirty_files": [
+                    "programs/ex001_div2k_bfr_cae/check_continued_runs.py",
+                    "programs/ex001_div2k_bfr_cae/prepare_continuation.py",
+                    "tests/test_continuation.py"
+                ]
+            },
+            "started_at": "2026-10-31 20:58:47"
+        }
+    ],
+    "data_split": {
+        "train": {
+            "num_images": 800,
+            "dir": "/home/user/workspace/bfr-cae-research/datasets/raw/DIV2K_train_HR",
+            "first": "0001.png",
+            "last": "0800.png"
+        },
+        "valid": {
+            "num_images": 100,
+            "dir": "/home/user/workspace/bfr-cae-research/datasets/raw/DIV2K_valid_HR",
+            "first": "0801.png",
+            "last": "0900.png"
+        },
+        "test": "Kodak（evaluate.py でのみ使用）"
+    }
+}

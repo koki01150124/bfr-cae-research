@@ -1,0 +1,399 @@
+diff --git a/programs/ex001_div2k_bfr_cae/model.py b/programs/ex001_div2k_bfr_cae/model.py
+index cce1cc9..8719ea1 100644
+--- a/programs/ex001_div2k_bfr_cae/model.py
++++ b/programs/ex001_div2k_bfr_cae/model.py
+@@ -215,6 +215,24 @@ class CAE(nn.Module):
+         """
+         return clip_ste(self.decoder(z_bits))
+ 
++    def decode_with_features(self, z_bits, layer):
++        """二値潜在から画像を復元し，Decoder の中間特徴も返す（order_011，C9 の自己蒸留用）．
++
++        decode と同じモジュールを同じ順に実行するため，復元画像は decode(z_bits) と一致する．
++        layer は self.decoder（nn.Sequential）の添字で，その層の出力を特徴とする．
++        例: layer=5 は 3 個目の残差ブロックの出力（形状 (B, 128, H/4, W/4)）．
++
++        Args:
++            z_bits (torch.Tensor): 二値潜在．形状 (B, C, H/8, W/8)．
++            layer (int): 特徴を取り出す self.decoder の添字（0 <= layer < len(self.decoder)）．
++        Returns:
++            tuple[torch.Tensor, torch.Tensor]: 復元画像 (B, 3, H, W)，中間特徴（形状は layer に依存）．
++        """
++        if not 0 <= layer < len(self.decoder):
++            raise ValueError(f"layer は 0 以上 {len(self.decoder)} 未満で指定する: {layer}")
++        feat = self.decoder[:layer + 1](z_bits)
++        return clip_ste(self.decoder[layer + 1:](feat)), feat
++
+     def forward(self, x):
+         """クリーン経路の順伝播．
+ 
+diff --git a/programs/ex001_div2k_bfr_cae/train.py b/programs/ex001_div2k_bfr_cae/train.py
+index c39108c..66f4e60 100644
+--- a/programs/ex001_div2k_bfr_cae/train.py
++++ b/programs/ex001_div2k_bfr_cae/train.py
+@@ -11,6 +11,11 @@
+     bfr_cae_fixed_flip     : 1 項損失 L = MSE(x, x_tilde)，BSC の逆伝播は Abs（条件 C）
+     bfr_cae_fixed_flip_xor : 1 項損失，代数的 XOR（条件 D）
+     （条件 A は bfr_cae_fixed：2 項損失，Abs，学習時の反転マスクは大域乱数）
++    order_011 の C9 と C13 の対照（いずれも B0 = bfr_cae_fixed_xor と同じ二値化・STE・XOR・2 bpp・構造）:
++    bfr_cae_c9  : L = L_B0 + λ_distill * mean((φ(z⊕m) - sg[φ(z)])^2)．φ は Decoder の中間特徴（distill_layer）
++    bfr_cae_c13 : L = w * MSE(x, x_hat) + (1 - w) * MSE(x, x_tilde)（w = clean_weight ≠ 0.5．B0 は w = 0.5）
++    order_011 の実行（--preset order011_screening / order011_main）では，全手法で distill_layer = 5 の特徴距離を
++    記録し，ReduceLROnPlateau と best の選択は共通の検証 L_B0（scheduler_monitor = "loss_b0"）で行う．
+ 
+ 学習条件の既定値は参照実装 Notebook（01_train.ipynb）と同一:
+     Adam(lr=1e-4)，ReduceLROnPlateau(min, factor=0.3, patience=3, 監視=検証損失)，
+@@ -62,7 +67,15 @@ METHODS = {
+                            "train_mask_rng": "dedicated"},
+     "bfr_cae_fixed_flip_xor": {"objective": "flip", "ber_sampling": "fixed", "bsc_grad": "xor",
+                                "train_mask_rng": "dedicated"},
++    # order_011（λ_distill と clean_weight は METHOD_PARAMS で指定する）
++    "bfr_cae_c9": {"objective": "average", "ber_sampling": "fixed", "bsc_grad": "xor",
++                   "train_mask_rng": "dedicated"},
++    "bfr_cae_c13": {"objective": "weighted", "ber_sampling": "fixed", "bsc_grad": "xor",
++                    "train_mask_rng": "dedicated"},
+ }
++# 手法ごとのハイパーパラメータ（キー名，ディレクトリ名の接頭辞）
++METHOD_PARAMS = {"bfr_cae_c9": ("distill_lambda", "lam"), "bfr_cae_c13": ("clean_weight", "w")}
++DISTILL_LAYER = 5  # order_011: Decoder の 3 個目の残差ブロックの出力（128 ch，H/4 x W/4）
+ TRAIN_MASK_SEED_OFFSET = 7_919  # 学習用反転マスク生成器のシード = seed * 1_000_003 + TRAIN_MASK_SEED_OFFSET
+ 
+ # ===== 探索空間と seed（CLI / --config で上書き可能）=====
+@@ -93,8 +106,25 @@ DEFAULTS = {
+     },
+ }
+ 
++# ===== order_011 の実験条件（--preset で選択．SEARCH_SPACE / DEFAULTS を上書きする）=====
++# λ_distill: 既存 B0（100 エポック）での測定で，λ=1 の蒸留項は L_B0 の 1.1 倍（BER 0.05）〜2.3 倍（BER 0.1），
++#            勾配ノルムは 0.6 倍〜3.0 倍であった．λ = 0.3 で損失比 0.7 以下・勾配比 0.9 以下となる範囲の 3 値とする．
++# clean_weight: C13 の対照．B0（0.5）の両側の 2 値とする．
++_ORDER011_COMMON = {"distill_layer": DISTILL_LAYER, "distill_lambda": 0.0, "clean_weight": 0.5,
++                    "scheduler_monitor": "loss_b0"}
++PRESETS = {
++    "order011_screening": {
++        "search_space": {"methods": ["bfr_cae_fixed_xor", "bfr_cae_c9", "bfr_cae_c13"], "latent_channels": [128],
++                         "lr": [1e-4], "train_ber_max": [0.05, 0.1], "seeds": [0],
++                         "method_values": {"bfr_cae_c9": [0.03, 0.1, 0.3], "bfr_cae_c13": [0.3, 0.7]}},
++        "common": {**_ORDER011_COMMON, "epochs": 100},
++        "output_root": "ex0016_div2k_bfr_cae_c9",
++    },
++}
++
+ LOG_KEYS = ["loss", "mse_clean", "mse_flip", "psnr_clean", "psnr_flip", "mse_hat_tilde", "ber"]
+ GRAD_KEYS = ["grad_norm_encoder", "grad_norm_decoder"]
++DISTILL_KEYS = ["loss_b0", "mse_distill"]  # order_011: distill_layer 指定時のみ記録（L_B0 と特徴距離）
+ FP_KEYS = ["fp_data", "fp_mask_ones"]  # 手法間の対応確認用（エポック内の入力画素値の総和，反転ビット数の総和）
+ 
+ 
+@@ -121,25 +151,49 @@ def per_image_mse(a, b):
+     return (a - b).pow(2).mean(dim=(1, 2, 3))
+ 
+ 
+-def loss_func(outputs, teacher_signals, objective):
++def loss_func(outputs, teacher_signals, objective, clean_weight=0.5, distill_lambda=0.0):
+     """目的関数を計算する．
+ 
+     Args:
+         outputs (dict[str, torch.Tensor]): "x_hat"（クリーン復元，(B,3,H,W)）と "x_tilde"（反転後復元，(B,3,H,W) または None）．
++            自己蒸留を行う場合は "feat_clean"，"feat_noisy"（Decoder の中間特徴．同じ形状）も含む．
+         teacher_signals (torch.Tensor): 原画像 x．形状 (B, 3, H, W)．
+         objective (str): "clean"（MSE(x,x_hat)），"average"（(MSE(x,x_hat)+MSE(x,x_tilde))/2），
+-            または "flip"（MSE(x,x_tilde)）．
++            "flip"（MSE(x,x_tilde)），または "weighted"（w MSE(x,x_hat) + (1-w) MSE(x,x_tilde)，order_011 の C13）．
++        clean_weight (float): objective="weighted" の w．
++        distill_lambda (float): λ_distill．正なら distill_loss（C9）を加える．
+     Returns:
+         torch.Tensor: スカラーの損失（全画素平均．画像サイズが揃うためデータあたり平均と一致する）．
+     """
+     if objective == "flip":
+-        return F.mse_loss(outputs["x_tilde"], teacher_signals)
+-    loss_clean = F.mse_loss(outputs["x_hat"], teacher_signals)
+-    if objective == "clean":
+-        return loss_clean
+-    if objective == "average":
+-        return (loss_clean + F.mse_loss(outputs["x_tilde"], teacher_signals)) / 2
+-    raise ValueError(f"未知の objective: {objective}")
++        loss = F.mse_loss(outputs["x_tilde"], teacher_signals)
++    elif objective == "clean":
++        loss = F.mse_loss(outputs["x_hat"], teacher_signals)
++    elif objective == "average":
++        loss = (F.mse_loss(outputs["x_hat"], teacher_signals) + F.mse_loss(outputs["x_tilde"], teacher_signals)) / 2
++    elif objective == "weighted":
++        loss = (clean_weight * F.mse_loss(outputs["x_hat"], teacher_signals)
++                + (1 - clean_weight) * F.mse_loss(outputs["x_tilde"], teacher_signals))
++    else:
++        raise ValueError(f"未知の objective: {objective}")
++    if distill_lambda > 0:
++        loss = loss + distill_lambda * distill_loss(outputs["feat_noisy"], outputs["feat_clean"])
++    return loss
++
++
++def distill_loss(feat_noisy, feat_clean):
++    """クリーン経路を教師とする自己蒸留の損失（order_011 の C9）．
++
++    L_distill = (1/N) ||φ(z⊕m) - sg[φ(z)]||_2^2．N は特徴の要素数（バッチ・チャネル・空間の全要素の平均）．
++    教師側（クリーン特徴）のみ勾配を止める．
++
++    Args:
++        feat_noisy (torch.Tensor): 反転経路の中間特徴 φ(z⊕m)．形状 (B, C', h', w')．
++        feat_clean (torch.Tensor): クリーン経路の中間特徴 φ(z)．feat_noisy と同じ形状．
++    Returns:
++        torch.Tensor: スカラーの損失．
++    """
++    return F.mse_loss(feat_noisy, feat_clean.detach())
+ 
+ 
+ def metrics_func(outputs, teacher_signals):
+@@ -174,8 +228,45 @@ def _grad_norm(module):
+     return torch.stack(norms).norm().item() if norms else 0.0
+ 
+ 
++def _forward_paths(model, inputs, flip_grad, ber, generator, bsc_grad, distill_layer=None):
++    """クリーン経路と反転経路を順伝播する．
++
++    distill_layer が None なら従来どおり model(inputs) と model.decode を用いる（乱数の消費順も従来と同じ）．
++    整数なら decode_with_features で同じ計算を行い，その層の中間特徴も返す（復元画像は同一）．
++
++    Args:
++        model (CAE): モデル．
++        inputs (torch.Tensor): 入力画像．形状 (B, 3, H, W)．
++        flip_grad (bool): 反転経路に勾配を流すか．
++        ber (float): BER．
++        generator (torch.Generator | None): 反転マスクの乱数生成器．
++        bsc_grad (str): BSC の逆伝播の方式．
++        distill_layer (int | None): 中間特徴を取り出す Decoder の添字．
++    Returns:
++        tuple[dict[str, torch.Tensor], torch.Tensor | None]: outputs（x_hat，x_tilde，必要なら feat_clean，feat_noisy），
++            反転マスク（BER = 0 なら None）．
++    """
++    outputs = {}
++    if distill_layer is None:
++        x_hat, _, z_hat = model(inputs)
++    else:
++        _, z_hat = model.encode(inputs)
++        x_hat, outputs["feat_clean"] = model.decode_with_features(z_hat, distill_layer)
++    outputs["x_hat"] = x_hat
++    with torch.set_grad_enabled(flip_grad):
++        z_in = z_hat if flip_grad else z_hat.detach()
++        mask = sample_flip_mask(z_in, ber, generator) if ber > 0 else None  # bsc と同じ乱数消費
++        z_tilde = flip_bits(z_in, mask, bsc_grad) if mask is not None else z_in
++        if distill_layer is None:
++            outputs["x_tilde"] = model.decode(z_tilde)
++        else:
++            outputs["x_tilde"], outputs["feat_noisy"] = model.decode_with_features(z_tilde, distill_layer)
++    return outputs, mask
++
++
+ def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean", ber=0.0,
+-              grad_clip=1.0, generator=None, bsc_grad="abs"):
++              grad_clip=1.0, generator=None, bsc_grad="abs", clean_weight=0.5, distill_lambda=0.0,
++              distill_layer=None):
+     """1 ミニバッチを学習または検証する．
+ 
+     BFR-CAE（objective="average" / "flip"）では反転経路 x_tilde = D(BSC(z_hat)) を勾配付きで計算する．
+@@ -192,23 +283,29 @@ def iteration(model, inputs, teacher_signals, optimizer=None, objective="clean",
+         grad_clip (float): 勾配クリップの最大ノルム．
+         generator (torch.Generator | None): 反転マスクの乱数生成器．None なら大域乱数．
+         bsc_grad (str): BSC の逆伝播の方式（"abs" または "xor"）．
++        clean_weight (float): objective="weighted"（C13）のクリーン項の重み w．
++        distill_lambda (float): 自己蒸留（C9）の係数 λ_distill．
++        distill_layer (int | None): 中間特徴を取り出す Decoder の添字．None なら特徴を計算しない（従来どおり）．
++            整数なら λ_distill = 0 の手法でも特徴距離 mse_distill と L_B0（loss_b0）を記録する．
+     Returns:
+         dict[str, float]: loss，各指標，ber，fp_mask_ones（反転ビット数），（学習時のみ）クリップ前の勾配ノルム．
++            distill_layer 指定時は loss_b0，mse_distill も含む．
+     """
++    if distill_lambda > 0 and distill_layer is None:
++        raise ValueError("distill_lambda > 0 には distill_layer の指定が必要である")
+     with torch.set_grad_enabled(optimizer is not None):
+-        x_hat, _, z_hat = model(inputs)
+-        flip_grad = optimizer is not None and objective in ("average", "flip")
+-        with torch.set_grad_enabled(flip_grad):
+-            z_in = z_hat if flip_grad else z_hat.detach()
+-            mask = sample_flip_mask(z_in, ber, generator) if ber > 0 else None  # bsc と同じ乱数消費
+-            x_tilde = model.decode(flip_bits(z_in, mask, bsc_grad) if mask is not None else z_in)
+-        outputs = {"x_hat": x_hat, "x_tilde": x_tilde}
+-        loss = loss_func(outputs, teacher_signals, objective)
++        flip_grad = optimizer is not None and objective in ("average", "flip", "weighted")
++        outputs, mask = _forward_paths(model, inputs, flip_grad, ber, generator, bsc_grad, distill_layer)
++        loss = loss_func(outputs, teacher_signals, objective, clean_weight, distill_lambda)
+     if not torch.isfinite(loss):
+         raise RuntimeError(f"損失が有限でない: {loss.item()}")
+ 
+     result = {"loss": loss.item(), "ber": float(ber),
+               "fp_mask_ones": float(mask.sum().item()) if mask is not None else 0.0}
++    if distill_layer is not None:
++        with torch.no_grad():
++            result["loss_b0"] = loss_func(outputs, teacher_signals, "average").item()
++            result["mse_distill"] = distill_loss(outputs["feat_noisy"], outputs["feat_clean"]).item()
+     if optimizer is not None:
+         optimizer.zero_grad()
+         loss.backward()
+@@ -263,7 +360,8 @@ def epoch(model, dataloader, optimizer=None, hp=None, ber_rng=None, mask_gen=Non
+         x = x.to(device, non_blocking=True)
+         ber = _batch_ber(hp, training, ber_rng)
+         values = iteration(model, x, x, optimizer, hp["objective"], ber, hp["grad_clip"], generator,
+-                           hp.get("bsc_grad", "abs"))
++                           hp.get("bsc_grad", "abs"), hp.get("clean_weight", 0.5), hp.get("distill_lambda", 0.0),
++                           hp.get("distill_layer"))
+         values["fp_data"] = x.double().sum().item()
+         n = x.size(0)
+         for k, v in values.items():
+@@ -322,6 +420,8 @@ def _log_names(hp=None):
+     names = ["epoch", "lr", "time_sec"]
+     names += [f"train_{k}" for k in LOG_KEYS + GRAD_KEYS]
+     names += [f"val_{k}" for k in LOG_KEYS]
++    if hp is not None and hp.get("distill_layer") is not None:
++        names += [f"{s}_{k}" for s in ("train", "val") for k in DISTILL_KEYS]
+     if hp is not None and _with_fp(hp):
+         names += [f"train_{k}" for k in FP_KEYS]
+     return names
+@@ -332,6 +432,8 @@ def _log_row(ep, lr, elapsed, train_res, val_res, hp=None):
+     row = [ep, lr, elapsed]
+     row += [train_res.get(k) for k in LOG_KEYS + GRAD_KEYS]
+     row += [val_res.get(k) for k in LOG_KEYS]
++    if hp is not None and hp.get("distill_layer") is not None:
++        row += [res.get(k) for res in (train_res, val_res) for k in DISTILL_KEYS]
+     if hp is not None and _with_fp(hp):
+         row += [train_res.get(k) for k in FP_KEYS]
+     return row
+@@ -448,6 +550,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
+         print(f"[skip] 学習済み: {target_dir}")
+         return
+ 
++    monitor = hp.get("scheduler_monitor", "loss")  # ReduceLROnPlateau と best の選択に用いる検証の指標
+     train_loader, val_loader = load_dataloader(seed, batch_size, hp["data"])
+     model = load_model(ModelClass, seed=seed, latent_channels=hp["latent_channels"])
+     device = "cuda" if torch.cuda.is_available() else "cpu"
+@@ -482,7 +585,7 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
+             train_res = epoch(model, train_loader, None, hp)
+             val_res = epoch(model, val_loader, None, hp)
+         logger(*_log_row(0, hp["lr"], 0.0, train_res, val_res, hp))
+-        start, best = 1, {"loss": val_res["loss"], "epoch": 0}
++        start, best = 1, {"loss": val_res[monitor], "epoch": 0}
+         torch.save(model.state_dict(), target_dir / "best_model.pth")
+ 
+     for ep in range(start, epochs + 1):
+@@ -491,12 +594,12 @@ def train(target_dir, ModelClass, load_dataloader, epochs, batch_size, seed=0, h
+         with torch.no_grad():
+             val_res = epoch(model, val_loader, None, hp)
+         lr = optimizer.param_groups[0]["lr"]
+-        scheduler.step(val_res["loss"])
++        scheduler.step(val_res[monitor])
+         logger(*_log_row(ep, lr, time.time() - t0, train_res, val_res, hp))
+         print(f"epoch {ep:03d} | train loss {train_res['loss']:.6f} | val loss {val_res['loss']:.6f} | "
+               f"val PSNR clean {val_res['psnr_clean']:.2f} flip {val_res['psnr_flip']:.2f} | lr {lr:.2e}")
+-        if val_res["loss"] < best["loss"]:  # best の選択は DIV2K Validation の損失のみに基づく
+-            best = {"loss": val_res["loss"], "epoch": ep}
++        if val_res[monitor] < best["loss"]:  # best の選択は DIV2K Validation の損失（monitor）のみに基づく
++            best = {"loss": val_res[monitor], "epoch": ep}
+             torch.save(model.state_dict(), target_dir / "best_model.pth")
+         _save_checkpoint(ckpt_path, model, optimizer, scheduler, ep, best,
+                          _rng_state(train_loader, ber_rng, mask_gen))
+@@ -526,9 +629,38 @@ def validate_checkpoint(run_dir, which="last", num_workers=0):
+         return epoch(model, val_loader, None, cfg)
+ 
+ 
+-def hparam_dirname(latent_channels, lr, train_ber_max, batch_size):
+-    """ハイパーパラメータからディレクトリ名を作る．"""
+-    return f"lc{latent_channels}_lr{lr:g}_ber{train_ber_max:g}_bs{batch_size}"
++def hparam_dirname(latent_channels, lr, train_ber_max, batch_size, method_param=None):
++    """ハイパーパラメータからディレクトリ名を作る．
++
++    Args:
++        latent_channels (int): 潜在チャネル数．
++        lr (float): 学習率．
++        train_ber_max (float): 学習 BER．
++        batch_size (int): バッチサイズ．
++        method_param (tuple[str, float] | None): 手法固有のハイパーパラメータ（接頭辞，値）．例: ("lam", 0.1)．
++    Returns:
++        str: 例 "lc128_lr0.0001_ber0.05_bs32"，"lc128_lr0.0001_ber0.05_bs32_lam0.1"．
++    """
++    name = f"lc{latent_channels}_lr{lr:g}_ber{train_ber_max:g}_bs{batch_size}"
++    return name if method_param is None else f"{name}_{method_param[0]}{method_param[1]:g}"
++
++
++def method_variants(method, space):
++    """手法固有のハイパーパラメータの候補を展開する（order_011 の C9 の λ_distill，C13 の w）．
++
++    Args:
++        method (str): 手法名．
++        space (dict): 探索空間（"method_values": {手法名: 値のリスト} を含みうる）．
++    Returns:
++        list[tuple[dict, tuple[str, float] | None]]: (hp に上書きする辞書，hparam_dirname の method_param) のリスト．
++    """
++    if method not in METHOD_PARAMS:
++        return [({}, None)]
++    key, prefix = METHOD_PARAMS[method]
++    values = space.get("method_values", {}).get(method)
++    if not values:
++        raise ValueError(f"{method} には method_values で {key} の候補を指定する")
++    return [({key: v}, (prefix, v)) for v in values]
+ 
+ 
+ def _merge(base, override):
+@@ -549,6 +681,7 @@ def parse_args(argv=None):
+     """
+     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     p.add_argument("--config", type=str, help="SEARCH_SPACE / DEFAULTS を上書きする JSON")
++    p.add_argument("--preset", choices=list(PRESETS), help="train.py 内に定義した実験条件（order_011 以降）")
+     p.add_argument("--methods", nargs="+", choices=list(METHODS))
+     p.add_argument("--latent-channels", nargs="+", type=int)
+     p.add_argument("--lr", nargs="+", type=float)
+@@ -563,12 +696,17 @@ def parse_args(argv=None):
+     p.add_argument("--train-limit", type=int)
+     p.add_argument("--val-limit", type=int)
+     p.add_argument("--num-workers", type=int)
+-    p.add_argument("--output-root", type=str, default=str(PROJECT_ROOT / "outputs" / EXPERIMENT))
++    p.add_argument("--output-root", type=str, help=f"出力ルート（省略時は preset の値，無ければ outputs/{EXPERIMENT}）")
+     p.add_argument("--parallel", type=int, default=1, help="同時に学習する条件数（プロセス数）")
+     p.add_argument("--save-epochs", nargs="*", type=int, default=[], help="完全なチェックポイントを残すエポック")
+     a = p.parse_args(argv)
+ 
+     space, common = dict(SEARCH_SPACE), _merge(DEFAULTS, {})
++    root = PROJECT_ROOT / "outputs" / EXPERIMENT
++    if a.preset:
++        space.update(PRESETS[a.preset]["search_space"])
++        common = _merge(common, PRESETS[a.preset]["common"])
++        root = PROJECT_ROOT / "outputs" / PRESETS[a.preset]["output_root"]
+     if a.config:
+         cfg = json.load(open(a.config))
+         space.update(cfg.get("search_space", {}))
+@@ -583,7 +721,8 @@ def parse_args(argv=None):
+                 "num_workers"]:
+         if getattr(a, key) is not None:
+             common["data"][key] = getattr(a, key)
+-    return space, common, Path(a.output_root), a.parallel, tuple(a.save_epochs)
++    root = Path(a.output_root) if a.output_root else root
++    return space, common, root, a.parallel, tuple(a.save_epochs)
+ 
+ 
+ def _run_job(job):
+@@ -595,8 +734,9 @@ def _run_job(job):
+         str: target_dir．
+     """
+     target, epochs, batch_size, seed, hp, save_epochs = job
++    extra = "".join(f" | {k}={hp[k]:g}" for k in ("distill_lambda", "clean_weight") if k in hp)
+     print(f"===== {hp['method']} | lc={hp['latent_channels']} (bpp={hp['bpp']:g}) | lr={hp['lr']:g} | "
+-          f"ber_max={hp['train_ber_max']:g} | seed={seed} =====", flush=True)
++          f"ber_max={hp['train_ber_max']:g}{extra} | seed={seed} =====", flush=True)
+     train(target, CAE, load_dataloader, epochs, batch_size, seed, hp, save_epochs)
+     return str(target)
+ 
+@@ -608,10 +748,12 @@ def main(argv=None):
+                              space["train_ber_max"], space["seeds"])
+     jobs = []
+     for method, lc, lr, ber_max, seed in grid:
+-        hp = {**common, **METHODS[method], "method": method, "latent_channels": lc, "lr": lr,
+-              "train_ber_max": ber_max, "bpp": lc / 64}
+-        target = root / method / hparam_dirname(lc, lr, ber_max, common["batch_size"]) / str(seed)
+-        jobs.append((target, common["epochs"], common["batch_size"], seed, hp, save_epochs))
++        for override, method_param in method_variants(method, space):
++            hp = {**common, **METHODS[method], "method": method, "latent_channels": lc, "lr": lr,
++                  "train_ber_max": ber_max, "bpp": lc / 64, **override}
++            name = hparam_dirname(lc, lr, ber_max, common["batch_size"], method_param)
++            jobs.append((root / method / name / str(seed), common["epochs"], common["batch_size"], seed, hp,
++                         save_epochs))
+     if parallel <= 1:
+         for job in jobs:
+             _run_job(job)

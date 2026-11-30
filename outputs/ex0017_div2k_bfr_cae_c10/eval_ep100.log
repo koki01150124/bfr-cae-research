@@ -1,0 +1,7 @@
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_c10/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond true | BER 0 PSNR 26.739 | BER 0.1 PSNR 25.480 | 425 s
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_c10_const/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond true | BER 0 PSNR 26.247 | BER 0.1 PSNR 24.909 | 409 s
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_multi_xor/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond true | BER 0 PSNR 25.953 | BER 0.1 PSNR 24.584 | 422 s
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_c10/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond fixed:0 | BER 0 PSNR 26.739 | BER 0.1 PSNR 23.593 | 424 s
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_c10/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond fixed:0.05 | BER 0 PSNR 25.891 | BER 0.1 PSNR 24.874 | 425 s
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_c10/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond fixed:0.1 | BER 0 PSNR 24.270 | BER 0.1 PSNR 25.480 | 417 s
+[done] outputs/ex0017_div2k_bfr_cae_c10/bfr_cae_c10/lc128_lr0.0001_ber0.1_bs32/0 epoch 100 cond reverse | BER 0 PSNR 24.270 | BER 0.1 PSNR 23.593 | 188 s

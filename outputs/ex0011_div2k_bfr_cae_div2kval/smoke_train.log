@@ -1,0 +1,18 @@
+===== cae | lc=128 (bpp=2) | lr=0.0001 | ber_max=0.1 | seed=0 =====
+epoch 001 | train loss 0.164342 | val loss 0.099558 | val PSNR clean 10.11 flip 10.24 | lr 1.00e-04
+epoch 002 | train loss 0.065714 | val loss 0.034879 | val PSNR clean 14.78 flip 14.99 | lr 1.00e-04
+epoch 003 | train loss 0.041537 | val loss 0.026704 | val PSNR clean 16.05 flip 15.34 | lr 1.00e-04
+epoch 004 | train loss 0.033285 | val loss 0.026650 | val PSNR clean 16.11 flip 16.38 | lr 1.00e-04
+epoch 005 | train loss 0.030801 | val loss 0.020966 | val PSNR clean 17.29 flip 16.84 | lr 1.00e-04
+===== bfr_cae_fixed | lc=128 (bpp=2) | lr=0.0001 | ber_max=0.1 | seed=0 =====
+epoch 001 | train loss 0.167066 | val loss 0.110484 | val PSNR clean 9.60 flip 9.70 | lr 1.00e-04
+epoch 002 | train loss 0.073080 | val loss 0.040067 | val PSNR clean 14.09 flip 14.17 | lr 1.00e-04
+epoch 003 | train loss 0.044723 | val loss 0.031226 | val PSNR clean 15.49 flip 15.24 | lr 1.00e-04
+epoch 004 | train loss 0.038839 | val loss 0.028159 | val PSNR clean 16.04 flip 15.78 | lr 1.00e-04
+epoch 005 | train loss 0.036129 | val loss 0.026853 | val PSNR clean 16.30 flip 15.99 | lr 1.00e-04
+===== bfr_cae_uniform | lc=128 (bpp=2) | lr=0.0001 | ber_max=0.1 | seed=0 =====
+epoch 001 | train loss 0.166414 | val loss 0.109291 | val PSNR clean 9.61 flip 9.78 | lr 1.00e-04
+epoch 002 | train loss 0.070779 | val loss 0.038450 | val PSNR clean 14.26 flip 14.38 | lr 1.00e-04
+epoch 003 | train loss 0.044099 | val loss 0.032199 | val PSNR clean 15.46 flip 15.02 | lr 1.00e-04
+epoch 004 | train loss 0.038158 | val loss 0.028302 | val PSNR clean 16.10 flip 15.73 | lr 1.00e-04
+epoch 005 | train loss 0.036139 | val loss 0.026185 | val PSNR clean 16.42 flip 16.14 | lr 1.00e-04

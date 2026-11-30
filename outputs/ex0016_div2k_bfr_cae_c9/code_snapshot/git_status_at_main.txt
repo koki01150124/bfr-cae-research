@@ -1,0 +1,14 @@
+ M .orders/order_010.md
+ M document.md
+ M programs/ex001_div2k_bfr_cae/model.py
+ M programs/ex001_div2k_bfr_cae/train.py
+ M visualize_result.ipynb
+?? .orders/order_011.md
+?? .reports/report_010.md
+?? programs/ex001_div2k_bfr_cae/evaluate_valid.py
+?? programs/ex001_div2k_bfr_cae/flip_detector.py
+?? programs/ex001_div2k_bfr_cae/probe_common.py
+?? programs/ex001_div2k_bfr_cae/probe_reencode.py
+?? programs/ex001_div2k_bfr_cae/probe_single_flip.py
+?? tests/test_c9.py
+?? tests/test_probe.py
