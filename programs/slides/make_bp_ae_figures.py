@@ -38,15 +38,17 @@ COLORS = {"ae": "#7f7f7f", "cae": "#d62728", "bp_main_lam0": "#2ca02c", "bp_main
 CROP_IMAGES = ["0844.png", "0839.png"]  # 代表画像（評価前に選定）のうち smooth と typical
 
 
-def set_method(name):
+def set_method(name, init_labels=False):
     """図に表示する手法名を設定する．
 
     Args:
         name (str): 手法名（例：BP-AE，VP-CAE）．
+        init_labels (bool): True なら主条件・補助条件の表示名に V の初期値の倍率（×1/8，×2/128）を添える．
     """
     global METHOD, CONDS
     METHOD = name
-    CONDS = {"ae": "通常AE", "cae": "二値CAE", "bp_main_lam0": f"{name}\n主条件", "bp_main_v0.0156_lam0": f"{name}\n補助条件"}
+    main, supp = ("主条件\n(×1/8)", "補助条件\n(×2/128)") if init_labels else ("主条件", "補助条件")
+    CONDS = {"ae": "通常AE", "cae": "二値CAE", "bp_main_lam0": f"{name}\n{main}", "bp_main_v0.0156_lam0": f"{name}\n{supp}"}
 
 
 def save(fig, stem):
@@ -136,7 +138,7 @@ def fig_methods(ev, numbers):
                                                "min": float(d.min()), "max": float(d.max())}
     ax.axhline(0, color=COLORS["cae"], ls=":", lw=2.5)
     ax.set_xticks([0, 1])
-    ax.set_xticklabels([f"{METHOD}\n主条件", f"{METHOD}\n補助条件"], fontsize=15)
+    ax.set_xticklabels([CONDS["bp_main_lam0"], CONDS["bp_main_v0.0156_lam0"]], fontsize=15)
     ax.set_xlim(-0.5, 1.75)
     ax.set_ylabel("二値CAEとのPSNRの差 [dB]")
     ax.grid(alpha=0.3, axis="y")
@@ -185,9 +187,10 @@ def main():
     p.add_argument("--out-dir", default=str(OUT))
     p.add_argument("--lambda-only-method", action="store_true",
                    help="fig_lambda に手法（評価画像）の線のみを描き，比較手法と学習特徴量の線を省く")
+    p.add_argument("--init-labels", action="store_true", help="条件名に V の初期値の倍率（×1/8，×2/128）を添える")
     args = p.parse_args()
     LAMBDA_ONLY = args.lambda_only_method
-    set_method(args.method_name)
+    set_method(args.method_name, args.init_labels)
     OUT = Path(args.out_dir) if Path(args.out_dir).is_absolute() else ROOT / args.out_dir
     OUT.mkdir(parents=True, exist_ok=True)
     setup_font()

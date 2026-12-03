@@ -106,28 +106,35 @@ HEADER = ["走査", "ビット", "$\\Delta_i$の計算", "判定", "$\\mathbf{a}
 COL_W = [1.1, 1.5, 4.6, 1.2, 0.9, 1.1]
 
 
-def common_setup(s, lam):
+def common_setup(s, lam, example_ref="6枚目", formula_ref="9枚目の式"):
     """2 枚に共通する例の条件(z，λ，初期値，‖v_i‖²)を上部に書く．"""
     norms = "，".join(f"$\\|\\mathbf{{v}}_{i + 1}\\|_2^2={dot(v, v):.2f}$" for i, v in enumerate(V))
     text_box(s, X0, Y0, W0, 900000, [
-        (f"例(6枚目): $\\mathbf{{z}}=(0.3,0.7,0.7)^{{\\top}}$，$\\lambda={lam:g}$，"
+        (f"例({example_ref}): $\\mathbf{{z}}=(0.3,0.7,0.7)^{{\\top}}$，$\\lambda={lam:g}$，"
          f"初期値 $\\mathbf{{a}}=(0,0,0)^{{\\top}}$($\\mathbf{{r}}=\\mathbf{{z}}$，$\\|\\mathbf{{r}}\\|_2^2={dot(Z, Z):.2f}$)", 24),
-        (norms + "($\\Delta_i$は9枚目の式で計算)", 24)], space_after=2)
+        (norms + f"($\\Delta_i$は{formula_ref}で計算)", 24)], space_after=2)
 
 
-def slide_example(prs):
-    """1 枚目: λ = 0.25 で 101 に到達する例．"""
+def slide_example(prs, title="補足: 二値符号の探索の計算例", example_ref="6枚目", formula_ref="9枚目の式"):
+    """1 枚目: λ = 0.25 で 101 に到達する例．
+
+    Args:
+        prs (pptx.Presentation): スライドを追加するプレゼンテーション．
+        title (str): スライドのタイトル．
+        example_ref (str): 例を示したスライドの参照(上部の「例(…)」)．
+        formula_ref (str): Δ の式の参照．
+    """
     lam = 0.25
     log = trace_bcd(Z, V, lam)
     assert log[-1]["a"] == "101", log[-1]
     no_lam = trace_bcd(Z, V, 0.0)
     d2 = next(e["delta"] for e in no_lam if e["i"] == 2 and e["sweep"] == 1)
-    s = new_slide(prs, "補足: 二値符号の探索の計算例", notes=(
+    s = new_slide(prs, title, notes=(
         "6 枚目の例で，二値符号を BCD で探索する様子を数値で示します．λ は 0.25 とし，全て 0 から始めます．"
         "1 周目では，a1 を 1 にすると Δ が −0.41 と負なので採用します．"
         "a2 は Δ が +0.03 で正なので反転しません．λ がなければ −0.22 で採用されるところで，λ が 1 の数を抑えています．"
         "a3 は Δ が −0.16 で採用し，残差が 0 になります．2 周目はどのビットも Δ が正なので，ここで終了し，101 を送信します．"))
-    common_setup(s, lam)
+    common_setup(s, lam, example_ref, formula_ref)
     table(s, X0, 1800000, W0, [HEADER] + step_rows(log, lam), col_w=COL_W, size=20, row_h=430000,
           left_cols=())
     text_box(s, X0, 4950000, W0, 1400000, [
@@ -136,7 +143,7 @@ def slide_example(prs):
         space_after=4)
 
 
-def slide_local(prs):
+def slide_local(prs, example_ref="6枚目", formula_ref="9枚目の式"):
     """2 枚目: λ = 0 で 110 に止まる例(局所解)．"""
     lam = 0.0
     log = trace_bcd(Z, V, lam)
@@ -146,7 +153,7 @@ def slide_local(prs):
         "最適な符号は 101 で，残差は 0 ですが，110 から 101 に移るには a2 と a3 を同時に反転する必要があります．"
         "どちらか 1 ビットだけを反転すると目的関数が増えるため，1 ビットずつの BCD では到達できません．"
         "このように，BCD の結果は初期値や更新の順序に依存します．"))
-    common_setup(s, lam)
+    common_setup(s, lam, example_ref, formula_ref)
     table(s, X0, 1800000, W0, [HEADER] + step_rows(log, lam), col_w=COL_W, size=20, row_h=430000,
           left_cols=())
     text_box(s, X0, 4950000, W0, 1400000, [
