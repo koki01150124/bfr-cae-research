@@ -1,0 +1,26 @@
+{
+  "hparams": {
+    "arch": "3layer",
+    "lr": 0.0001,
+    "iters_per_epoch": 5000
+  },
+  "seed": 1,
+  "epochs": 200,
+  "batch_size": 32,
+  "max_updates": 1000000,
+  "latent_channels": 96,
+  "optimizer": "Adam",
+  "grad_clip": null,
+  "lr_final": 1e-05,
+  "lr_rule": {
+    "window_epochs": 10,
+    "min_gain_db": 0.05,
+    "deadline": 800000
+  },
+  "loss": "MSE on [0,1] scale, unclipped output",
+  "tf32": true,
+  "dataset": "DIV2K train 800 (max side 1536, theis-cae), val: DIV2K valid 200 fixed patches (seed 0)",
+  "torch": "2.13.0+cu130",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 3090"
+}

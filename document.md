@@ -3,6 +3,7 @@
 潜在ビット列のビット反転に頑健な画像圧縮オートエンコーダ（Bit-Flip Robust Compressive Autoencoder，BFR-CAE）を研究するための実験基盤である．
 既存研究コード `../autoencoder/`（参照 SHA `769153bd6aac2a4124cd93e85f05186cce64075b`）の計算仕様を，独立した構成で再実装している．
 実験 ex002 では，実数潜在の Autoencoder の特徴量をベクトルパターンの和で近似して二値フラグを送る方式（BP-AE）を，シンプルな畳み込み Autoencoder で検証する．
+実験 ex003 では，同じ方式（VP-CAE）の Encoder と Decoder を Theis et al.（ICLR 2017）の CAE と同じ構造にし，3 層構造と比べて Kodak24 で評価する．Theis らの CAE は別プロジェクトの再現実装 `/home/user/workspace/theis-cae` を読み取り専用で用いる．
 
 ## ディレクトリとファイルの役割
 
@@ -48,6 +49,15 @@
 ├── outputs/ex0016_div2k_bfr_cae_c9/           # order_011 の C9（自己蒸留）と C13（2 項損失の重み）の比較（B0 を同条件で再学習）
 ├── outputs/ex0017_div2k_bfr_cae_c10/          # order_012 の C10（BER 条件付き Decoder，oracle）．A：複数 BER の B0，B：C10，C：定数入力の対照
 ├── outputs/ex002_div2k_ae_binary_pattern/     # order_013 の BP-AE（通常 AE，二値 CAE，BP-AE，参考：ex001 の CAE）
+├── programs/ex003_kodak_vpcae_theis/        # 実験 ex003（order_016：Theis 構造と 3 層構造の VP-CAE．Kodak24 で評価）
+│   ├── common.py                   # 保存先，外部モジュール（theis-cae，ex002）の別名での読み込み（load_external），TF32 の切り替え
+│   ├── model.py                    # TheisAE（再現実装の Encoder / Decoder），ThreeLayerAE（ex002 の層構成），load_model，load_cae_as_ae
+│   ├── data.py                     # 再現実装の DataLoader と前処理済み DIV2K / Kodak24 の再利用，検証パッチ，特徴量用パッチ
+│   ├── train.py                    # AE の学習（MSE，1,000,000 更新，検証 PSNR の停滞で学習率を 1 度下げる．Process による並列実行）
+│   ├── vpcae.py                    # prelim（V の設定の予備実験），check（設定の確認），run（V の学習，Kodak24 / DIV2K Validation の評価）
+│   ├── baselines_check.py          # 再現実装の指標と JPEG / JPEG 2000 の符号化との一致の確認，目標 bpp での JPEG / JPEG 2000
+│   └── figures.py                  # Figure 4 形式の曲線，数値の表，Figure 5 形式の復元画像の比較
+├── outputs/ex003_kodak_vpcae_theis/           # order_016 の AE，予備実験，VP-CAE の評価，図と表
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -104,6 +114,29 @@ flowchart LR
     E2 -->|eval/*.json, recon/*.png| Q2
     T2 & P2 & E2 & Q2 --> O2
     O2 --> V2["visualize_result.ipynb（BP_CFG）"]
+```
+
+実験 ex003（`programs/ex003_kodak_vpcae_theis/`）の依存関係を次に示す．再現実装（theis-cae）と ex002 のモジュールは，同名モジュールとの衝突を避けるため `common.load_external` で別名として読み取り専用で読み込む．DataLoader のワーカは fork で起動する（別名のモジュールを引き継ぐため）．
+
+```mermaid
+flowchart LR
+    TC["theis-cae model / data / metrics / baselines<br/>(読み取り専用)"]
+    X2["ex002 model / patterns<br/>(読み取り専用)"]
+    C3["common.py<br/>load_external"]
+    M3["model.py<br/>TheisAE / ThreeLayerAE"]
+    D3["data.py"]
+    T3["train.py<br/>AE の学習"]
+    V3["vpcae.py<br/>prelim / check / run"]
+    B3["baselines_check.py"]
+    F3["figures.py"]
+    O3[("outputs/ex003_*")]
+    TC & X2 --> C3 --> M3 & D3
+    M3 & D3 --> T3 & V3
+    T3 -->|final_model.pth| V3
+    V3 -->|kodak/per_image.csv, recon/*.png| F3
+    B3 --> F3
+    T3 & V3 & B3 & F3 --> O3
+    O3 --> V4["visualize_result.ipynb（EX3_CFG）"]
 ```
 
 BP-AE の処理は `通常 AE の学習（train.py）→ 特徴量の抽出（features.py）→ V の学習（patterns.py．反復ごとに BCD で A を更新し，最小二乗で V を更新）→ 評価（evaluate.py．画像ごとに Encoder → BCD → Va → Decoder）` の順である．
@@ -224,6 +257,12 @@ outputs/ex0015_div2k_bfr_cae_probe/run_order010.sh   # P2 と P3 の一括実行
 .venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/qualitative.py select         # 代表画像の事前選定（評価前に実行）
 .venv_pytorch/bin/python programs/ex002_div2k_ae_binary_pattern/qualitative.py figures --tag main --extra "bp_main_v0.0156_lam0:BP-AE (V init ×2/128)"   # 拡大図のみ再作成は zoom
 
+# order_016 の ex003（Theis 構造と 3 層構造の VP-CAE．出力は outputs/ex003_kodak_vpcae_theis/）
+.venv_pytorch/bin/python -m pytest tests/test_ex003.py -q                                   # 再現実装との一致などのテスト
+.venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/baselines_check.py                # 再現実装の指標・JPEG / JPEG 2000 との一致の確認
+outputs/ex003_kodak_vpcae_theis/run_train.sh                                                # AE の学習（2 構造 × seed 0〜2，6 並列．中断後は同じコマンドで再開）
+.venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/vpcae.py prelim                   # V の設定の予備実験（再現 CAE の Encoder / Decoder）
+outputs/ex003_kodak_vpcae_theis/run_after_train.sh                                          # 学習の終了を待ち，check → run → figures を実行
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -303,6 +342,13 @@ outputs/ex002_div2k_ae_binary_pattern/figures/order015_vpcae/{en,ja}/   # 手法
 outputs/ex002_div2k_ae_binary_pattern/figures/slides/       # 発表スライド用の図，代表画像の拡大，numbers.json（スライドに載せた数値）
 outputs/ex002_div2k_ae_binary_pattern/code_snapshot/        # 基準コミット，git status，各段階の SHA-256 とコード
 outputs/ex002_div2k_ae_binary_pattern/{train,prelim,main,qualitative}.log   # 学習・予備実験・本実験・図の作成のログ
+outputs/ex003_kodak_vpcae_theis/ae_{theis,3layer}/lr0.0001_bs32/{seed}/   # order_016 の AE（config.json，log.json，train.log，checkpoint.pth，best_model.pth，final_model.pth，finished.json，ae_only_eval.json）
+outputs/ex003_kodak_vpcae_theis/prelim/                    # results.csv，choice.json（予備実験で選んだ V の設定），check.json（学習した AE での確認）
+outputs/ex003_kodak_vpcae_theis/features/                  # 学習特徴量（AE ごとに 100,000 本）
+outputs/ex003_kodak_vpcae_theis/vpcae_{theis,3layer}/Dt{D̃}/{seed}/   # patterns.pt（V，μ，tol），history.json，summary.json，kodak/（per_image.csv，bits/*.bin，recon/*.png），valid/per_image.csv
+outputs/ex003_kodak_vpcae_theis/checks/verify_reproduction.json   # 再現実装との一致の確認
+outputs/ex003_kodak_vpcae_theis/figures/                   # figure4_vpcae_{paper,ours}[_wide]，figure5_vpcae_{画像名}[_full]，figure5_selection.json，learning_curves.png，prelim_settings.png，tables/
+outputs/ex003_kodak_vpcae_theis/{train_main,prelim,check,run,figures,pipeline}.log   # 各段階のログ
 ```
 
 ## 文書・設定ファイルと Git 管理

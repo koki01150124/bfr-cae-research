@@ -1,0 +1,12 @@
+{
+  "c": "2/Dt",
+  "center": true,
+  "mean_psnr": {
+    "2/Dt|True": 28.075365476608273,
+    "2/Dt|False": 28.06833202044169,
+    "1/8|False": 27.490680170059203,
+    "1/8|True": 27.458906253178913
+  },
+  "cae_unquantized_psnr": 46.837561473846435,
+  "weights": "/home/user/workspace/theis-cae/outputs/ex001_kodak_cae/CAE/0.01_96/0/final_model.pth"
+}

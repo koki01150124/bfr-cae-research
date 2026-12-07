@@ -1,0 +1,49 @@
+                             method   bpp       psnr      ssim    msssim  n_seeds  psnr_std  ssim_std  msssim_std
+0   JPEG (4:2:0, optimized) [paper]  0.25        NaN       NaN       NaN      NaN       NaN       NaN         NaN
+1                 JPEG 2000 [paper]  0.25  28.670016  0.770702  0.922845      NaN       NaN       NaN         NaN
+2   Toderici et al. (2016b) [paper]  0.25  25.476456  0.713990  0.901478      NaN       NaN       NaN         NaN
+3            CAE (ensemble) [paper]  0.25        NaN       NaN       NaN      NaN       NaN       NaN         NaN
+4    JPEG (4:2:0, optimized) [ours]  0.25  26.980793  0.745031  0.897255      NaN       NaN       NaN         NaN
+5                  JPEG 2000 [ours]  0.25  29.313362  0.784207  0.931154      NaN       NaN       NaN         NaN
+6             CAE (ensemble) [ours]  0.25        NaN       NaN       NaN      NaN       NaN       NaN         NaN
+7                  VP-CAE (3-layer)  0.25  19.932053  0.264621  0.552624      3.0  0.200118  0.014767    0.012306
+8              VP-CAE (Theis arch.)  0.25  22.523067  0.455935  0.698876      3.0  0.036031  0.012187    0.005048
+9   JPEG (4:2:0, optimized) [paper]  0.50  29.649752  0.829191  0.949678      NaN       NaN       NaN         NaN
+10                JPEG 2000 [paper]  0.50  31.460551  0.847504  0.955120      NaN       NaN       NaN         NaN
+11  Toderici et al. (2016b) [paper]  0.50  28.102784  0.808356  0.952274      NaN       NaN       NaN         NaN
+12           CAE (ensemble) [paper]  0.50  30.843320  0.861948  0.955503      NaN       NaN       NaN         NaN
+13   JPEG (4:2:0, optimized) [ours]  0.50  29.913471  0.841273  0.954145      NaN       NaN       NaN         NaN
+14                 JPEG 2000 [ours]  0.50  32.220460  0.861782  0.962305      NaN       NaN       NaN         NaN
+15            CAE (ensemble) [ours]  0.50  30.944321  0.861131  0.959519      NaN       NaN       NaN         NaN
+16                 VP-CAE (3-layer)  0.50  21.693001  0.357012  0.684990      3.0  0.039706  0.005195    0.007488
+17             VP-CAE (Theis arch.)  0.50  24.415085  0.559460  0.799887      3.0  0.010725  0.000448    0.002794
+18  JPEG (4:2:0, optimized) [paper]  1.00  32.763518  0.898483  0.977285      NaN       NaN       NaN         NaN
+19                JPEG 2000 [paper]  1.00  35.073920  0.916198  0.977554      NaN       NaN       NaN         NaN
+20  Toderici et al. (2016b) [paper]  1.00  31.457372  0.888632  0.978029      NaN       NaN       NaN         NaN
+21           CAE (ensemble) [paper]  1.00  34.730017  0.927289  0.981153      NaN       NaN       NaN         NaN
+22   JPEG (4:2:0, optimized) [ours]  1.00  33.054982  0.908447  0.980464      NaN       NaN       NaN         NaN
+23                 JPEG 2000 [ours]  1.00  36.019255  0.927094  0.982768      NaN       NaN       NaN         NaN
+24            CAE (ensemble) [ours]  1.00  34.826832  0.927175  0.982307      NaN       NaN       NaN         NaN
+25                 VP-CAE (3-layer)  1.00  23.581588  0.480218  0.796417      3.0  0.054883  0.003918    0.004690
+26             VP-CAE (Theis arch.)  1.00  26.342641  0.657118  0.866185      3.0  0.032786  0.002444    0.002464
+27  JPEG (4:2:0, optimized) [paper]  1.50  34.917678  0.928802  0.985554      NaN       NaN       NaN         NaN
+28                JPEG 2000 [paper]  1.50  37.525457  0.945625  0.985851      NaN       NaN       NaN         NaN
+29  Toderici et al. (2016b) [paper]  1.50  33.469262  0.921388  0.985313      NaN       NaN       NaN         NaN
+30           CAE (ensemble) [paper]  1.50  37.336044  0.954200  0.989153      NaN       NaN       NaN         NaN
+31   JPEG (4:2:0, optimized) [ours]  1.50  35.229689  0.937302  0.988130      NaN       NaN       NaN         NaN
+32                 JPEG 2000 [ours]  1.50  38.686425  0.954538  0.990192      NaN       NaN       NaN         NaN
+33            CAE (ensemble) [ours]  1.50  37.538903  0.955636  0.990168      NaN       NaN       NaN         NaN
+34                 VP-CAE (3-layer)  1.50  24.901436  0.564784  0.849606      3.0  0.046622  0.002893    0.005430
+35             VP-CAE (Theis arch.)  1.50  27.725869  0.714856  0.898585      3.0  0.009075  0.000571    0.000812
+36  JPEG (4:2:0, optimized) [paper]  2.00  36.658354  0.946867  0.989542      NaN       NaN       NaN         NaN
+37                JPEG 2000 [paper]  2.00  39.398492  0.961093  0.989906      NaN       NaN       NaN         NaN
+38  Toderici et al. (2016b) [paper]  2.00  34.482933  0.931966  0.987239      NaN       NaN       NaN         NaN
+39           CAE (ensemble) [paper]  2.00  39.278434  0.967202  0.992483      NaN       NaN       NaN         NaN
+40   JPEG (4:2:0, optimized) [ours]  2.00  36.996903  0.954103  0.991733      NaN       NaN       NaN         NaN
+41                 JPEG 2000 [ours]  2.00  40.817682  0.969397  0.993819      NaN       NaN       NaN         NaN
+42            CAE (ensemble) [ours]  2.00  39.716777  0.971388  0.994096      NaN       NaN       NaN         NaN
+43                 VP-CAE (3-layer)  2.00  26.006023  0.627778  0.882604      3.0  0.099421  0.004572    0.002495
+44             VP-CAE (Theis arch.)  2.00  28.796399  0.755060  0.917654      3.0  0.014117  0.001357    0.000261
+kodim16 mean -5.84 dB [200, 360]
+kodim23 min -9.79 dB [184, 128]
+kodim13 max -2.42 dB [264, 48]

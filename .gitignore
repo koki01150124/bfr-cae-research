@@ -23,6 +23,8 @@ outputs/**
 !outputs/**/figures/**
 outputs/**/figures/qualitative/side_by_side/**
 outputs/**/figures/qualitative/lambda_sweep/**
+# GitHub の上限（1 ファイル 100 MB）を超える進捗バーのログ（order_016 の AE の学習）
+outputs/ex003_kodak_vpcae_theis/train_main.log
 
 # API tokens
 tokens.json

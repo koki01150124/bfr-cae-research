@@ -1,0 +1,39 @@
+{
+  "arch": "3layer",
+  "seed": 2,
+  "dt": 16,
+  "bpp": 0.25,
+  "c": "2/Dt",
+  "center": true,
+  "n_train": 100000,
+  "infer_seed": 0,
+  "train_rel_err": 0.0998410499613429,
+  "used_patterns": 16,
+  "iterations": 64,
+  "stop_reason": "objective_plateau",
+  "time_sec": 2.190873861312866,
+  "s": 133.80946109401722,
+  "tol": 0.00013380946109401722,
+  "valid_patch_psnr": 19.598864712715148,
+  "kodak": {
+    "bpp": 0.25,
+    "bits_per_position": 16.0,
+    "time_encoder": 0.0006477615097537637,
+    "time_bcd": 0.03651661903131753,
+    "time_decoder": 0.003822330036200583,
+    "sweeps": 7.0,
+    "psnr": 20.065980390548553,
+    "ssim": 0.23124012230074031,
+    "msssim": 0.5491970084145408,
+    "psnr_mean": 19.727090241939603,
+    "ssim_mean": 0.24803472940198326,
+    "msssim_mean": 0.5561732168233583,
+    "bpp_mean": 0.25
+  },
+  "valid": {
+    "psnr": 19.861670198263372,
+    "ssim": 0.3055531235085537,
+    "msssim": 0.6264907581914398,
+    "bpp": 0.250725498058189
+  }
+}
