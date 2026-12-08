@@ -1,6 +1,6 @@
 """order_017：学習していない種類の画像（評価用）を用意する．
 
-作る評価セット（各 24 枚．Kodak24 と同じ枚数．保存先は datasets/ex003_kodak_vpcae_theis/ood/{名前}/）:
+作る評価セット（SCID は参照画像の全 40 枚，それ以外は各 24 枚（Kodak24 と同じ枚数）．保存先は datasets/ex003_kodak_vpcae_theis/ood/{名前}/）:
     scid   : 文字・画面．SCID（Ni et al., IEEE TIP 2017）の参照画像 40 枚（1280×720）をそのまま用いる．
              配布元（https://eezkni.github.io/publications/ESIM.html）からの自動取得ができないため，
              datasets/raw/scid/ に手動で置いたものを読み込む（参照画像のみ．ファイル名で歪み画像を除く）．

@@ -31,7 +31,7 @@ from build_vpcae_method_slides import (flow, slide_bcd, slide_inference, slide_o
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = EXP / "figures" / "slides_20261203"
-OUT_PPTX = ROOT / "slides_vpcae_20261203.pptx"
+OUT_PPTX = ROOT / "slides" / "20261203_vpcae" / "slides_vpcae_20261203.pptx"
 AUTHOR = "渡邉光喜"
 
 

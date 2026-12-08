@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / ".ai" / "ai-pptx-kit" / "templates" / "research.pptx"
 EXP = ROOT / "outputs" / "ex002_div2k_ae_binary_pattern"
 FIG = EXP / "figures" / "slides"
-OUT_PPTX = ROOT / "slides_bp_ae_20261201.pptx"
+OUT_PPTX = ROOT / "slides" / "20261201_bp_ae" / "slides_bp_ae_20261201.pptx"
 
 FONT = "BIZ UDGothic"
 RED = RGBColor(0xFF, 0x00, 0x00)

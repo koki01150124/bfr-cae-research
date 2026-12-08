@@ -21,7 +21,7 @@ from build_bp_ae_slides import (MSO_ANCHOR, PP_ALIGN, TEMPLATE, W0, X0, Y0, arro
 from build_vpcae_method_slides import LIGHT, flow  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_PPTX = ROOT / "slides_vq_20261203.pptx"
+OUT_PPTX = ROOT / "slides" / "20261203_vpcae" / "slides_vq_20261203.pptx"
 
 
 def slide_vq(prs):

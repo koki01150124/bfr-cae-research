@@ -27,7 +27,7 @@ from build_bp_ae_slides import (BLACK, MSO_ANCHOR, PP_ALIGN, TEMPLATE, W0, X0, Y
 from build_bcd_supplement_slides import slide_example  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_PPTX = ROOT / "slides_vpcae_method_20261203.pptx"
+OUT_PPTX = ROOT / "slides" / "20261203_vpcae" / "slides_vpcae_method_20261203.pptx"
 LIGHT = RGBColor(0xDD, 0xEB, 0xF7)  # 共有する V の強調(薄い青)
 GAP = 420000  # 図の要素の間(矢印)の長さ [EMU]
 

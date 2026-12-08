@@ -33,10 +33,16 @@
 │   ├── patterns.py                 # ベクトルパターン V と二値フラグ A の交互最適化（V：最小二乗，A：Binary Coordinate Descent）と推論
 │   ├── evaluate.py                 # DIV2K Validation 100 枚での評価（画質，bpp，スパース率，潜在の誤差，符号化・復号時間，復元 PNG）
 │   └── qualitative.py              # 代表画像の事前選定，横並びの比較図，拡大比較図
-├── programs/slides/                # 発表スライドの作成（order_014）
-│   ├── make_bp_ae_figures.py       # BP-AE のスライド用の図と数値（.venv_pytorch で実行）
-│   └── build_bp_ae_slides.py       # research.pptx のテンプレートからスライドを組み立てる（.ai/pptx-render/.venv_render で実行）
-├── slides_bp_ae_20261201.pptx / .pdf   # order_013 の発表スライド（PDF は pptx-render で描画）
+├── programs/slides/                # 発表スライドの作成．make_*.py は図と数値（.venv_pytorch），build_*.py はスライドの組み立て（.ai/pptx-render/.venv_render）
+│   ├── make_bp_ae_figures.py，build_bp_ae_slides.py，build_bcd_supplement_slides.py   # 2026-12-01 の発表（order_013〜014）
+│   ├── build_vpcae_full_slides.py，build_vpcae_method_slides.py，build_vq_slides.py，make_v_init_numbers.py   # 2026-12-03 の発表
+│   ├── make_ex003_figures.py，build_ex003_slides.py   # 2026-12-07 の発表（order_016，report_016）
+│   └── make_ex017_figures.py，build_ex017_slides.py   # 2026-12-08 の発表（order_017，report_017）
+├── slides/                         # 発表スライド（pptx と，pptx-render で描画した PDF）．発表日ごとのフォルダに置く
+│   ├── 20261201_bp_ae/             # slides_bp_ae_20261201，slides_vpcae_bcd_supplement_20261201
+│   ├── 20261203_vpcae/             # slides_vpcae_20261203，slides_vpcae_method_20261203，slides_vq_20261203
+│   ├── 20261207_vpcae_theis/       # slides_vpcae_theis_20261207（Theis 構造との比較）
+│   └── 20261208_vpcae_ood/         # slides_vpcae_ood_20261208（学習していない種類の画像での評価）
 ├── tests/                          # pytest（test_model.py，test_train.py，test_data.py，test_validation.py，test_bsc_objective.py，test_ber_matched.py，test_continuation.py，test_probe.py，test_c9.py，test_c10.py，test_bp_ae.py）
 ├── visualize_result.ipynb          # outputs/ を走査して seed 平均 ± 標準偏差を描画
 ├── datasets/raw/                   # DIV2K_train_HR/（800 枚），DIV2K_valid_HR/（100 枚），kodak/（24 枚）（Git 管理外）
@@ -274,7 +280,8 @@ outputs/ex003_kodak_vpcae_theis/run_after_train.sh                              
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
-PYTHONPATH=.ai/pptx-render/programs .ai/pptx-render/.venv_render/bin/python -m pptx_renderer.cli slides_bp_ae_20261201.pptx -o slides_bp_ae_20261201.pdf
+PYTHONPATH=.ai/pptx-render/programs .ai/pptx-render/.venv_render/bin/python -m pptx_renderer.cli slides/20261201_bp_ae/slides_bp_ae_20261201.pptx -o slides/20261201_bp_ae/slides_bp_ae_20261201.pdf
+# 他のスライドも同じ手順（build_*.py の後に，slides/{発表日}/ の pptx を pptx_renderer.cli で PDF にする）
 
 # 代表画像の比較図
 .venv_pytorch/bin/python programs/ex001_div2k_bfr_cae/show_reconstructions.py --run-dirs RUN_DIR_CAE RUN_DIR_BFR --out-dir OUT_DIR

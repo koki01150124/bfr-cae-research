@@ -217,7 +217,7 @@ VP-CAE の利点を主張するには，レート・歪み性能ではなく，�
 ## 12. 発表スライド
 
 本報告の内容を，研究室のゼミ（先生と研究室のメンバー，前回までの VP-CAE の説明を聞いていることを前提とする）向けの発表スライドにまとめた．
-`slides_vpcae_theis_20261207.pptx`（PDF は `slides_vpcae_theis_20261207.pdf`）であり，本編 16 枚と補足 3 枚の計 19 枚である．
+`slides/20261207_vpcae_theis/slides_vpcae_theis_20261207.pptx`（PDF も同じフォルダ）であり，本編 16 枚と補足 3 枚の計 19 枚である．
 結果のスライド（8，9 枚目）には，PSNR に加えて SSIM と MS-SSIM の曲線と数値を載せた．
 各スライドに発表者ノートを付けた．
 スライド用の図と数値は `programs/slides/make_ex003_figures.py` で `outputs/ex003_kodak_vpcae_theis/figures/slides/` に作り，スライドは `programs/slides/build_ex003_slides.py` で作る．

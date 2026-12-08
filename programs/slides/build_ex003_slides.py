@@ -25,7 +25,7 @@ from build_vpcae_method_slides import INFER_ITEMS, flow  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "outputs" / "ex003_kodak_vpcae_theis" / "figures" / "slides"
-OUT_PPTX = ROOT / "slides_vpcae_theis_20261207.pptx"
+OUT_PPTX = ROOT / "slides" / "20261207_vpcae_theis" / "slides_vpcae_theis_20261207.pptx"
 AUTHOR = "渡邉光喜"
 N = json.load(open(FIG / "numbers.json"))
 COLS = [("original", "原画像"), ("3layer", "VP-CAE\n(3層構造)"), ("theis", "VP-CAE\n(Theis構造)"),

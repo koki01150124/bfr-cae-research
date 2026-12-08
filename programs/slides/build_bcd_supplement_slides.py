@@ -25,7 +25,7 @@ from build_bp_ae_slides import (MSO_ANCHOR, PP_ALIGN, TEMPLATE, W0, X0, Y0, algo
                                 new_slide, remove_template_slides, table, text_box)
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_PPTX = ROOT / "slides_vpcae_bcd_supplement_20261201.pptx"
+OUT_PPTX = ROOT / "slides" / "20261201_bp_ae" / "slides_vpcae_bcd_supplement_20261201.pptx"
 V_INIT = ROOT / "outputs" / "ex002_div2k_ae_binary_pattern" / "figures" / "slides_supplement" / "v_init_numbers.json"
 Z = [0.3, 0.7, 0.7]
 V = [[0.2, 0.5, 0.1], [0.4, 0.1, 0.3], [0.1, 0.2, 0.6]]  # v_1, v_2, v_3
