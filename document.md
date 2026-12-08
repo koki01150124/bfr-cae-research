@@ -56,7 +56,11 @@
 │   ├── train.py                    # AE の学習（MSE，1,000,000 更新，検証 PSNR の停滞で学習率を 1 度下げる．Process による並列実行）
 │   ├── vpcae.py                    # prelim（V の設定の予備実験），check（設定の確認），run（V の学習，Kodak24 / DIV2K Validation の評価）
 │   ├── baselines_check.py          # 再現実装の指標と JPEG / JPEG 2000 の符号化との一致の確認，目標 bpp での JPEG / JPEG 2000
-│   └── figures.py                  # Figure 4 形式の曲線，数値の表，Figure 5 形式の復元画像の比較
+│   ├── figures.py                  # Figure 4 形式の曲線，数値の表，Figure 5 形式の復元画像の比較
+│   ├── ae_only.py                  # 量子化なしの AE の Kodak24 の評価と復元画像の図（全 24 枚）
+│   ├── ood_data.py                 # order_017：学習していない種類の評価セット（図形，乱数画像の合成，SYNLA Plus，SCID）の作成
+│   ├── ood_eval.py                 # order_017：AE 単体と VP-CAE（0.5，1.0，2.0 bpp）の評価セットごとの評価
+│   └── ood_figures.py              # order_017：評価セットごとの図と表
 ├── outputs/ex003_kodak_vpcae_theis/           # order_016 の AE，予備実験，VP-CAE の評価，図と表
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
@@ -263,6 +267,10 @@ outputs/ex0015_div2k_bfr_cae_probe/run_order010.sh   # P2 と P3 の一括実行
 outputs/ex003_kodak_vpcae_theis/run_train.sh                                                # AE の学習（2 構造 × seed 0〜2，6 並列．中断後は同じコマンドで再開）
 .venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/vpcae.py prelim                   # V の設定の予備実験（再現 CAE の Encoder / Decoder）
 outputs/ex003_kodak_vpcae_theis/run_after_train.sh                                          # 学習の終了を待ち，check → run → figures を実行
+.venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ae_only.py                       # 量子化なしの AE の評価と復元画像の図（評価済みの AE は再計算しない）
+.venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ood_data.py                      # order_017：評価セットの作成（SCID は datasets/raw/scid/ に手動で置いた場合のみ）
+.venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ood_eval.py                      # order_017：評価（評価済みの条件は再計算しない．--sets で選択）
+.venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ood_figures.py                   # order_017：図と表
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -349,6 +357,8 @@ outputs/ex003_kodak_vpcae_theis/vpcae_{theis,3layer}/Dt{D̃}/{seed}/   # pattern
 outputs/ex003_kodak_vpcae_theis/checks/verify_reproduction.json   # 再現実装との一致の確認
 outputs/ex003_kodak_vpcae_theis/figures/                   # figure4_vpcae_{paper,ours}[_wide]，figure5_vpcae_{画像名}[_full]，figure5_selection.json，learning_curves.png，prelim_settings.png，tables/
 outputs/ex003_kodak_vpcae_theis/{train_main,prelim,check,run,figures,pipeline}.log   # 各段階のログ
+outputs/ex003_kodak_vpcae_theis/ood/{セット}/{arch}/{seed}/   # order_017：per_image.csv，recon/（seed 0 のみ）．ood/summary.csv，ood/figures/ に要約と図
+datasets/ex003_kodak_vpcae_theis/ood/{shapes,synla,noise}/   # order_017：評価セット（manifest.json に出所，利用条件，SHA-256）．datasets/raw/synla_plus/ に取得した SYNLA Plus
 ```
 
 ## 文書・設定ファイルと Git 管理

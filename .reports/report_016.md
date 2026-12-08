@@ -11,7 +11,7 @@ VP-CAE の Encoder と Decoder を Theis et al.（ICLR 2017）の Compressive Au
 1. **固定長の VP-CAE は，全てのビットレートで比較した全ての手法を大きく下回った．** VP-CAE（Theis 構造）の PSNR は，CAE（再現値）より 0.5 bpp で 6.5 dB，2.0 bpp で 10.9 dB 低かった．エントロピー符号化を用いない Toderici et al.（2016b）と比べても，0.25 bpp で 3.0 dB，2.0 bpp で 5.7 dB 低かった（表 2）．
 2. **Theis 構造は 3 層構造より，全てのビットレートで PSNR が 2.6〜2.8 dB 高かった．** SSIM と MS-SSIM も全てのビットレートで Theis 構造が高かった．3 seed の標準偏差は PSNR で 0.2 dB 以下であり，差は seed のばらつきより十分大きい．
 3. **画質の低下の大部分は，$`\mathbf V \mathbf a`$ による近似で生じた．** AE 単体（量子化なし）の検証パッチの PSNR は Theis 構造で約 50.3 dB，3 層構造で約 41.9 dB であったが，VP-CAE では最も高い $`\tilde D = 192`$ でもそれぞれ 30.4 dB と 28.3 dB であった．
-4. **復元画像では，VP-CAE は 8×8 画素の単位で色の付いた雑音が現れた．** 2.0 bpp でも雑音が残り，CAE，JPEG 2000，JPEG との差は目視でも明らかであった．
+4. **復元画像では，VP-CAE は 8×8 画素の単位で色の付いたノイズが現れた．** 2.0 bpp でもノイズが残り，CAE，JPEG 2000，JPEG との差は目視でも明らかであった．
 
 ## 2. 実験条件
 
@@ -113,11 +113,11 @@ VP-CAE は 1 bpp 増やしても PSNR が約 2.4 dB しか上がらず，比較�
 | Theis 構造 | 16 | 0.269 | 22.86 | 22.52 |
 | Theis 構造 | 64 | 0.156 | 26.52 | 26.34 |
 | Theis 構造 | 192 | 0.064 | 30.42 | 30.53 |
-| Theis 構造 | AE 単体 | — | 50.30 | — |
+| Theis 構造 | AE 単体 | — | 50.30 | 50.04 |
 | 3 層構造 | 16 | 0.104 | 19.77 | 19.93 |
 | 3 層構造 | 64 | 0.037 | 24.08 | 23.58 |
 | 3 層構造 | 192 | 0.013 | 28.30 | 27.78 |
-| 3 層構造 | AE 単体 | — | 41.91 | — |
+| 3 層構造 | AE 単体 | — | 41.91 | 41.33 |
 
 相対誤差は，平均を引いた学習特徴量 $`\mathbf Z - \mathbf 1 \boldsymbol\mu^\top`$ に対する $`\|\mathbf Z - \mathbf 1 \boldsymbol\mu^\top - \mathbf A \mathbf V^\top\|_F^2 / \|\mathbf Z - \mathbf 1 \boldsymbol\mu^\top\|_F^2`$ である．
 
@@ -126,6 +126,23 @@ VP-CAE は 1 bpp 増やしても PSNR が約 2.4 dB しか上がらず，比較�
 - 3 層構造は相対誤差が Theis 構造の 1/5〜2/5 と小さいにもかかわらず，PSNR は低かった．相対誤差は構造ごとに特徴量の大きさと分布が異なるため，構造の間では比べられない．
 - AE 単体の画質と VP-CAE の画質の差は，$`\tilde D = 192`$ でも Theis 構造で約 20 dB，3 層構造で約 14 dB あった．画質を決めているのは AE の画質ではなく，近似の誤差に対する Decoder の出力の変化と考えられる．ただし，この点は直接は検証していない．
 
+**量子化なしの AE の復元画像．**
+計画の評価に加えて，Encoder の出力 $`\mathbf z`$ をそのまま Decoder に入力した AE 単体の復元画像を，Kodak24 の全 24 枚で評価した（`programs/ex003_kodak_vpcae_theis/ae_only.py`）．
+$`\mathbf z`$ は 32 bit の実数であり，ビットレートは定義されないため，この結果は参考値である．
+Kodak24 の平均（3 seed の平均 ± 標準偏差）は，3 層構造で PSNR 41.33 ± 0.26 dB，SSIM 0.9895，MS-SSIM 0.9981，Theis 構造で PSNR 50.04 ± 0.17 dB，SSIM 0.9975，MS-SSIM 0.9997 であった．
+24 枚全てで Theis 構造の PSNR が高く，差は 6.5〜10.8 dB であった．
+PSNR が最も低い画像は，3 層構造で kodim08（37.28 dB），Theis 構造で kodim24（44.26 dB）であった．
+
+![ae only kodim16](../outputs/ex003_kodak_vpcae_theis/figures/ae_only_kodim16.png)
+
+図 3：量子化なしの AE の復元画像（kodim16，seed 0．拡大位置は 7 章の図 4 と同じ）．
+全 24 枚の図は `figures/ae_only_all_crops.pdf`（拡大）と `figures/ae_only_all_full.pdf`（画像全体），画像ごとの PSNR は `figures/tables/ae_only_kodak_per_image.csv` にある．
+
+- 拡大位置は，7 章の復元画像の比較と同じ規則（0.5 bpp で VP-CAE（Theis 構造）と CAE の二乗誤差の差が最大の 128×128 px）で画像ごとに決めた．
+- どちらの構造でも，VP-CAE で現れた 8×8 画素ごとの色の付いたノイズは，24 枚のどの画像にも現れなかった．
+- 3 層構造では，細かい模様がわずかにぼけ，色がにじんだ（例：kodim24 の木の葉）．Theis 構造は，多くの画像で原画像と目視では区別できなかった．
+- 以上から，VP-CAE のノイズは AE 自体ではなく，$`\mathbf V \mathbf a`$ による近似で生じたことが確認できた．例えば kodim16 では，Theis 構造の AE 単体は 53.08 dB であるが，同じ AE の VP-CAE は 2.0 bpp で 30.00 dB であり，近似によって約 23 dB 下がった（いずれも seed 0）．
+
 ## 7. 復元画像
 
 画像は，seed 0 の 0.5 bpp での VP-CAE（Theis 構造）と CAE の PSNR の差から機械的に選んだ．
@@ -133,12 +150,12 @@ VP-CAE は 1 bpp 増やしても PSNR が約 2.4 dB しか上がらず，比較�
 
 ![figure 5 kodim16](../outputs/ex003_kodak_vpcae_theis/figures/figure5_vpcae_kodim16.png)
 
-図 3：kodim16 の復元画像の比較（128×128 px の拡大．列は左から原画像，VP-CAE（3 層構造），VP-CAE（Theis 構造），CAE，JPEG 2000，JPEG．各画像の下は実際の bpp と PSNR）．
+図 4：kodim16 の復元画像の比較（128×128 px の拡大．列は左から原画像，VP-CAE（3 層構造），VP-CAE（Theis 構造），CAE，JPEG 2000，JPEG．各画像の下は実際の bpp と PSNR）．
 kodim23，kodim13 の図と，画像全体の図は `figures/figure5_vpcae_{画像名}[_full].png` にある．
 
-- VP-CAE は，8×8 画素（潜在の 1 位置）ごとに色の付いた雑音が現れた．低いビットレートほど強く，0.25〜0.5 bpp では物体の形が崩れた．
-- 3 層構造の雑音は Theis 構造より強かった．
-- 2.0 bpp でも，水面などの平坦な領域に粒状の雑音が残った．CAE，JPEG 2000，JPEG ではこのような雑音はみられない．
+- VP-CAE は，8×8 画素（潜在の 1 位置）ごとに色の付いたノイズが現れた．低いビットレートほど強く，0.25〜0.5 bpp では物体の形が崩れた．
+- 3 層構造のノイズは Theis 構造より強かった．
+- 2.0 bpp でも，水面などの平坦な領域に粒状のノイズが残った．CAE，JPEG 2000，JPEG ではこのようなノイズはみられない．
 - CAE，JPEG 2000，JPEG の bpp は，VP-CAE の bpp を超えない範囲で選んだ．CAE と JPEG は設定が離散的なため，VP-CAE より最大で約 0.1 bpp 低い設定になった（例：kodim16 の 1.0 bpp で CAE は 0.897 bpp）．
 - kodim13 の 0.25 bpp では，0.25 bpp 以下になる CAE の設定がなかったため，CAE の欄は空欄（n/a）である．
 
@@ -163,9 +180,9 @@ Theis 構造にすることで，VP-CAE の PSNR は全てのビットレート�
 同じ Theis 構造でも，VP-CAE は CAE より 6.5〜10.9 dB 低かった．
 計画で予想した要因（エントロピー符号化の有無，レートの項の有無，アンサンブルの有無）に加え，本実験の結果は次の要因を示唆する．
 AE は量子化を含まずに学習しているため，Decoder は Encoder の出力そのものしか入力として受け取っていない．
-このため，$`\mathbf V \mathbf a`$ による近似の誤差に対して Decoder の出力が大きく変わり，8×8 画素ごとの雑音として現れたと考えられる．
+このため，$`\mathbf V \mathbf a`$ による近似の誤差に対して Decoder の出力が大きく変わり，8×8 画素ごとのノイズとして現れたと考えられる．
 CAE は学習中から丸めた潜在を Decoder に入力しており，量子化の誤差を含む入力に適応している．
-この説明は，AE 単体と VP-CAE の大きな差（14〜20 dB）とは整合するが，本実験では直接は検証していない．
+この説明は，AE 単体と VP-CAE の大きな差（14〜20 dB）や，AE 単体の復元画像にノイズが現れないこと（6 章）とは整合するが，近似の誤差に対する Decoder の感度は本実験では直接は検証していない．
 
 **新規性の主張への影響．**
 本実験の範囲では，固定長の VP-CAE はレート・歪み性能で既存手法に及ばない．
@@ -175,10 +192,11 @@ VP-CAE の利点を主張するには，レート・歪み性能ではなく，�
 
 | 内容 | 保存先 |
 |---|---|
-| プログラム | `programs/ex003_kodak_vpcae_theis/`，`tests/test_ex003.py` |
+| プログラム | `programs/ex003_kodak_vpcae_theis/`（量子化なしの AE の評価は `ae_only.py`），`tests/test_ex003.py` |
 | AE | `outputs/ex003_kodak_vpcae_theis/ae_{theis,3layer}/lr0.0001_bs32/{seed}/` |
 | 予備実験と設定の確認 | `outputs/ex003_kodak_vpcae_theis/prelim/` |
 | VP-CAE の評価 | `outputs/ex003_kodak_vpcae_theis/vpcae_{theis,3layer}/Dt{D̃}/{seed}/` |
+| 量子化なしの AE の評価 | `outputs/ex003_kodak_vpcae_theis/ae_{theis,3layer}/lr0.0001_bs32/{seed}/kodak_ae_only/`（per_image.csv，recon/） |
 | 図と表 | `outputs/ex003_kodak_vpcae_theis/figures/` |
 | 実行スクリプトとログ | `outputs/ex003_kodak_vpcae_theis/{run_train.sh,run_after_train.sh,*.log}` |
 
@@ -189,9 +207,20 @@ VP-CAE の利点を主張するには，レート・歪み性能ではなく，�
 
 以下は本実験の結果から得た候補であり，いずれも未実施である．
 
-1. **Decoder が近似の誤差に弱いという仮説の検証．** 例えば，AE の潜在に同程度の大きさの雑音を加えたときの PSNR の低下を調べる．計画の段階で除外した Decoder の追加学習も，この仮説を確かめる手段になる．
-2. **近似の誤差に強い AE の学習．** 例えば，学習中に潜在へ雑音を加える方法は，勾配の近似を用いずに Decoder を誤差に慣らすことができる．
+1. **Decoder が近似の誤差に弱いという仮説の検証．** 例えば，AE の潜在に同程度の大きさのノイズを加えたときの PSNR の低下を調べる．計画の段階で除外した Decoder の追加学習も，この仮説を確かめる手段になる．
+2. **近似の誤差に強い AE の学習．** 例えば，学習中に潜在へノイズを加える方法は，勾配の近似を用いずに Decoder を誤差に慣らすことができる．
 3. **ビット誤りの実験．** VP-CAE の利点として想定している，ビット誤りの影響が局所にとどまる性質を，CAE や二値 CAE と比べる．
 4. **同じネットワークの二値 CAE との比較．** 固定長の符号どうしで量子化の方式を比べる．
 5. 論文の JPEG 2000 は計測値より PSNR で 0.6〜1.4 dB 低い（表 2 の範囲）．VP-CAE の結論はどちらの値と比べても変わらない．
 6. seed は 3 個であり，再現 CAE は seed 0 のみである．
+
+## 12. 発表スライド
+
+本報告の内容を，研究室のゼミ（先生と研究室のメンバー，前回までの VP-CAE の説明を聞いていることを前提とする）向けの発表スライドにまとめた．
+`slides_vpcae_theis_20261207.pptx`（PDF は `slides_vpcae_theis_20261207.pdf`）であり，本編 16 枚と補足 3 枚の計 19 枚である．
+結果のスライド（8，9 枚目）には，PSNR に加えて SSIM と MS-SSIM の曲線と数値を載せた．
+各スライドに発表者ノートを付けた．
+スライド用の図と数値は `programs/slides/make_ex003_figures.py` で `outputs/ex003_kodak_vpcae_theis/figures/slides/` に作り，スライドは `programs/slides/build_ex003_slides.py` で作る．
+スライドの比較手法の値は，本報告の表 2 と同じく再現実装の計測値（Toderici et al. のみ論文値）である．
+pptx-render による PDF で，文字のはみ出しと重なりがないことを確認した．
+発表時間は指定されていないため，1 枚 1 分程度で本編 15 分前後を想定した．
