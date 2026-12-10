@@ -104,9 +104,9 @@ def slide_sets(prs):
     table(s, X0, Y0 + 1950000, W0, [
         ["セット", "内容", "枚数，大きさ", "出所"],
         ["Kodak24", "写真(基準)", "24枚，768×512", "前回と同じ"],
-        ["文字・画面", "文字，アプリの画面，ゲームなど", "40枚，1280×720", "SCID(Ni et al., 2017)"],
+        ["文字・画面", "文字，アプリの画面，ゲームなど", "40枚，1280×720", "SCID [1]"],
         ["図形", "単色の図形と黒い線", "24枚，768×512", "合成"],
-        ["線画", "カラーの線画(背景にDIV2Kを含む)", "24枚，256×256", "SYNLA Plus(MIT)"],
+        ["線画", "カラーの線画(背景にDIV2Kを含む)", "24枚，256×256", "SYNLA Plus [2]"],
         ["乱数画像", "各画素を一様乱数で決定", "24枚，768×512", "合成"]],
         col_w=[1.7, 3.9, 2.0, 2.6], size=17, row_h=430000, left_cols=(0, 1, 2, 3))
 
@@ -306,6 +306,20 @@ def slide_summary(prs):
         "・実際のイラストや図での評価(図形は合成)"], size=24, space_after=6)
 
 
+def slide_references(prs):
+    """参考文献．"""
+    s = new_slide(prs, "参考文献", notes=(
+        "評価に使ったデータセットの出典です．SCID は，配布ページと論文の両方を引用するよう求められています．"
+        "SYNLA Plus は論文がないので，GitHub の配布元を示しました．"))
+    text_box(s, X0, Y0 + 100000, W0, 4800000, [
+        ("[1] Z. Ni, L. Ma, H. Zeng, J. Chen, C. Cai, and K.-K. Ma, \"ESIM: Edge Similarity for Screen Content Image "
+         "Quality Assessment,\" IEEE Transactions on Image Processing, vol. 26, no. 10, pp. 4818-4831, 2017.", 20),
+        ("　　データセット(SCID): https://eezkni.github.io/publications/ESIM.html", 18),
+        ("", 10),
+        ("[2] bloc97, \"SYNLA Plus (SYNLA+) Dataset,\" GitHub repository, v1.0, 2021.", 20),
+        ("　　https://github.com/bloc97/SYNLA-Plus (MIT License，2026年12月8日取得)", 18)], space_after=6)
+
+
 def slide_appendix_table(prs):
     """補足: PSNR の全ての値．"""
     s = new_slide(prs, "補足: PSNRの全ての値", notes="補足です．全てのセットと条件の PSNR です．括弧内は Kodak24 との差です．")
@@ -344,7 +358,7 @@ def main():
     prs = Presentation(str(TEMPLATE))
     remove_template_slides(prs)
     for f in (slide_title, slide_goal, slide_sets, slide_method, slide_ae, slide_ae_images, slide_vp, slide_vp_images,
-              slide_relerr, slide_ssim, slide_discussion, slide_summary, slide_appendix_table, slide_appendix_noise):
+              slide_relerr, slide_ssim, slide_discussion, slide_summary, slide_references, slide_appendix_table, slide_appendix_noise):
         f(prs)
     prs.save(str(OUT_PPTX))
     print(f"[slides] {OUT_PPTX}({len(prs.slides)} 枚)")

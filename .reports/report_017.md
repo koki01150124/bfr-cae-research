@@ -146,7 +146,8 @@ VP-CAE は，近似による低下がもともと大きいため，画像の種�
 ## 9. 発表スライド
 
 本報告の内容を，研究室のゼミ（先生と研究室のメンバー）向けの発表スライドにまとめた．
-`slides/20261208_vpcae_ood/slides_vpcae_ood_20261208.pptx`（PDF も同じフォルダ）であり，本編 12 枚と補足 2 枚の計 14 枚である．
+`slides/20261208_vpcae_ood/slides_vpcae_ood_20261208.pptx`（PDF も同じフォルダ）であり，本編 12 枚，参考文献 1 枚，補足 2 枚の計 15 枚である．
+参考文献には SCID（Ni et al., IEEE TIP 2017，DOI 10.1109/TIP.2017.2718185，と配布ページ）と SYNLA Plus（GitHub の配布元，MIT License）を載せ，評価セットの表の出所の欄と番号で対応させた．
 `slides_vpcae_theis_20261207.pptx`（report_016）の続きとして発表することを想定し，同じテンプレートと表記を用いた．
 各スライドに発表者ノートを付けた．
 スライド用の図，切り出し画像，数値は `programs/slides/make_ex017_figures.py` で `outputs/ex003_kodak_vpcae_theis/ood/figures/slides/` に作り，スライドは `programs/slides/build_ex017_slides.py` で作る．
