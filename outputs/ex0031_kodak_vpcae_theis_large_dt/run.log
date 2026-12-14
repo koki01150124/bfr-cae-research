@@ -1,0 +1,4 @@
+[D̃=384 s0] train rel 0.02340 | Kodak PSNR 34.34 | iters 100 (max_iters) | learn 144s | VRAM 0.62 GiB
+[D̃=768 s0] train rel 0.00639 | Kodak PSNR 39.23 | iters 97 (objective_plateau) | learn 303s | VRAM 1.07 GiB
+[D̃=1536 s0] train rel 0.00158 | Kodak PSNR 44.13 | iters 100 (max_iters) | learn 731s | VRAM 2.01 GiB
+[D̃=3072 s0] train rel 0.00042 | Kodak PSNR 47.58 | iters 78 (objective_plateau) | learn 1170s | VRAM 4.05 GiB

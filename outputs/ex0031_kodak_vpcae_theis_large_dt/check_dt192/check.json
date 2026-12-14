@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "diff": {
+    "train_rel_err": 0.0,
+    "kodak_psnr_mean": 0.0,
+    "valid_patch_psnr": 0.0,
+    "iterations": 0
+  },
+  "ours": {
+    "train_rel_err": 0.060833032687432995,
+    "iterations": 91,
+    "valid_patch_psnr": 30.508650064468384
+  },
+  "ref": {
+    "train_rel_err": 0.060833032687432995,
+    "iterations": 91,
+    "valid_patch_psnr": 30.508650064468384
+  }
+}

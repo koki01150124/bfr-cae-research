@@ -1,0 +1,23 @@
+{
+  "image": "kodim04",
+  "crop_top_left": [
+    0,
+    240
+  ],
+  "crop_size": 128,
+  "jpeg": {
+    "bpp": 1.9238077799479167,
+    "quality": 89,
+    "subsampling": "4:2:0",
+    "optimize": true,
+    "psnr": 38.05816903454235
+  },
+  "bfr_cae": {
+    "bpp": 2.0,
+    "psnr_uint8": 26.050223309890306,
+    "psnr_eval_json": 26.052762985229492,
+    "checkpoint": "outputs/ex0011_div2k_bfr_cae_div2kval/bfr_cae_fixed/lc128_lr0.0001_ber0.1_bs32/0/checkpoint_epoch050.pth",
+    "epoch": 50,
+    "ber": 0.0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "image": "kodim04",
+  "patch_size": 128,
+  "conference_region_top_left_h_w": [
+    0,
+    249,
+    278,
+    263
+  ],
+  "whole": {
+    "psnr": 26.050223309890306,
+    "psnr_eval_json": 26.052762985229492,
+    "seam_ratio": {
+      "horizontal": 1.0933714676861204,
+      "vertical": 0.9854041163026346
+    }
+  },
+  "patch": {
+    "psnr": 25.785744542968065,
+    "seam_ratio": {
+      "horizontal": 2.335884760985966,
+      "vertical": 2.137023741861048
+    }
+  },
+  "original_seam_ratio": {
+    "horizontal": 1.0541929978577633,
+    "vertical": 0.9214730745358675
+  },
+  "jpeg": {
+    "bpp": 1.9238077799479167,
+    "quality": 89,
+    "subsampling": "4:2:0",
+    "optimize": true,
+    "psnr": 38.05816903454235
+  }
+}

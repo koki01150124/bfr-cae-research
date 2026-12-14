@@ -68,6 +68,11 @@
 │   ├── ood_eval.py                 # order_017：AE 単体と VP-CAE（0.5，1.0，2.0 bpp）の評価セットごとの評価
 │   └── ood_figures.py              # order_017：評価セットごとの図と表
 ├── outputs/ex003_kodak_vpcae_theis/           # order_016 の AE，予備実験，VP-CAE の評価，図と表
+├── programs/ex0031_kodak_vpcae_theis_large_dt/  # 実験 ex0031（order_018：D̃ を 384〜3072 に増やした VP-CAE．ex003 のモジュールを import して使う）
+│   ├── large_dt.py                 # check（D̃ = 192 で ex003 との一致の確認），run（V の学習，Kodak24 と検証パッチの評価）
+│   ├── diagnosis.py                # multi_init（BCD の初期値 5 通りの比較），noise（同じ大きさのガウスノイズとの比較）
+│   └── plots.py                    # D̃ と近似誤差・画質の図，誤差と PSNR の図，診断の図，復元画像の比較
+├── outputs/ex0031_kodak_vpcae_theis_large_dt/  # order_018 の V，評価，診断，図と表
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -150,6 +155,8 @@ flowchart LR
 ```
 
 BP-AE の処理は `通常 AE の学習（train.py）→ 特徴量の抽出（features.py）→ V の学習（patterns.py．反復ごとに BCD で A を更新し，最小二乗で V を更新）→ 評価（evaluate.py．画像ごとに Encoder → BCD → Va → Decoder）` の順である．
+
+実験 ex0031（`programs/ex0031_kodak_vpcae_theis_large_dt/`）は，ex003 のディレクトリを `sys.path` に加えて `vpcae.py`，`data.py`，`model.py`，`common.py` を import し，ex003 の AE（Theis 構造），学習特徴量，予備実験の設定（`prelim/choice.json`）を読み取りだけで使う．`large_dt.py` が V の学習と評価を行い，`diagnosis.py` と `plots.py` は `large_dt.py` の関数と保存された結果を用いる．ex003 のファイルと出力は変更しない．
 
 ## 計算仕様
 
@@ -277,6 +284,12 @@ outputs/ex003_kodak_vpcae_theis/run_after_train.sh                              
 .venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ood_data.py                      # order_017：評価セットの作成（SCID は datasets/raw/scid/ に手動で置いた場合のみ）
 .venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ood_eval.py                      # order_017：評価（評価済みの条件は再計算しない．--sets で選択）
 .venv_pytorch/bin/python programs/ex003_kodak_vpcae_theis/ood_figures.py                   # order_017：図と表
+# order_018 の ex0031（D̃ = 384〜3072 の VP-CAE．Theis 構造，seed 0．ex003 の AE と予備実験の設定を使う）
+.venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/large_dt.py check      # D̃ = 192 で ex003 と一致するかの確認
+.venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/large_dt.py run        # V の学習と評価（評価済みの条件は飛ばす．--dts，--seeds で選択）
+.venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/diagnosis.py multi_init # BCD の初期値 5 通りの比較（検証パッチ）
+.venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/diagnosis.py noise      # 同じ大きさのガウスノイズとの比較（Kodak24）
+.venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/plots.py               # 図と表
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -366,6 +379,11 @@ outputs/ex003_kodak_vpcae_theis/figures/                   # figure4_vpcae_{pape
 outputs/ex003_kodak_vpcae_theis/{train_main,prelim,check,run,figures,pipeline}.log   # 各段階のログ
 outputs/ex003_kodak_vpcae_theis/ood/{セット}/{arch}/{seed}/   # order_017：per_image.csv，recon/（seed 0 のみ）．ood/summary.csv，ood/figures/ に要約と図
 datasets/ex003_kodak_vpcae_theis/ood/{shapes,synla,noise}/   # order_017：評価セット（manifest.json に出所，利用条件，SHA-256）．datasets/raw/synla_plus/ に取得した SYNLA Plus
+outputs/ex0031_kodak_vpcae_theis_large_dt/vpcae_theis/Dt{D̃}/{seed}/   # order_018：patterns.pt，history.json，summary.json，kodak/（per_image.csv（rel_err を含む），recon/*.png）
+outputs/ex0031_kodak_vpcae_theis_large_dt/check_dt192/      # order_018：D̃ = 192 での ex003 との一致の確認（check.json）
+outputs/ex0031_kodak_vpcae_theis_large_dt/diagnosis/        # order_018：multi_init.csv，noise_per_image.csv，noise_summary.csv
+outputs/ex0031_kodak_vpcae_theis_large_dt/figures/          # order_018：fig_rel_err_vs_dt，fig_quality_vs_dt，fig_psnr_vs_rel_err，fig_multi_init，fig_recon_large_dt，table_large_dt.csv
+outputs/ex0031_kodak_vpcae_theis_large_dt/{check,run,diag_multi_init,diag_noise,figures}.log   # 各段階のログ（*_tqdm.out は進捗バーの生ログで Git の追跡外）
 ```
 
 ## 文書・設定ファイルと Git 管理

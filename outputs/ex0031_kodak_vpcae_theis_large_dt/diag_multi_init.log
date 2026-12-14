@@ -1,0 +1,3 @@
+{"dt": 192, "bpp": 3.0, "n_inits": 5, "changed_position_ratio": 0.796933576464653, "rel_err_base": 0.07034937914765484, "psnr_base": 30.508650064468384, "rel_err_best": 0.06233922917155471, "psnr_best": 31.113611545562744, "psnr_gain": 0.6049614810943602}
+{"dt": 768, "bpp": 12.0, "n_inits": 5, "changed_position_ratio": 0.7985742092132568, "rel_err_base": 0.007887292882994782, "psnr_base": 39.14040128707886, "rel_err_best": 0.006746138990971251, "psnr_best": 39.72164610862732, "psnr_gain": 0.5812448215484594}
+{"dt": 3072, "bpp": 48.0, "n_inits": 5, "changed_position_ratio": 0.7976952940225601, "rel_err_base": 0.0004941613038670371, "psnr_base": 46.534958820343014, "rel_err_best": 0.00042283879231245347, "psnr_best": 46.74476587295532, "psnr_gain": 0.20980705261230526}
