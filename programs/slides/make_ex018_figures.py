@@ -38,7 +38,7 @@ LARGE_DTS = [384, 768, 1536, 3072]
 CROP_COLS = [("orig", None), ("dt192", 192), ("dt768", 768), ("dt3072", 3072), ("ae", "ae")]
 BASE = [("CAE (ensemble) [ours]", "CAE", "#000000"), ("JPEG 2000 [ours]", "JPEG 2000", "#e6b300"),
         ("JPEG (4:2:0, optimized) [ours]", "JPEG", "#ff0000")]
-C_EX003, C_LARGE, C_NOISE, C_AE = "#0072B2", "#D55E00", "#009E73", "#444444"
+C_LARGE, C_NOISE, C_AE = "#D55E00", "#009E73", "#444444"
 CROP, SCALE = 128, 3
 DT = r"$\tilde{D}$"
 BPP_TICKS = [0.25, 0.5, 1, 2, 4, 8, 16, 32]
@@ -104,17 +104,15 @@ def ae_only():
 
 
 def scatter_dt(ax, t, col):
-    """ex003 と本実験の点を色分けして描く．
+    """ex003 と本実験の点を区別せず，1 本の VP-CAE の曲線として描く．
 
     Args:
         ax (matplotlib.axes.Axes): 軸．
         t (pd.DataFrame): load_table の表．
         col (str): 縦軸の列．
     """
-    ax.plot(t.dt, t[col], color="#999999", lw=1.2, zorder=1)
-    for large, color, label in ((False, C_EX003, f"前回 ({DT} ≤ 192)"), (True, C_LARGE, f"今回 ({DT} ≥ 384)")):
-        d = t[t.large == large]
-        ax.scatter(d.dt, d[col], color=color, s=55, zorder=2, label=label)
+    d = t.sort_values("dt")
+    ax.plot(d.dt, d[col], "-o", color=C_LARGE, lw=2.2, ms=7, label="VP-CAE")
     ax.set_xscale("log", base=2)
     ax.set_xlabel(f"パターン数 {DT}")
     ax.grid(color="#dddddd", lw=0.6)
@@ -125,7 +123,7 @@ def scatter_dt(ax, t, col):
 
 def fig_rel_err(t):
     """D̃ と相対誤差．"""
-    fig, ax = plt.subplots(figsize=(7, 5.6))
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
     scatter_dt(ax, t, "rel_err")
     ax.set_yscale("log")
     ax.set_ylabel("相対誤差 (学習特徴量)")
@@ -135,12 +133,58 @@ def fig_rel_err(t):
 
 def fig_psnr(t, ae):
     """D̃ と PSNR．"""
-    fig, ax = plt.subplots(figsize=(7, 5.6))
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
     scatter_dt(ax, t, "psnr")
     ax.axhline(ae["psnr"], color=C_AE, ls="--", lw=1.5, label=f"AE単体 ({ae['psnr']:.2f} dB)")
     ax.set_ylabel("PSNR [dB] (Kodak24)")
     ax.legend(loc="lower right")
     save(fig, "fig_psnr")
+
+
+METRICS = [("psnr", "PSNR [dB]", "{:.2f} dB"), ("ssim", "SSIM", "{:.3f}"), ("msssim", "MS-SSIM", "{:.4f}")]
+
+
+def draw_metric(ax, t, ae, col, ylabel, fmt):
+    """D̃ と画質の指標 1 つを軸に描く（AE 単体の値を破線で添える）．
+
+    Args:
+        ax (matplotlib.axes.Axes): 軸．
+        t (pd.DataFrame): load_table の表．
+        ae (dict[str, float]): AE 単体の psnr，ssim，msssim．
+        col (str): 指標の列名（psnr，ssim，msssim）．
+        ylabel (str): 縦軸の名前（"(Kodak24)" を付けて表示する）．
+        fmt (str): 凡例の AE 単体の値の書式．
+    """
+    scatter_dt(ax, t, col)
+    ax.axhline(ae[col], color=C_AE, ls="--", lw=1.5, label=f"AE単体 ({fmt.format(ae[col])})")
+    ax.set_ylabel(f"{ylabel} (Kodak24)")
+    ax.legend(loc="lower right")
+
+
+def fig_ssim_msssim(t, ae):
+    """D̃ と SSIM，D̃ と MS-SSIM の図を 1 枚ずつ作る（fig_psnr と同じ形式）．
+
+    Args:
+        t (pd.DataFrame): load_table の表．
+        ae (dict[str, float]): AE 単体の指標．
+    """
+    for col, ylabel, fmt in METRICS[1:]:
+        fig, ax = plt.subplots(figsize=(6.4, 6.4))
+        draw_metric(ax, t, ae, col, ylabel, fmt)
+        save(fig, f"fig_{col}")
+
+
+def fig_quality3(t, ae):
+    """PSNR，SSIM，MS-SSIM を横に 3 つ並べた図．
+
+    Args:
+        t (pd.DataFrame): load_table の表．
+        ae (dict[str, float]): AE 単体の指標．
+    """
+    fig, axes = plt.subplots(1, 3, figsize=(19.2, 6.4))
+    for ax, (col, ylabel, fmt) in zip(axes, METRICS):
+        draw_metric(ax, t, ae, col, ylabel, fmt)
+    save(fig, "fig_quality3")
 
 
 def fig_rd(t, ae):
@@ -237,6 +281,8 @@ def main():
     mi = pd.read_csv(EX31 / "diagnosis" / "multi_init.csv")
     fig_rel_err(t)
     fig_psnr(t, ae)
+    fig_ssim_msssim(t, ae)
+    fig_quality3(t, ae)
     fig_rd(t, ae)
     fig_noise(noise, ae)
     fig_multi_init(mi)

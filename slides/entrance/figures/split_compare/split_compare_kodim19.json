@@ -1,0 +1,45 @@
+{
+  "image": "kodim19",
+  "center_right": "bfr",
+  "crop_size_wh": [
+    106,
+    76
+  ],
+  "crop_zoom": 4,
+  "crop_top_left_xy": [
+    [
+      12,
+      412
+    ],
+    [
+      260,
+      460
+    ]
+  ],
+  "methods": {
+    "bfr": {
+      "bpp": 2.0,
+      "psnr": 23.039904131167006
+    },
+    "vpcae": {
+      "bpp": 2.0,
+      "D_tilde": 128,
+      "psnr_csv": 29.0137529927074,
+      "psnr": 29.013752992707396
+    },
+    "cae": {
+      "model": "0.01_96",
+      "setting": "interp_0.02_0.05",
+      "bpp": 1.92498779296875,
+      "psnr_csv": 39.46182552518665,
+      "psnr": 39.46182552518665
+    },
+    "jpeg": {
+      "bpp": 1.95068359375,
+      "quality": 87,
+      "subsampling": "4:2:0",
+      "optimize": true,
+      "psnr": 37.118370474448184
+    }
+  }
+}
