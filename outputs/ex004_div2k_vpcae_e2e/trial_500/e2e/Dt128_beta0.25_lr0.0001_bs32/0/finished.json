@@ -1,0 +1,8 @@
+{
+  "step": 500,
+  "epochs": 1,
+  "lr_drop": null,
+  "elapsed_sec": 283.6484215259552,
+  "final_val_psnr": 21.158770904541015,
+  "best_val_psnr": 21.158770904541015
+}

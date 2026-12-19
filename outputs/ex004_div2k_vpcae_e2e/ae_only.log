@@ -1,0 +1,2 @@
+[final] AE 単体（量子化なし）Kodak PSNR 27.58 SSIM 0.7562 MS-SSIM 0.9288 | valid PSNR 29.51
+[best] AE 単体（量子化なし）Kodak PSNR 27.69 SSIM 0.8008 MS-SSIM 0.9573 | valid PSNR 30.26

@@ -1,0 +1,37 @@
+{
+  "hparams": {
+    "dt": 128,
+    "beta": 0.25,
+    "lr": 0.0001,
+    "iters_per_epoch": 5000,
+    "max_sweeps": 100
+  },
+  "seed": 0,
+  "epochs": 40,
+  "batch_size": 32,
+  "max_updates": 200000,
+  "latent_channels": 96,
+  "optimizer": "Adam",
+  "grad_clip": null,
+  "lr_final": 1e-05,
+  "lr_rule": {
+    "window_epochs": 10,
+    "min_gain_db": 0.05,
+    "deadline": 160000
+  },
+  "loss": "MSE on [0,1] scale (unclipped) + beta * ||z - sg(Va)||^2 / ||sg(z)||^2",
+  "formulation": "z ~ V a (no channel mean), BCD in forward (no grad), STE to z",
+  "bcd": {
+    "a_init": "bernoulli",
+    "seed": 0,
+    "lambda": 0.0,
+    "tol": "1e-06 * mean ||z||^2 of minibatch"
+  },
+  "v_init": "random D~ rows of first-minibatch features x 2/D~",
+  "tf32_network": true,
+  "tf32_bcd": false,
+  "dataset": "DIV2K train 800 (max side 1536, theis-cae), val: DIV2K valid 200 fixed patches (seed 0)",
+  "torch": "2.13.0+cu130",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 3090"
+}

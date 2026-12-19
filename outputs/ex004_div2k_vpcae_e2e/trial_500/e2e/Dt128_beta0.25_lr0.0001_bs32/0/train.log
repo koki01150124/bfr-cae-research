@@ -1,0 +1,3 @@
+[2026-12-17 15:52:32] epoch 0（初期状態）val psnr 12.06 rel_err 0.3123 z_norm 1.715 | BCD 0.686s net 0.012s / 更新
+[2026-12-17 15:57:16] epoch 1/1 step 500 lr 1e-04 | train loss 0.03053 psnr 18.17 rel 0.0319 | val psnr 21.16 rel 0.0046 z 0.801 used 128 | ‖v‖ 0.015/0.041/0.082 | sweeps 13.2 | BCD 0.495s net 0.035s | 284s
+[2026-12-17 15:57:16] 学習終了

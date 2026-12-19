@@ -73,6 +73,14 @@
 │   ├── diagnosis.py                # multi_init（BCD の初期値 5 通りの比較），noise（同じ大きさのガウスノイズとの比較）
 │   └── plots.py                    # D̃ と近似誤差・画質の図，誤差と PSNR の図，診断の図，復元画像の比較
 ├── outputs/ex0031_kodak_vpcae_theis_large_dt/  # order_018 の V，評価，診断，図と表
+├── programs/ex004_div2k_vpcae_e2e/  # 実験 ex004（order_019：BCD を順伝播に含む VP-CAE の End-to-End 学習．z ≈ Va，μ なし，D̃ = 128）
+│   ├── ext.py                      # ex003，ex0031，ex002 のモジュールを別名で読み込む（同名ファイルの衝突を避ける）
+│   ├── model.py                    # VPCAE（Theis 構造の AE + パターン V．順伝播で BCD，z への勾配は STE）
+│   ├── data.py                     # ex003 の data.py をそのまま用いる
+│   ├── train.py                    # End-to-End の学習（損失 MSE + β 相対誤差，200,000 更新，再開可能）．--trial で試走
+│   ├── evaluate.py                 # baseline（2 段階の手順：ex003 の AE の後に μ なしで V を学習），e2e（学習したモデルの評価），ae_only（量子化なしの診断）
+│   └── figures.py                  # 学習曲線，相対誤差，‖z‖ と ‖v‖ の推移，AE 単体と VP-CAE の比較，復元画像，比較の表
+├── outputs/ex004_div2k_vpcae_e2e/  # order_019 の比べる基準，試走，学習，評価
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -157,6 +165,8 @@ flowchart LR
 BP-AE の処理は `通常 AE の学習（train.py）→ 特徴量の抽出（features.py）→ V の学習（patterns.py．反復ごとに BCD で A を更新し，最小二乗で V を更新）→ 評価（evaluate.py．画像ごとに Encoder → BCD → Va → Decoder）` の順である．
 
 実験 ex0031（`programs/ex0031_kodak_vpcae_theis_large_dt/`）は，ex003 のディレクトリを `sys.path` に加えて `vpcae.py`，`data.py`，`model.py`，`common.py` を import し，ex003 の AE（Theis 構造），学習特徴量，予備実験の設定（`prelim/choice.json`）を読み取りだけで使う．`large_dt.py` が V の学習と評価を行い，`diagnosis.py` と `plots.py` は `large_dt.py` の関数と保存された結果を用いる．ex003 のファイルと出力は変更しない．
+
+実験 ex004（`programs/ex004_div2k_vpcae_e2e/`）は，ex003 と同じ名前のファイル（`data.py`，`model.py`，`train.py`）を持つため，`ext.py` が ex003 の `common.load_external` を用いて ex003 の `model.py`，`data.py`，`vpcae.py`，ex0031 の `large_dt.py`，ex002 の `patterns.py` を別名で読み込み，読み込み後に `sys.path` から ex003 と ex002 のディレクトリを取り除く．VP-CAE の定式化は山富先輩の資料どおり $`\mathbf z \approx \mathbf V \mathbf a`$（チャネル平均 $`\boldsymbol\mu`$ なし）である．`train.py` は Encoder，Decoder，$`\mathbf V`$ をランダムな初期値から同時に学習し，順伝播の中で BCD（ex002 の `patterns.encode`）により $`\mathbf a`$ を求める．`evaluate.py` は ex0031 の `evaluate_kodak` と ex003 の `patch_psnr` で評価する．ex003，ex0031，ex002 のファイルと出力は変更しない．
 
 ## 計算仕様
 
@@ -290,6 +300,13 @@ outputs/ex003_kodak_vpcae_theis/run_after_train.sh                              
 .venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/diagnosis.py multi_init # BCD の初期値 5 通りの比較（検証パッチ）
 .venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/diagnosis.py noise      # 同じ大きさのガウスノイズとの比較（Kodak24）
 .venv_pytorch/bin/python programs/ex0031_kodak_vpcae_theis_large_dt/plots.py               # 図と表
+# order_019 の ex004（End-to-End 学習の VP-CAE．D̃ = 128，seed 0）
+.venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/evaluate.py baseline   # 比べる基準（2 段階の手順，μ なし）の作成と評価
+.venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/train.py --trial 500   # 試走（保存先は outputs/.../trial）
+.venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/train.py               # 本番の学習（中断後は同じコマンドで再開．finished.json があれば飛ばす）
+.venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/evaluate.py e2e        # 学習したモデル（最終と最良の重み）の評価
+.venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/evaluate.py ae_only    # 診断：学習した AE を量子化なしで評価（AE 自体の画質の上限）
+.venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/figures.py             # 図と表
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -384,6 +401,11 @@ outputs/ex0031_kodak_vpcae_theis_large_dt/check_dt192/      # order_018：D̃ = 
 outputs/ex0031_kodak_vpcae_theis_large_dt/diagnosis/        # order_018：multi_init.csv，noise_per_image.csv，noise_summary.csv
 outputs/ex0031_kodak_vpcae_theis_large_dt/figures/          # order_018：fig_rel_err_vs_dt，fig_quality_vs_dt，fig_psnr_vs_rel_err，fig_multi_init，fig_recon_large_dt，table_large_dt.csv
 outputs/ex0031_kodak_vpcae_theis_large_dt/{check,run,diag_multi_init,diag_noise,figures}.log   # 各段階のログ（*_tqdm.out は進捗バーの生ログで Git の追跡外）
+outputs/ex004_div2k_vpcae_e2e/two_stage/Dt128/0/          # order_019：比べる基準（patterns.pt，history.json，summary.json，kodak/）
+outputs/ex004_div2k_vpcae_e2e/trial_500/                   # order_019：試走（500 更新）
+outputs/ex004_div2k_vpcae_e2e/e2e/Dt128_beta0.25_lr0.0001_bs32/0/   # order_019：config.json，log.json，train.log，checkpoint.pth，best_model.pth，final_model.pth，eval_{final,best}/（summary.json，ae_only.json，kodak/）
+outputs/ex004_div2k_vpcae_e2e/figures/                     # order_019：fig_learning_curve，fig_rel_err，fig_stability，fig_ae_vs_vpcae，fig_recon，table_comparison.csv
+outputs/ex004_div2k_vpcae_e2e/{baseline,trial,e2e_run,e2e_eval,ae_only,figures}.log   # 各段階のログ（*_tqdm.out は進捗バーの生ログ）
 ```
 
 ## 文書・設定ファイルと Git 管理

@@ -1,0 +1,9 @@
+{
+  "weight": "best",
+  "kodak": {
+    "psnr_mean": 27.688587647804088,
+    "ssim_mean": 0.8007728558158141,
+    "msssim_mean": 0.9573498815582525
+  },
+  "valid_patch_psnr": 30.255147333145143
+}

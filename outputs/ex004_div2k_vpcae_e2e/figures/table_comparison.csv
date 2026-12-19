@@ -1,0 +1,11 @@
+method,bpp,kodak_psnr,source,kodak_ssim,kodak_msssim,kodak_rel_err,valid_psnr
+"AE only (ex003, no quantization)",,49.99,report_016 / report_018 / report_003,,,,
+"CAE [ours], 2.0 bpp",2.0,39.72,report_016 / report_018 / report_003,,,,
+"JPEG [ours], 2.0 bpp",2.0,37.0,report_016 / report_018 / report_003,,,,
+"VP-CAE with mu (ex003), 2.0 bpp",2.0,28.8,report_016 / report_018 / report_003,,,,
+"BFR-CAE (ex0011, BER 0), 2.0 bpp",2.0,23.87,report_016 / report_018 / report_003,,,,
+"VP-CAE two-stage (no mu), 2.0 bpp",2.0,28.81933451665122,ex004 two_stage,0.7562313619061533,0.9178746970990175,0.13343107283057326,28.794436893463136
+"VP-CAE E2E (best), 2.0 bpp",2.0,27.235648762148415,ex004 e2e eval_best,0.7777271623477319,0.9414040852842276,0.015639418764891614,29.113883829116823
+"E2E (best) AE only, no quantization",,27.688587647804088,ex004 e2e eval_best/ae_only.json,0.8007728558158141,0.9573498815582525,,30.255147333145143
+"VP-CAE E2E (final), 2.0 bpp",2.0,26.9785929588013,ex004 e2e eval_final,0.7588215979883209,0.9249780410332522,0.40564136535158,28.369526834487914
+"E2E (final) AE only, no quantization",,27.578710883068066,ex004 e2e eval_final/ae_only.json,0.7561714222006928,0.9288171231900922,,29.51285877227783

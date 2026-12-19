@@ -1,0 +1,21 @@
+{
+  "method": "e2e",
+  "weight": "final",
+  "dt": 128,
+  "seed": 0,
+  "bpp": 2.0,
+  "train_rel_err": 0.27995821165962687,
+  "s": 0.04762508671393415,
+  "tol": 4.762508671393415e-08,
+  "valid_patch_psnr": 28.369526834487914,
+  "valid_patch_rel_err": 0.29133243620870647,
+  "kodak": {
+    "psnr_mean": 26.9785929588013,
+    "ssim_mean": 0.7588215979883209,
+    "msssim_mean": 0.9249780410332522,
+    "bpp_mean": 2.0,
+    "rel_err_mean": 0.40564136535158,
+    "time_bcd_median": 0.30260725202970207,
+    "sweeps_median": 8.5
+  }
+}

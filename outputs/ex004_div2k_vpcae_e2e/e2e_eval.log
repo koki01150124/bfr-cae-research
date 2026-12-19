@@ -1,0 +1,2 @@
+[/home/user/workspace/bfr-cae-research/outputs/ex004_div2k_vpcae_e2e/e2e/Dt128_beta0.25_lr0.0001_bs32/0/eval_final] Kodak PSNR 26.98 SSIM 0.7588 MS-SSIM 0.9250 bpp 2.000 rel 0.4056 | valid PSNR 28.37
+[/home/user/workspace/bfr-cae-research/outputs/ex004_div2k_vpcae_e2e/e2e/Dt128_beta0.25_lr0.0001_bs32/0/eval_best] Kodak PSNR 27.24 SSIM 0.7777 MS-SSIM 0.9414 bpp 2.000 rel 0.0156 | valid PSNR 29.11
