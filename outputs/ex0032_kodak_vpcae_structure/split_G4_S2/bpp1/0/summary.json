@@ -1,0 +1,107 @@
+{
+  "ae": "ex003 ae_theis seed 0 final_model.pth",
+  "cond": "split_G4_S2",
+  "bpp_target": 1,
+  "bits_per_position": 64,
+  "train_rel_err": 0.16992154934024103,
+  "valid_patch_psnr": 25.878231000900268,
+  "valid_patch_rel_err": 0.1568099480158553,
+  "time_fit_sec": 7.437551975250244,
+  "codec_info": {
+    "allocation": [
+      26,
+      19,
+      16,
+      3
+    ],
+    "group_energy": [
+      9.653360938063123,
+      1.1608495615867445,
+      0.8485951359180982,
+      0.7219886428988809
+    ],
+    "groups": [
+      {
+        "stages": [
+          {
+            "train_rel_err": 0.08283882790524144,
+            "iterations": 100,
+            "stop_reason": "max_iters",
+            "used_patterns": 13,
+            "time_sec": 1.8404481410980225
+          },
+          {
+            "train_rel_err": 0.2511336800542843,
+            "iterations": 46,
+            "stop_reason": "objective_plateau",
+            "used_patterns": 13,
+            "time_sec": 0.8607850074768066
+          }
+        ]
+      },
+      {
+        "stages": [
+          {
+            "train_rel_err": 0.6489832142364048,
+            "iterations": 69,
+            "stop_reason": "objective_plateau",
+            "used_patterns": 10,
+            "time_sec": 1.0335712432861328
+          },
+          {
+            "train_rel_err": 0.6493451351096744,
+            "iterations": 100,
+            "stop_reason": "max_iters",
+            "used_patterns": 9,
+            "time_sec": 1.5129449367523193
+          }
+        ]
+      },
+      {
+        "stages": [
+          {
+            "train_rel_err": 0.791094536396825,
+            "iterations": 65,
+            "stop_reason": "objective_plateau",
+            "used_patterns": 8,
+            "time_sec": 0.8378262519836426
+          },
+          {
+            "train_rel_err": 0.7641139332146449,
+            "iterations": 40,
+            "stop_reason": "objective_plateau",
+            "used_patterns": 8,
+            "time_sec": 0.568286657333374
+          }
+        ]
+      },
+      {
+        "stages": [
+          {
+            "train_rel_err": 0.7831649962121741,
+            "iterations": 40,
+            "stop_reason": "objective_plateau",
+            "used_patterns": 2,
+            "time_sec": 0.28021860122680664
+          },
+          {
+            "train_rel_err": 0.982053422030978,
+            "iterations": 26,
+            "stop_reason": "objective_plateau",
+            "used_patterns": 1,
+            "time_sec": 0.11768794059753418
+          }
+        ]
+      }
+    ]
+  },
+  "kodak": {
+    "psnr_mean": 25.678508687200964,
+    "ssim_mean": 0.6505073089383631,
+    "msssim_mean": 0.8281435267743892,
+    "bpp_mean": 1.0,
+    "rel_err_mean": 0.21198233153897442,
+    "time_encode_median": 0.13939438702072948,
+    "sweeps_median": 7.0
+  }
+}

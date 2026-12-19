@@ -1,0 +1,12 @@
+[sq 2bpp] Kodak PSNR 29.18 SSIM 0.8394 MS-SSIM 0.9370 bpp 2.000 rel 0.1081 | train rel 0.0896 | valid PSNR 29.63 | fit 284s
+[single 2bpp] Kodak PSNR 28.82 SSIM 0.7562 MS-SSIM 0.9179 bpp 2.000 rel 0.1334 | train rel 0.1081 | valid PSNR 28.79 | fit 124s
+[multistage_S2 2bpp] Kodak PSNR 29.49 SSIM 0.8042 MS-SSIM 0.9257 bpp 2.000 rel 0.1073 | train rel 0.0951 | valid PSNR 29.65 | fit 68s
+[multistage_S4 2bpp] Kodak PSNR 29.30 SSIM 0.7984 MS-SSIM 0.9232 bpp 2.000 rel 0.1122 | train rel 0.0980 | valid PSNR 29.50 | fit 16s
+[split_G4 2bpp] Kodak PSNR 26.45 SSIM 0.6711 MS-SSIM 0.8396 bpp 2.000 rel 0.1704 | train rel 0.1293 | valid PSNR 26.28 | fit 13s
+[split_G4_S2 2bpp] Kodak PSNR 27.28 SSIM 0.7131 MS-SSIM 0.8686 bpp 2.000 rel 0.1501 | train rel 0.1157 | valid PSNR 27.35 | fit 13s
+[sq 1bpp] Kodak PSNR 25.84 SSIM 0.7306 MS-SSIM 0.8837 bpp 1.000 rel 0.2011 | train rel 0.1644 | valid PSNR 26.31 | fit 35s
+[single 1bpp] Kodak PSNR 26.36 SSIM 0.6600 MS-SSIM 0.8679 bpp 1.000 rel 0.2125 | train rel 0.1694 | valid PSNR 26.57 | fit 11s
+[multistage_S2 1bpp] Kodak PSNR 26.83 SSIM 0.7103 MS-SSIM 0.8799 bpp 1.000 rel 0.1916 | train rel 0.1596 | valid PSNR 27.23 | fit 9s
+[multistage_S4 1bpp] Kodak PSNR 26.63 SSIM 0.6928 MS-SSIM 0.8703 bpp 1.000 rel 0.1985 | train rel 0.1617 | valid PSNR 26.98 | fit 12s
+[split_G4 1bpp] Kodak PSNR 24.90 SSIM 0.5876 MS-SSIM 0.7968 bpp 1.000 rel 0.2414 | train rel 0.1872 | valid PSNR 24.88 | fit 7s
+[split_G4_S2 1bpp] Kodak PSNR 25.68 SSIM 0.6505 MS-SSIM 0.8281 bpp 1.000 rel 0.2120 | train rel 0.1699 | valid PSNR 25.88 | fit 7s

@@ -1,0 +1,37 @@
+{
+  "ae": "ex003 ae_theis seed 0 final_model.pth",
+  "cond": "multistage_S2",
+  "bpp_target": 1,
+  "bits_per_position": 64,
+  "train_rel_err": 0.1596267687261517,
+  "valid_patch_psnr": 27.2296964263916,
+  "valid_patch_rel_err": 0.14431412632953988,
+  "time_fit_sec": 9.358723402023315,
+  "codec_info": {
+    "stages": [
+      {
+        "train_rel_err": 0.2061187408230498,
+        "iterations": 75,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 32,
+        "time_sec": 5.8829851150512695
+      },
+      {
+        "train_rel_err": 0.6822757643336862,
+        "iterations": 34,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 32,
+        "time_sec": 3.034860610961914
+      }
+    ]
+  },
+  "kodak": {
+    "psnr_mean": 26.831636131792326,
+    "ssim_mean": 0.7102789594488218,
+    "msssim_mean": 0.87992436249578,
+    "bpp_mean": 1.0,
+    "rel_err_mean": 0.19161396201598513,
+    "time_encode_median": 0.1952541139908135,
+    "sweeps_median": 10.0
+  }
+}

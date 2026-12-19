@@ -1,0 +1,26 @@
+{
+  "hparams": {
+    "rho": 0.1,
+    "lr": 1e-05,
+    "iters_per_epoch": 500
+  },
+  "seed": 0,
+  "epochs": 1,
+  "batch_size": 32,
+  "max_updates": 500,
+  "init_weight": "outputs/ex003_kodak_vpcae_theis/ae_theis/lr0.0001_bs32/0/final_model.pth",
+  "optimizer": "Adam",
+  "lr_schedule": "constant",
+  "grad_clip": null,
+  "noise": "z + N(0, (rho/D) * mean_batch ||z||^2 * I), variance detached",
+  "loss": "MSE on [0,1] scale",
+  "abort": {
+    "psnr_drop_db": 3.0,
+    "psnr_epochs": 3,
+    "z_ratio": 3.0
+  },
+  "tf32": true,
+  "torch": "2.13.0+cu130",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 3090"
+}

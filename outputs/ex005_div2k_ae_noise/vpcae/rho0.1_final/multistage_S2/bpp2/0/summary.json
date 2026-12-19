@@ -1,0 +1,39 @@
+{
+  "ae": "/home/user/workspace/bfr-cae-research/outputs/ex005_div2k_ae_noise/ae_noise/rho0.1_lr1e-05_bs32/0/final_model.pth",
+  "rho": 0.1,
+  "weight": "final",
+  "cond": "multistage_S2",
+  "bpp_target": 2,
+  "bits_per_position": 128,
+  "train_rel_err": 0.021839297309976892,
+  "valid_patch_psnr": 29.420746545791626,
+  "valid_patch_rel_err": 0.020279800120824205,
+  "time_fit_sec": 23.851521253585815,
+  "codec_info": {
+    "stages": [
+      {
+        "train_rel_err": 0.04835021689293212,
+        "iterations": 100,
+        "stop_reason": "max_iters",
+        "used_patterns": 64,
+        "time_sec": 15.967527627944946
+      },
+      {
+        "train_rel_err": 0.32204142813743425,
+        "iterations": 39,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 64,
+        "time_sec": 6.930032014846802
+      }
+    ]
+  },
+  "kodak": {
+    "psnr_mean": 28.68140611215897,
+    "ssim_mean": 0.8328012207478862,
+    "msssim_mean": 0.9612973439079674,
+    "bpp_mean": 2.0,
+    "rel_err_mean": 0.023073227244716017,
+    "time_encode_median": 0.4434308233903721,
+    "sweeps_median": 11.0
+  }
+}

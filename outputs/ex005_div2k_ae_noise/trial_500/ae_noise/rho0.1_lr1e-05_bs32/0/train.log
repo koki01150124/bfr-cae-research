@@ -1,0 +1,3 @@
+[2026-12-19 21:40:40] epoch 0（初期状態）val psnr noisy 28.40 clean 49.79 z 3.165 top8 0.811
+[2026-12-19 21:41:30] epoch 1/1 step 500 | train loss 0.001483 psnr 28.49 | val psnr noisy 28.92 clean 41.63 z 4.622 top8 0.816 | 51s
+[2026-12-19 21:41:30] 学習終了

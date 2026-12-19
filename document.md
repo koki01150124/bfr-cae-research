@@ -81,6 +81,18 @@
 │   ├── evaluate.py                 # baseline（2 段階の手順：ex003 の AE の後に μ なしで V を学習），e2e（学習したモデルの評価），ae_only（量子化なしの診断）
 │   └── figures.py                  # 学習曲線，相対誤差，‖z‖ と ‖v‖ の推移，AE 単体と VP-CAE の比較，復元画像，比較の表
 ├── outputs/ex004_div2k_vpcae_e2e/  # order_019 の比べる基準，試走，学習，評価
+├── programs/ex0032_kodak_vpcae_structure/  # 実験 ex0032（order_020：ex003 の AE を固定し，表し方を変えた VP-CAE と固定長のスカラー量子化）
+│   ├── ext.py                      # ex003，ex0031，ex002 のモジュールを別名で読み込む（ex004 の ext.py と同じ．ex005 からも用いる）
+│   ├── vpcodecs.py                 # 符号化器：VPCodec（単段），MultiStageCodec（多段），SplitCodec（主成分に回転して組ごと），ScalarQuantCodec（Lloyd-Max）
+│   └── structure.py                # 条件ごとに符号化器を学習し，Kodak24 と検証パッチで評価（run_condition は ex005 からも用いる）
+├── outputs/ex0032_kodak_vpcae_structure/  # order_020 の {sq,single,multistage_S2,multistage_S4,split_G4,split_G4_S2}/bpp{1,2}/0/
+├── programs/ex005_div2k_ae_noise/  # 実験 ex005（order_020：特徴量にノイズを加えた AE の追加学習）
+│   ├── model.py                    # NoisyAE（z + N(0, ρ/D · mean‖z‖²)）
+│   ├── data.py                     # ex003 の data.py をそのまま用いる
+│   ├── train.py                    # ex003 の AE から追加学習（ρ = 0.03，0.1．異常の自動判定で停止）．--trial で試走
+│   ├── evaluate.py                 # 学習した AE で特徴量を作り，2 bpp の単段と 2 段の VP を評価．AE 単体の画質も評価
+│   └── figures.py                  # ex0032 と ex005 の図と表（bpp と PSNR・SSIM，学習曲線，復元画像）
+├── outputs/ex005_div2k_ae_noise/   # order_020 の学習（ae_noise/），評価（vpcae/），図と表（figures/）
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -307,6 +319,12 @@ outputs/ex003_kodak_vpcae_theis/run_after_train.sh                              
 .venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/evaluate.py e2e        # 学習したモデル（最終と最良の重み）の評価
 .venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/evaluate.py ae_only    # 診断：学習した AE を量子化なしで評価（AE 自体の画質の上限）
 .venv_pytorch/bin/python programs/ex004_div2k_vpcae_e2e/figures.py             # 図と表
+# order_020 の ex0032（ex003 の AE を固定した表し方の比較）と ex005（ノイズを加えた AE）
+.venv_pytorch/bin/python programs/ex0032_kodak_vpcae_structure/structure.py              # 12 条件（評価済みは飛ばす．--conds，--bpps で選択）
+.venv_pytorch/bin/python programs/ex005_div2k_ae_noise/train.py --trial 500 --parallel 2  # 試走（保存先は outputs/.../trial）
+.venv_pytorch/bin/python programs/ex005_div2k_ae_noise/train.py --parallel 2              # 追加学習（再開可能．finished.json または aborted.json があれば飛ばす）
+.venv_pytorch/bin/python programs/ex005_div2k_ae_noise/evaluate.py                        # VP-CAE の評価（評価済みは飛ばす）
+.venv_pytorch/bin/python programs/ex005_div2k_ae_noise/figures.py                         # 図と表
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -406,6 +424,10 @@ outputs/ex004_div2k_vpcae_e2e/trial_500/                   # order_019：試走�
 outputs/ex004_div2k_vpcae_e2e/e2e/Dt128_beta0.25_lr0.0001_bs32/0/   # order_019：config.json，log.json，train.log，checkpoint.pth，best_model.pth，final_model.pth，eval_{final,best}/（summary.json，ae_only.json，kodak/）
 outputs/ex004_div2k_vpcae_e2e/figures/                     # order_019：fig_learning_curve，fig_rel_err，fig_stability，fig_ae_vs_vpcae，fig_recon，table_comparison.csv
 outputs/ex004_div2k_vpcae_e2e/{baseline,trial,e2e_run,e2e_eval,ae_only,figures}.log   # 各段階のログ（*_tqdm.out は進捗バーの生ログ）
+outputs/ex0032_kodak_vpcae_structure/{条件}/bpp{1,2}/0/   # order_020：codec.pt，summary.json，kodak/（per_image.csv，recon/）
+outputs/ex005_div2k_ae_noise/ae_noise/rho{ρ}_lr1e-05_bs32/0/   # order_020：config.json，log.json，train.log，checkpoint.pth，best_model.pth，final_model.pth，aborted.json（aborted_v1.json は規則の変更前の停止）
+outputs/ex005_div2k_ae_noise/vpcae/rho{ρ}_{final,best}/   # order_020：features.pt，ae_only.json，{single,multistage_S2}/bpp2/0/
+outputs/ex005_div2k_ae_noise/figures/                     # order_020：table_all.csv，fig_rd_psnr，fig_rd_ssim，fig_ex005_curves，fig_recon
 ```
 
 ## 文書・設定ファイルと Git 管理

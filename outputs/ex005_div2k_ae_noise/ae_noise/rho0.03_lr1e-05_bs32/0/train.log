@@ -1,0 +1,8 @@
+[2026-12-19 21:42:23] epoch 0（初期状態）val psnr noisy 33.40 clean 49.79 z 3.165 top8 0.811
+[2026-12-19 21:53:38] epoch 1/40 step 5000 | train loss 0.000416 psnr 34.17 | val psnr noisy 34.14 clean 40.41 z 14.963 top8 0.759 | 675s
+[2026-12-19 21:53:38] 異常のため学習を止めた: ‖z‖ の平均が 0 エポック目の 4.727 倍になった
+[2026-12-19 21:58:13] 再開: epoch 1, step 5000
+[2026-12-19 22:06:34] epoch 2/40 step 10000 | train loss 0.000555 psnr 33.16 | val psnr noisy 32.90 clean 38.17 z 34.681 top8 0.788 | 502s
+[2026-12-19 22:14:53] epoch 3/40 step 15000 | train loss 0.000703 psnr 32.22 | val psnr noisy 32.32 clean 37.16 z 55.005 top8 0.807 | 499s
+[2026-12-19 22:18:10] epoch 4/40 step 20000 | train loss 0.000791 psnr 31.76 | val psnr noisy 32.10 clean 36.50 z 72.106 top8 0.814 | 197s
+[2026-12-19 22:18:10] 異常のため学習を止めた: ノイズありの検証 PSNR が 0 エポック目より下がった状態が 3 エポック続いた

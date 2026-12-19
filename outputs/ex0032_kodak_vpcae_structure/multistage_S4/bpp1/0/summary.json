@@ -1,0 +1,51 @@
+{
+  "ae": "ex003 ae_theis seed 0 final_model.pth",
+  "cond": "multistage_S4",
+  "bpp_target": 1,
+  "bits_per_position": 64,
+  "train_rel_err": 0.16169134522791492,
+  "valid_patch_psnr": 26.979020328521727,
+  "valid_patch_rel_err": 0.14759953509407564,
+  "time_fit_sec": 11.578950881958008,
+  "codec_info": {
+    "stages": [
+      {
+        "train_rel_err": 0.25914739251646346,
+        "iterations": 94,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 16,
+        "time_sec": 3.40809965133667
+      },
+      {
+        "train_rel_err": 0.754484219435894,
+        "iterations": 53,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 16,
+        "time_sec": 2.0732882022857666
+      },
+      {
+        "train_rel_err": 0.8244256429205501,
+        "iterations": 92,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 16,
+        "time_sec": 3.6633782386779785
+      },
+      {
+        "train_rel_err": 0.8393358420836236,
+        "iterations": 51,
+        "stop_reason": "objective_plateau",
+        "used_patterns": 16,
+        "time_sec": 2.0359251499176025
+      }
+    ]
+  },
+  "kodak": {
+    "psnr_mean": 26.630183533886008,
+    "ssim_mean": 0.6927787168420242,
+    "msssim_mean": 0.8703262136139562,
+    "bpp_mean": 1.0,
+    "rel_err_mean": 0.19852099704198975,
+    "time_encode_median": 0.16987271897960454,
+    "sweeps_median": 8.0
+  }
+}

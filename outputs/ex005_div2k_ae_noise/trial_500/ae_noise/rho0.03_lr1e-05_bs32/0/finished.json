@@ -1,0 +1,7 @@
+{
+  "step": 500,
+  "epochs": 1,
+  "elapsed_sec": 50.884809255599976,
+  "final_val_psnr_clean": 46.12684112548828,
+  "best_val_psnr_clean": 46.12684112548828
+}

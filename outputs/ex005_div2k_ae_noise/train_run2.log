@@ -1,0 +1,11 @@
+[2026-12-19 21:58:13] 再開: epoch 1, step 5000
+[2026-12-19 21:58:13] 再開: epoch 1, step 5000
+[2026-12-19 22:06:34] epoch 2/40 step 10000 | train loss 0.000555 psnr 33.16 | val psnr noisy 32.90 clean 38.17 z 34.681 top8 0.788 | 502s
+[2026-12-19 22:06:36] epoch 2/40 step 10000 | train loss 0.002615 psnr 26.49 | val psnr noisy 26.48 clean 32.18 z 69.099 top8 0.851 | 503s
+[2026-12-19 22:14:53] epoch 3/40 step 15000 | train loss 0.000703 psnr 32.22 | val psnr noisy 32.32 clean 37.16 z 55.005 top8 0.807 | 499s
+[2026-12-19 22:14:56] epoch 3/40 step 15000 | train loss 0.003026 psnr 25.89 | val psnr noisy 26.08 clean 31.56 z 98.732 top8 0.859 | 500s
+[2026-12-19 22:14:56] 異常のため学習を止めた: ノイズありの検証 PSNR が 0 エポック目より下がった状態が 3 エポック続いた
+[done] pid 397997 exit 0
+[2026-12-19 22:18:10] epoch 4/40 step 20000 | train loss 0.000791 psnr 31.76 | val psnr noisy 32.10 clean 36.50 z 72.106 top8 0.814 | 197s
+[2026-12-19 22:18:10] 異常のため学習を止めた: ノイズありの検証 PSNR が 0 エポック目より下がった状態が 3 エポック続いた
+[done] pid 397996 exit 0

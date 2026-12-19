@@ -1,0 +1,27 @@
+{
+  "hparams": {
+    "rho": 0.03,
+    "lr": 1e-05,
+    "iters_per_epoch": 5000
+  },
+  "seed": 0,
+  "epochs": 40,
+  "batch_size": 32,
+  "max_updates": 200000,
+  "init_weight": "outputs/ex003_kodak_vpcae_theis/ae_theis/lr0.0001_bs32/0/final_model.pth",
+  "optimizer": "Adam",
+  "lr_schedule": "constant",
+  "grad_clip": null,
+  "noise": "z + N(0, (rho/D) * mean_batch ||z||^2 * I), variance detached",
+  "loss": "MSE on [0,1] scale",
+  "abort": {
+    "noisy_psnr_below_epoch0_epochs": 3,
+    "z_ratio_low": 0.3333333333333333,
+    "z_ratio_high": 100.0,
+    "changed": "order_020 \u8ffd\u52a0\u306e\u6307\u793a\uff083\uff09"
+  },
+  "tf32": true,
+  "torch": "2.13.0+cu130",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 3090"
+}
