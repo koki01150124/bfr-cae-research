@@ -93,6 +93,14 @@
 │   ├── evaluate.py                 # 学習した AE で特徴量を作り，2 bpp の単段と 2 段の VP を評価．AE 単体の画質も評価
 │   └── figures.py                  # ex0032 と ex005 の図と表（bpp と PSNR・SSIM，学習曲線，復元画像）
 ├── outputs/ex005_div2k_ae_noise/   # order_020 の学習（ae_noise/），評価（vpcae/），図と表（figures/）
+├── programs/ex006_kodak_bsc_2bpp/  # 実験 ex006（order_021：5 手法のビット反転への強さ．2 bpp，Kodak24，BSC．学習は行わない）
+│   ├── ext.py                      # ex003，ex001 と theis-cae（再現実装）のモジュールを別名で読み込む（読み取りのみ）
+│   ├── channel.py                  # BER の一覧，mask_seed，反転マスクの生成（固定長は (128,h,w)，可変長はデータ部のビット列），バイト列の反転
+│   ├── methods.py                  # 5 手法の encode / receive / decode：VPCAE，BinaryCAE（二値 CAE と BFR-CAE），TheisCAE（robust_decode），JPEG
+│   ├── bitflip.py                  # BER スイープ（11 点 × mask_seed 5 または 20）．VP-CAE の V（μ なし）の学習と保存も行う
+│   ├── single_flip.py              # 1 ビットだけを反転したときの影響（固定長は窓を切り出して復号，可変長は全体を復号）
+│   └── figures.py                  # BER と画質の曲線，誤りの検出率，1 ビットの影響の分布，復元画像の比較，表
+├── outputs/ex006_kodak_bsc_2bpp/   # order_021 の {vpcae,cae,binary_cae,bfr_cae,jpeg}/{seed}/ と figures/
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -179,6 +187,19 @@ BP-AE の処理は `通常 AE の学習（train.py）→ 特徴量の抽出（fe
 実験 ex0031（`programs/ex0031_kodak_vpcae_theis_large_dt/`）は，ex003 のディレクトリを `sys.path` に加えて `vpcae.py`，`data.py`，`model.py`，`common.py` を import し，ex003 の AE（Theis 構造），学習特徴量，予備実験の設定（`prelim/choice.json`）を読み取りだけで使う．`large_dt.py` が V の学習と評価を行い，`diagnosis.py` と `plots.py` は `large_dt.py` の関数と保存された結果を用いる．ex003 のファイルと出力は変更しない．
 
 実験 ex004（`programs/ex004_div2k_vpcae_e2e/`）は，ex003 と同じ名前のファイル（`data.py`，`model.py`，`train.py`）を持つため，`ext.py` が ex003 の `common.load_external` を用いて ex003 の `model.py`，`data.py`，`vpcae.py`，ex0031 の `large_dt.py`，ex002 の `patterns.py` を別名で読み込み，読み込み後に `sys.path` から ex003 と ex002 のディレクトリを取り除く．VP-CAE の定式化は山富先輩の資料どおり $`\mathbf z \approx \mathbf V \mathbf a`$（チャネル平均 $`\boldsymbol\mu`$ なし）である．`train.py` は Encoder，Decoder，$`\mathbf V`$ をランダムな初期値から同時に学習し，順伝播の中で BCD（ex002 の `patterns.encode`）により $`\mathbf a`$ を求める．`evaluate.py` は ex0031 の `evaluate_kodak` と ex003 の `patch_psnr` で評価する．ex003，ex0031，ex002 のファイルと出力は変更しない．
+
+実験 ex006（`programs/ex006_kodak_bsc_2bpp/`）は，学習を行わず，学習済みの 5 手法を同じ 2 元対称通信路（BSC）に通して比べる．`ext.py` が ex003（AE，BCD，Kodak の読み込み），ex001（二値 CAE / BFR-CAE の `CAE` クラス），theis-cae（CAE，レンジ符号，JPEG のバイト数の数え方，指標）を別名で読み込む．`methods.py` の各手法は `encode`（画像 → 符号）→ `receive`（`channel.py` のマスクで反転）→ `decode`（符号 → 画像）の同じ形を持つ．固定長の 3 手法は同じ (mask_seed, BER, 画像) で同一の (128, h, w) のマスクを用いる．可変長の 2 手法はヘッダを誤りなく届くものとし，データ部だけを反転する．CAE の復号器（constriction）は矛盾を検出すると例外で止まるため，`robust_decode` が検出までの係数を使い，残りを各チャネルの最頻値で埋める．
+
+```mermaid
+flowchart LR
+    EXT["ext.py<br/>ex003 / ex001 / theis-cae"] --> MT["methods.py<br/>VPCAE / BinaryCAE / TheisCAE / JPEG"]
+    CH["channel.py<br/>BER・mask_seed・マスク"] --> MT
+    MT --> BF["bitflip.py<br/>BER スイープ"]
+    MT --> SF["single_flip.py<br/>1 ビットの反転"]
+    BF -->|sweep.csv, examples/| FG["figures.py"]
+    SF -->|single_flip.csv, single_examples/| FG
+    FG --> O6[("outputs/ex006_*/figures")]
+```
 
 ## 計算仕様
 
@@ -325,6 +346,10 @@ outputs/ex003_kodak_vpcae_theis/run_after_train.sh                              
 .venv_pytorch/bin/python programs/ex005_div2k_ae_noise/train.py --parallel 2              # 追加学習（再開可能．finished.json または aborted.json があれば飛ばす）
 .venv_pytorch/bin/python programs/ex005_div2k_ae_noise/evaluate.py                        # VP-CAE の評価（評価済みは飛ばす）
 .venv_pytorch/bin/python programs/ex005_div2k_ae_noise/figures.py                         # 図と表
+# order_021 の ex006（5 手法のビット反転への強さ．学習なし．結果がある手法は飛ばす）
+.venv_pytorch/bin/python programs/ex006_kodak_bsc_2bpp/bitflip.py        # BER スイープ（--methods，--seeds，--images で選択）
+.venv_pytorch/bin/python programs/ex006_kodak_bsc_2bpp/single_flip.py    # 1 ビットの反転の実験
+.venv_pytorch/bin/python programs/ex006_kodak_bsc_2bpp/figures.py        # 図と表
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -428,6 +453,9 @@ outputs/ex0032_kodak_vpcae_structure/{条件}/bpp{1,2}/0/   # order_020：codec.
 outputs/ex005_div2k_ae_noise/ae_noise/rho{ρ}_lr1e-05_bs32/0/   # order_020：config.json，log.json，train.log，checkpoint.pth，best_model.pth，final_model.pth，aborted.json（aborted_v1.json は規則の変更前の停止）
 outputs/ex005_div2k_ae_noise/vpcae/rho{ρ}_{final,best}/   # order_020：features.pt，ae_only.json，{single,multistage_S2}/bpp2/0/
 outputs/ex005_div2k_ae_noise/figures/                     # order_020：table_all.csv，fig_rd_psnr，fig_rd_ssim，fig_ex005_curves，fig_recon
+outputs/ex006_kodak_bsc_2bpp/{手法}/{seed}/               # order_021：sweep.csv，summary.csv，meta.json，single_flip.csv（seed 0），examples/ と single_examples/（復元画像．Git の追跡外），vpcae/0/patterns.pt
+outputs/ex006_kodak_bsc_2bpp/figures/                     # order_021：table_sweep.csv，table_single_flip.csv，fig_ber_*，fig_single_flip，fig_vp_bits，fig_recon_*，fig_single_diff
+outputs/ex006_kodak_bsc_2bpp/{bitflip,single_flip}.out    # order_021：進捗バーを含む実行ログ（Git の追跡外）
 ```
 
 ## 文書・設定ファイルと Git 管理

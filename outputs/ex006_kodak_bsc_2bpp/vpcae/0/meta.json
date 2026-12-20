@@ -1,0 +1,10 @@
+{
+ "order": "order_021",
+ "method": "vpcae",
+ "seed": 0,
+ "n_images": 24,
+ "runs": 96,
+ "time_sec": 136.45710349082947,
+ "weight": "",
+ "bpp_mean": 2.0
+}

@@ -1,0 +1,10 @@
+{
+ "order": "order_021",
+ "method": "bfr_cae",
+ "seed": 1,
+ "n_images": 24,
+ "runs": 96,
+ "time_sec": 127.51699161529541,
+ "weight": "/home/user/workspace/bfr-cae-research/outputs/ex0011_div2k_bfr_cae_div2kval/bfr_cae_fixed/lc128_lr0.0001_ber0.1_bs32/1/last_checkpoint.pth",
+ "bpp_mean": 2.0
+}
