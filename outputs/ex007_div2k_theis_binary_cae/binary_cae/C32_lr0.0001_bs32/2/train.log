@@ -1,0 +1,15 @@
+[2026-12-27 00:03:33] epoch 0 (初期状態) val loss 0.08044 psnr 11.67
+[2026-12-27 00:06:34] epoch 1/200 step 5000 lr 1e-04 | train loss 0.005999 psnr 24.57 | val loss 0.003899 psnr 25.78 | 180s
+[2026-12-27 00:09:34] epoch 2/200 step 10000 lr 1e-04 | train loss 0.003690 psnr 26.64 | val loss 0.003094 psnr 27.09 | 180s
+[2026-12-27 00:12:34] epoch 3/200 step 15000 lr 1e-04 | train loss 0.003205 psnr 27.37 | val loss 0.002737 psnr 27.79 | 180s
+[2026-12-27 00:15:35] epoch 4/200 step 20000 lr 1e-04 | train loss 0.002913 psnr 27.85 | val loss 0.002600 psnr 28.01 | 181s
+[2026-12-27 00:18:35] epoch 5/200 step 25000 lr 1e-04 | train loss 0.002727 psnr 28.19 | val loss 0.002406 psnr 28.38 | 181s
+[2026-12-27 00:21:36] epoch 6/200 step 30000 lr 1e-04 | train loss 0.002596 psnr 28.44 | val loss 0.002371 psnr 28.54 | 181s
+[2026-12-27 00:24:36] epoch 7/200 step 35000 lr 1e-04 | train loss 0.002511 psnr 28.60 | val loss 0.002422 psnr 28.25 | 180s
+[2026-12-27 00:27:37] epoch 8/200 step 40000 lr 1e-04 | train loss 0.002449 psnr 28.71 | val loss 0.002223 psnr 28.71 | 180s
+[2026-12-27 00:30:37] epoch 9/200 step 45000 lr 1e-04 | train loss 0.002407 psnr 28.78 | val loss 0.002243 psnr 28.58 | 180s
+[2026-12-27 00:33:37] epoch 10/200 step 50000 lr 1e-04 | train loss 0.002378 psnr 28.84 | val loss 0.002217 psnr 28.88 | 180s
+[2026-12-27 00:36:37] epoch 11/200 step 55000 lr 1e-04 | train loss 0.002367 psnr 28.88 | val loss 0.002169 psnr 28.84 | 180s
+[2026-12-27 00:39:37] epoch 12/200 step 60000 lr 1e-04 | train loss 0.002347 psnr 28.91 | val loss 0.002165 psnr 28.86 | 180s
+[2026-12-27 00:42:37] epoch 13/200 step 65000 lr 1e-04 | train loss 0.002347 psnr 28.89 | val loss 0.002149 psnr 28.96 | 180s
+[2026-12-27 00:45:37] epoch 14/200 step 70000 lr 1e-04 | train loss 0.002349 psnr 28.87 | val loss 0.002197 psnr 28.71 | 180s

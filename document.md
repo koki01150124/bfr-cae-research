@@ -486,6 +486,11 @@ outputs/ex006_kodak_bsc_2bpp/{bitflip,single_flip}.out    # order_021：進捗�
 - `.reports/report_014.md` は order_013 の発表スライド（10 分発表，本編 14 枚と付録 3 枚）の作成記録であり，構成，作成方法，未解決の事項（発表者の氏名，PowerPoint での表示の未確認）を記載している．
 - スライドの作成には，pptx-render の仮想環境 `.ai/pptx-render/.venv_render`（python-pptx，latex2mathml，mathml2omml を含む）を用いる．
 - `.reports/report_015.md` は，BP-AE の表示名を VP-CAE に変更したグラフ（英語版と日本語版）の作成記録である．数値は変更していない．
+- `.claude/skills/` には，ai-dev-kit（コミット 55572dd）の追加規約を Claude Code の skill に変換したものを置いている（order_023）．
+  - `machine-learning`（`machine_learning.md` の全文と `scripts/machine_learning_utils.py`），`documentation`（`documentation.md` の全文），`environment-construction`（`environment_construction.md` の全文）の 3 つである．
+  - `order-workflow`（order_024）は，`root_prompt.md` の作業の必須手順，進捗の報告，Orderファイルの自動生成，AIエージェントとの連携の 4 節と，README.md の「基本原則」をコピーしたものである．
+  - 規約の本文はコピーであるため，ai-dev-kit を更新しても自動では反映されない．更新時は両者の差分を確認する．
+  - `root_prompt.md` は常に適用する規約であるため skill にせず，CLAUDE.md から読み込んでいる．
 - `datasets/`，`outputs/`，`.venv_*/`，`tokens.json` は `.gitignore` で除外している．
 - `tokens.json`（Gemini API キー）は `.ai/ai-agent/` の実行に必要であるが，現時点では存在しない．
 - 参照実装 `../autoencoder/` は読み取り専用で扱い，変更しない．

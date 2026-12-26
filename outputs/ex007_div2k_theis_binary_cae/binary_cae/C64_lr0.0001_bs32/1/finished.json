@@ -1,0 +1,12 @@
+{
+  "step": 1000000,
+  "epochs": 200,
+  "lr_drop": {
+    "epoch": 53,
+    "step": 265000,
+    "reason": "plateau"
+  },
+  "elapsed_sec": 36264.44790291786,
+  "final_val_psnr": 31.988533477783204,
+  "best_val_psnr": 32.380179748535156
+}

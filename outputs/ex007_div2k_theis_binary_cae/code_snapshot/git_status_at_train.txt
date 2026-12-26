@@ -1,0 +1,8 @@
+ M .reports/report_021.md
+ M document.md
+?? .claude/
+?? .orders/order_022.md
+?? .orders/order_023.md
+?? .orders/order_024.md
+?? outputs/ex007_div2k_theis_binary_cae/
+?? programs/ex007_div2k_theis_binary_cae/

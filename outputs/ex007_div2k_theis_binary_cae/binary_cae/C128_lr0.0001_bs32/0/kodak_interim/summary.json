@@ -1,0 +1,15 @@
+{
+  "method": "binary_cae",
+  "latent_channels": 128,
+  "seed": 0,
+  "weights": "checkpoint.pth (interim)",
+  "epoch": 22,
+  "step": 110000,
+  "eval_sec": 3.628584146499634,
+  "bpp": 2.0,
+  "psnr": 32.79735730033146,
+  "ssim": 0.9335749052332666,
+  "msssim": 0.9802595495368327,
+  "msssim_nan": 0,
+  "n_images": 24
+}

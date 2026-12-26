@@ -1,0 +1,15 @@
+{
+  "method": "vpcae",
+  "dt": 32,
+  "seed": 0,
+  "train_rel_err": 0.2061187408230498,
+  "v_iterations": 75,
+  "v_source": "ex003 features theis_seed0.pt, vpcae.learn(c=2/Dt, center=False, seed=0)",
+  "eval_sec": 26.274430513381958,
+  "bpp": 0.5,
+  "psnr": 24.479266825768036,
+  "ssim": 0.5640955148934699,
+  "msssim": 0.8044891855168048,
+  "msssim_nan": 0,
+  "n_images": 24
+}

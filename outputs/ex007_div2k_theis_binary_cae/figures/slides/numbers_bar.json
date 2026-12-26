@@ -1,0 +1,53 @@
+{
+  "interim_step": 110000,
+  "rows": [
+    {
+      "group": "report_021",
+      "method": "vpcae",
+      "label": "VP-CAE\nTheis AE,\n1M upd.",
+      "n_seeds": 1,
+      "psnr_mean": 28.81933451665122,
+      "psnr_std": null,
+      "ssim_mean": 0.7562313619061533,
+      "ssim_std": null,
+      "msssim_mean": 0.9178746970990175,
+      "msssim_std": null
+    },
+    {
+      "group": "report_021",
+      "method": "binary_cae",
+      "label": "Binary CAE\nex001 impl.,\n~2.5k upd.",
+      "n_seeds": 3,
+      "psnr_mean": 25.405172317735268,
+      "psnr_std": 0.3587853636880195,
+      "ssim_mean": 0.6897622646715685,
+      "ssim_std": 0.020217434866811265,
+      "msssim_mean": 0.9095024159659749,
+      "msssim_std": 0.007563468429429451
+    },
+    {
+      "group": "ex007",
+      "method": "vpcae",
+      "label": "VP-CAE\nTheis AE,\n1M upd.",
+      "n_seeds": 3,
+      "psnr_mean": 28.809277992780476,
+      "psnr_std": 0.025492489389822237,
+      "ssim_mean": 0.7555869942927139,
+      "ssim_std": 0.0018520129346010197,
+      "msssim_mean": 0.9176750965446788,
+      "msssim_std": 0.00019772306558514578
+    },
+    {
+      "group": "ex007",
+      "method": "binary_cae",
+      "label": "Binary CAE\nTheis arch., INTERIM\n110k of 1M upd.",
+      "n_seeds": 1,
+      "psnr_mean": 32.79735730033146,
+      "psnr_std": null,
+      "ssim_mean": 0.9335749052332666,
+      "ssim_std": null,
+      "msssim_mean": 0.9802595495368327,
+      "msssim_std": null
+    }
+  ]
+}

@@ -1,0 +1,1074 @@
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:229: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        2  22.500947  0.031853   0.444621  0.000155     0.693865    0.003512
+ vpcae    32 0.50        2  24.452970  0.037189   0.563301  0.001124     0.801817    0.003779
+ vpcae    64 1.00        2  26.328949  0.041965   0.657499  0.003479     0.865557    0.003306
+ vpcae   128 2.00        2  28.823771  0.006275   0.756631  0.000565     0.917677    0.000280
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:229: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+/home/user/workspace/bfr-cae-research/programs/ex007_div2k_theis_binary_cae/figures.py:235: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc="lower right", fontsize=9)
+method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+ vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+ vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+ vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+ vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        1  32.967865       NaN   0.934897       NaN     0.980100         NaN
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        2  33.004006  0.051110   0.935519  0.000880     0.980396    0.000419
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        1  30.903458       NaN   0.897980       NaN     0.970110         NaN
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        2  30.982557  0.111864   0.899414  0.002028     0.971351    0.001755
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        1  28.402129       NaN   0.833380       NaN     0.948994         NaN
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        2  28.334452  0.095711   0.830304  0.004350     0.948167    0.001170
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198
+    method  bits  bpp  n_seeds  psnr_mean  psnr_std  ssim_mean  ssim_std  msssim_mean  msssim_std
+binary_cae    32 0.50        2  28.334452  0.095711   0.830304  0.004350     0.948167    0.001170
+binary_cae    64 1.00        3  30.869578  0.211068   0.897848  0.003069     0.970523    0.001896
+binary_cae   128 2.00        3  33.065682  0.112773   0.936588  0.001952     0.981045    0.001163
+     vpcae    16 0.25        3  22.500184  0.022562   0.452922  0.014378     0.697170    0.006239
+     vpcae    32 0.50        3  24.440825  0.033675   0.562121  0.002193     0.801534    0.002717
+     vpcae    64 1.00        3  26.339455  0.034808   0.657290  0.002487     0.866063    0.002497
+     vpcae   128 2.00        3  28.809278  0.025492   0.755587  0.001852     0.917675    0.000198

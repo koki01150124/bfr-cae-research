@@ -1,0 +1,15 @@
+{
+  "method": "vpcae",
+  "dt": 128,
+  "seed": 0,
+  "train_rel_err": 0.08925013485522575,
+  "v_iterations": 82,
+  "v_source": "ex006_kodak_bsc_2bpp/vpcae/0/patterns.pt",
+  "eval_sec": 59.17651104927063,
+  "bpp": 2.0,
+  "psnr": 28.81933451665122,
+  "ssim": 0.7562313619061533,
+  "msssim": 0.9178746970990175,
+  "msssim_nan": 0,
+  "n_images": 24
+}

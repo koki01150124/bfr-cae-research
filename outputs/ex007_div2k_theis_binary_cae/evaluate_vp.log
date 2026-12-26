@@ -1,0 +1,12 @@
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/vpcae/Dt128/0
+[vp] D̃=64 seed 0: PSNR 26.36 dB, bpp 1.0000
+[vp] D̃=32 seed 0: PSNR 24.48 dB, bpp 0.5000
+[vp] D̃=16 seed 0: PSNR 22.52 dB, bpp 0.2500
+[vp] D̃=128 seed 1: PSNR 28.83 dB, bpp 2.0000
+[vp] D̃=64 seed 1: PSNR 26.30 dB, bpp 1.0000
+[vp] D̃=32 seed 1: PSNR 24.43 dB, bpp 0.5000
+[vp] D̃=16 seed 1: PSNR 22.48 dB, bpp 0.2500
+[vp] D̃=128 seed 2: PSNR 28.78 dB, bpp 2.0000
+[vp] D̃=64 seed 2: PSNR 26.36 dB, bpp 1.0000
+[vp] D̃=32 seed 2: PSNR 24.42 dB, bpp 0.5000
+[vp] D̃=16 seed 2: PSNR 22.50 dB, bpp 0.2500
