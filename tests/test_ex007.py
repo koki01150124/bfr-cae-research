@@ -6,9 +6,18 @@ from pathlib import Path
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "programs" / "ex007_div2k_theis_binary_cae"))
+EX007_DIR = Path(__file__).resolve().parents[1] / "programs" / "ex007_div2k_theis_binary_cae"
+# 他のテストが用いる同名のモジュール（model，train など）を退避してから読み込み，読み込み後に元へ戻す
+_NAMES = ("model", "train", "data", "evaluate")
+_saved_path, _saved = list(sys.path), {k: sys.modules.pop(k) for k in _NAMES if k in sys.modules}
+sys.path.insert(0, str(EX007_DIR))
 from model import LATENT_CHANNELS, TheisBinaryCAE, load_model, pack_bits, unpack_bits  # noqa: E402
 from train import check_failure  # noqa: E402
+
+sys.path[:] = _saved_path
+for _name in _NAMES:
+    sys.modules.pop(_name, None)
+sys.modules.update(_saved)
 
 
 @pytest.mark.parametrize("c", LATENT_CHANNELS)

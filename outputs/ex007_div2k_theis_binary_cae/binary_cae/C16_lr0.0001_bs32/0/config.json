@@ -1,0 +1,34 @@
+{
+  "hparams": {
+    "latent_channels": 16,
+    "lr": 0.0001,
+    "iters_per_epoch": 5000
+  },
+  "seed": 0,
+  "epochs": 200,
+  "batch_size": 32,
+  "max_updates": 1000000,
+  "latent_channels": 16,
+  "bits_per_position": 16,
+  "bpp": 0.25,
+  "model": "TheisBinaryCAE (Theis encoder -> GroupNorm(1,C) -> Sigmoid -> binarize(>=0.5, STE) -> Theis decoder)",
+  "optimizer": "Adam",
+  "grad_clip": null,
+  "lr_final": 1e-05,
+  "lr_rule": {
+    "window_epochs": 10,
+    "min_gain_db": 0.05,
+    "deadline": 800000
+  },
+  "early_stopping": null,
+  "failure_rule": {
+    "nonfinite_loss": true,
+    "val_below_epoch0_epochs": 3
+  },
+  "loss": "MSE on [0,1] scale, unclipped output",
+  "tf32": true,
+  "dataset": "DIV2K train 800 (max side 1536, theis-cae), val: DIV2K valid 100 images x 2 fixed patches (seed 0)",
+  "torch": "2.13.0+cu130",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 3090"
+}

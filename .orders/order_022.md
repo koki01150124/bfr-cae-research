@@ -163,3 +163,7 @@ VP-CAE は先輩の手法そのもの（2 段階の手順，$`\mathbf z \approx 
   - Kodak24（最後の重み，3 seed の平均 ± 標準偏差）：二値 CAE 33.07 ± 0.11 dB / 0.937 / 0.981，VP-CAE 28.81 ± 0.03 dB / 0.756 / 0.918．同じ seed どうしの比較で，3 seed とも 24 枚全て，3 指標全てで二値 CAE が上回った．
   - 検証 PSNR が最高の重み（best_model.pth．`evaluate_best.py` で `kodak_best/` に評価）では二値 CAE 33.54 ± 0.06 dB / 0.941 / 0.984 で，最後の重みより 0.48 dB 高い．主の結果は計画どおり最後の重みとする．比較表は `figures/table_final_vs_best.csv`．
   - `make_ex007_figures_3seed.py` を実行し直し，`fig_bar_*_equal` の二値 CAE を 3 seed の平均に更新した．
+- **（2026-12-28 15:57）12 回の学習が全て終わった（失敗なし）．** 履歴 17 によりプッシュ通知を送った．最終評価，`evaluate_best.py`，図とスライド用の図の再作成を行い，report_022 を作成した．document.md，README.md，visualize_result.ipynb に ex007 を反映した（ノートブックは追加したセルだけを実行）．
+  - Kodak24 の PSNR（二値 CAE / VP-CAE）：0.25 bpp 26.44 / 22.50，0.5 bpp 28.35 / 24.44，1 bpp 30.87 / 26.34，2 bpp 33.07 / 28.81 dB．12 条件の全てで，24 枚全て・3 指標全てについて二値 CAE が上回った．
+  - 「6. 結果の予想」の「二値 CAE が BER 0 でも VP-CAE を上回った場合」に当たる結果である．
+- （2026-12-28）「学習曲線は？」「loss」の質問により，損失（MSE）の学習曲線 `figures/fig_learning_curves_loss` を作る関数を ex007 の figures.py に追加した（学習損失と検証損失，3 seed の平均と最小〜最大）．

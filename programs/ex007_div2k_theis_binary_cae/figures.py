@@ -4,6 +4,7 @@
     table_rd.csv            : 手法 × ビットレートごとの bpp，PSNR，SSIM，MS-SSIM（3 seed の平均と標準偏差）
     table_per_seed.csv      : 手法 × ビットレート × seed ごとの平均
     fig_learning_curves     : 二値 CAE の検証 PSNR の推移（C ごと，3 seed の平均と標準偏差）
+    fig_learning_curves_loss: 二値 CAE の学習損失と検証損失（MSE）の推移（C ごと，3 seed の平均と最小〜最大）
     fig_rd_{psnr,ssim,msssim}: レート歪み曲線（CAE 論文の Figure 4 と同じ形式．参考の曲線を重ねる）
     fig_per_image_psnr      : 画像ごとの PSNR（横軸 VP-CAE，縦軸 二値 CAE．3 seed の平均）
     fig_psnr_2bpp           : 2 bpp での画像ごとの PSNR の比較（ドットプロット）．二値 CAE の学習が終わっていなければ，
@@ -165,6 +166,35 @@ def fig_learning_curves():
     ax.grid(alpha=0.3)
     ax.legend(loc="lower right")
     save(fig, "fig_learning_curves")
+
+
+def fig_learning_curves_loss():
+    """二値 CAE の学習損失と検証損失（MSE）の推移（C ごと，seed の平均と最小〜最大）を描く．"""
+    fig, ax = plt.subplots(figsize=(6.4, 6.4))
+    cmap = plt.get_cmap("viridis")
+    for i, bits in enumerate(BITS):
+        paths = [result_path("binary_cae", bits, seed) / "log.json" for seed in SEEDS]
+        logs = [json.load(open(p)) for p in paths if p.exists()]
+        if not logs:
+            continue
+        n = min(len(lg["val_loss"]) for lg in logs)
+        steps = np.array(logs[0]["step"][1:n]) / 1e6  # 初期値（0 更新）は損失が桁違いに大きいため除く
+        color = cmap(i / (len(BITS) - 1) * 0.9)
+        for key, ls in (("train_loss", "--"), ("val_loss", "-")):
+            v = np.array([lg[key][1:n] for lg in logs])
+            ax.plot(steps, v.mean(0), color=color, ls=ls, lw=1.3)
+            if len(logs) > 1:
+                ax.fill_between(steps, v.min(0), v.max(0), color=color, alpha=0.15, lw=0)
+        ax.plot([], [], color=color, label=f"C = {bits} ({bits / 64:g} bpp)")
+    ax.plot([], [], color="gray", ls="--", label="Training")
+    ax.plot([], [], color="gray", ls="-", label="Validation")
+    ax.set_yscale("log")
+    ax.set_xlabel("Updates [$10^6$]")
+    ax.set_ylabel("Loss (MSE, pixel range 0-1)")
+    ax.set_title("Binary CAE (Theis arch.): loss curves")
+    ax.grid(alpha=0.3, which="both")
+    ax.legend(loc="upper right", ncol=2, fontsize=9)
+    save(fig, "fig_learning_curves_loss")
 
 
 def fig_rd(rd, metric):
@@ -449,6 +479,7 @@ def main():
     rd.to_csv(FIG / "table_rd.csv", index=False)
     print(rd.to_string(index=False))
     fig_learning_curves()
+    fig_learning_curves_loss()
     for metric in METRICS:
         fig_rd(rd, metric)
     fig_per_image_psnr()

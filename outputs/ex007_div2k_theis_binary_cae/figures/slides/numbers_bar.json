@@ -1,5 +1,5 @@
 {
-  "interim_step": 110000,
+  "interim_step": null,
   "rows": [
     {
       "group": "report_021",
@@ -40,14 +40,14 @@
     {
       "group": "ex007",
       "method": "binary_cae",
-      "label": "Binary CAE\nTheis arch., INTERIM\n110k of 1M upd.",
-      "n_seeds": 1,
-      "psnr_mean": 32.79735730033146,
-      "psnr_std": null,
-      "ssim_mean": 0.9335749052332666,
-      "ssim_std": null,
-      "msssim_mean": 0.9802595495368327,
-      "msssim_std": null
+      "label": "Binary CAE\nTheis arch.,\n1M upd.",
+      "n_seeds": 3,
+      "psnr_mean": 33.06568163328843,
+      "psnr_std": 0.11277346407275722,
+      "ssim_mean": 0.9365875829263292,
+      "ssim_std": 0.001952180198499624,
+      "msssim_mean": 0.9810448623277167,
+      "msssim_std": 0.0011628346005797155
     }
   ]
 }

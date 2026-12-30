@@ -2065,3 +2065,992 @@
 [skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
 [skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
 [2026-12-27 00:44:44] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 01:15:00] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 01:45:40] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 02:16:21] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 02:46:51] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 03:17:37] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 03:48:28] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 04:19:25] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 04:50:18] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 05:21:15] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 05:52:19] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 06:23:30] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 06:54:41] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 07:25:55] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 07:57:12] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 08:28:33] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 08:59:39] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 09:30:43] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 10:02:06] 評価済みまたは失敗: 8 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[binary] C=32 seed 2: PSNR 28.39 dB, bpp 0.5000
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 10:33:39] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 11:05:14] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 11:36:53] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 12:08:35] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 12:40:14] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 13:11:54] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 13:43:39] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 14:15:35] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 14:47:29] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 15:19:27] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 15:51:27] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 16:23:30] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 16:55:38] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 17:27:49] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 17:59:57] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 18:32:13] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 19:04:31] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 19:36:52] 評価済みまたは失敗: 9 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[binary] C=16 seed 0: PSNR 26.49 dB, bpp 0.2500
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 20:07:17] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 20:37:27] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 21:07:37] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 21:37:47] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 22:07:57] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 22:38:07] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 23:08:17] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-27 23:38:27] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 00:08:37] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 00:38:46] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 01:08:58] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 01:39:36] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 02:10:18] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 02:41:05] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 03:11:56] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 03:42:49] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 04:13:35] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 04:44:23] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 05:15:21] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 05:46:20] 評価済みまたは失敗: 10 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[binary] C=16 seed 1: PSNR 26.47 dB, bpp 0.2500
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 06:17:22] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 06:48:30] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 07:19:43] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 07:50:59] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 08:22:21] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 08:53:44] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 09:25:10] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 09:56:36] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 10:28:08] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 10:59:39] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 11:31:16] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 12:02:56] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 12:34:39] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 13:06:26] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 13:38:19] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 14:10:08] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 14:42:00] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 15:13:45] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] 学習が終わっていない: /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 15:45:41] 評価済みまたは失敗: 11 / 12
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/0
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/1
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C128_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C64_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C32_lr0.0001_bs32/2
+[skip] /home/user/workspace/bfr-cae-research/outputs/ex007_div2k_theis_binary_cae/binary_cae/C16_lr0.0001_bs32/2
+[2026-12-28 16:17:56] 評価済みまたは失敗: 12 / 12
+[2026-12-28 16:17:56] 全条件の評価が終了

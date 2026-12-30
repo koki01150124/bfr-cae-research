@@ -101,6 +101,14 @@
 │   ├── single_flip.py              # 1 ビットだけを反転したときの影響（固定長は窓を切り出して復号，可変長は全体を復号）
 │   └── figures.py                  # BER と画質の曲線，誤りの検出率，1 ビットの影響の分布，復元画像の比較，表
 ├── outputs/ex006_kodak_bsc_2bpp/   # order_021 の {vpcae,cae,binary_cae,bfr_cae,jpeg}/{seed}/ と figures/
+├── programs/ex007_div2k_theis_binary_cae/  # 実験 ex007（order_022：学習量と構造をそろえた二値 CAE と VP-CAE の比較．0.25，0.5，1，2 bpp，3 seed）
+│   ├── ext.py                      # ex003，ex0031，ex002 などのモジュールを別名で読み込む（読み取りのみ）
+│   ├── model.py                    # TheisBinaryCAE（Theis 構造 + GroupNorm，Sigmoid，二値化（STE））
+│   ├── train.py                    # 二値 CAE の学習（1,000,000 更新，早期終了なし，再開可能．ex003 の学習ループを用いる）．--trial で試走
+│   ├── evaluate.py                 # VP-CAE の V の学習と，2 手法の Kodak24 の評価（--part vp|binary|all）
+│   ├── evaluate_best.py            # 検証 PSNR が最高の重みの評価と，最後の重み・VP-CAE との比較の表
+│   └── figures.py                  # 学習曲線，レート・歪み曲線，画像ごとの比較，復元画像，表
+├── outputs/ex007_div2k_theis_binary_cae/  # order_022 の binary_cae/，vpcae/，figures/
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -199,6 +207,18 @@ flowchart LR
     BF -->|sweep.csv, examples/| FG["figures.py"]
     SF -->|single_flip.csv, single_examples/| FG
     FG --> O6[("outputs/ex006_*/figures")]
+```
+
+実験 ex007（`programs/ex007_div2k_theis_binary_cae/`）は，ex003 の AE と学習ループを再利用し，二値 CAE だけを新たに学習する．
+
+```mermaid
+flowchart LR
+    AE[("ex003 の AE と特徴量")] --> EVP["evaluate.py --part vp（V の学習，BCD）"]
+    T3["ex003 の data.py / train.py"] --> TR["train.py（TheisBinaryCAE）"]
+    TR --> EB["evaluate.py --part binary / evaluate_best.py"]
+    EVP --> F7["figures.py"]
+    EB --> F7
+    F7 --> O7[("outputs/ex007_*/figures")]
 ```
 
 ## 計算仕様
@@ -350,6 +370,12 @@ outputs/ex003_kodak_vpcae_theis/run_after_train.sh                              
 .venv_pytorch/bin/python programs/ex006_kodak_bsc_2bpp/bitflip.py        # BER スイープ（--methods，--seeds，--images で選択）
 .venv_pytorch/bin/python programs/ex006_kodak_bsc_2bpp/single_flip.py    # 1 ビットの反転の実験
 .venv_pytorch/bin/python programs/ex006_kodak_bsc_2bpp/figures.py        # 図と表
+# order_022 の ex007（Theis 構造の二値 CAE と VP-CAE の比較）
+outputs/ex007_div2k_theis_binary_cae/run_train.sh                                         # 二値 CAE の学習（12 条件，並列数 1，約 5 日．中断後は同じコマンドで再開）
+.venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate.py --part all     # V の学習と Kodak24 の評価（評価済みは飛ばす）
+.venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate_best.py           # 検証 PSNR が最高の重みとの比較
+.venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/figures.py                 # 図と表
+.venv_pytorch/bin/python programs/slides/make_ex007_figures_3seed.py                      # スライド用の棒グラフ
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -456,6 +482,9 @@ outputs/ex005_div2k_ae_noise/figures/                     # order_020：table_al
 outputs/ex006_kodak_bsc_2bpp/{手法}/{seed}/               # order_021：sweep.csv，summary.csv，meta.json，single_flip.csv（seed 0），examples/ と single_examples/（復元画像．Git の追跡外），vpcae/0/patterns.pt
 outputs/ex006_kodak_bsc_2bpp/figures/                     # order_021：table_sweep.csv，table_single_flip.csv，fig_ber_*，fig_single_flip，fig_vp_bits，fig_recon_*，fig_single_diff
 outputs/ex006_kodak_bsc_2bpp/{bitflip,single_flip}.out    # order_021：進捗バーを含む実行ログ（Git の追跡外）
+outputs/ex007_div2k_theis_binary_cae/binary_cae/C{C}_lr0.0001_bs32/{seed}/  # order_022：final_model.pth，best_model.pth，log.json，finished.json，kodak/（最後の重み），kodak_best/（最高の重み）
+outputs/ex007_div2k_theis_binary_cae/vpcae/Dt{D̃}/{seed}/  # order_022：patterns.pt，summary.json，kodak/
+outputs/ex007_div2k_theis_binary_cae/figures/             # order_022：table_rd.csv，table_per_seed.csv，table_final_vs_best.csv，fig_rd_*，fig_recon_* など．slides/ は発表用
 ```
 
 ## 文書・設定ファイルと Git 管理
