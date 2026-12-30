@@ -11,3 +11,4 @@
 
 ## 実施の記録
 - `CLAUDE.md` の「Git操作」の節を書き換えた．たまっていた変更を目的ごとに分けて commit し，push する．本 Order の Report は作らない（欠番）．
+- 5 件の commit を作成した．最初の push は認証情報がなく失敗したが，ユーザーが `gh auth login` で認証した後に push した．
