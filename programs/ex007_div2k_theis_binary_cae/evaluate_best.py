@@ -4,9 +4,11 @@ evaluate.py の関数を用い，best_model.pth の評価を {run}/kodak_best/ �
 学習が終わった条件だけを対象とし，VP-CAE と画像ごとに比べた結果もあわせて出力する．
 
 実行例:
-    .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate_best.py
+    .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate_best.py [--rd6]
+--rd6（order_028）を付けると，0.75，1.5 bpp を加えた 6 点の表を figures/rd6/ に保存する．
 """
 
+import argparse
 import json
 import multiprocessing as mp
 
@@ -40,11 +42,17 @@ def evaluate_best(rd, c, seed, kodak, pool):
 
 def main():
     """学習が終わった全条件で，最後の重み・最高の重み・VP-CAE を比べる表を作る．"""
+    p = argparse.ArgumentParser()
+    p.add_argument("--rd6", action="store_true", help="0.75，1.5 bpp を加えた 6 点の表を figures/rd6/ に保存する")
+    rd6 = p.parse_args().rd6
+    channels = sorted([*ev.DTS, 48, 96]) if rd6 else ev.DTS
+    out = ev.OUTPUT_ROOT / "figures" / ("rd6" if rd6 else "")
+    out.mkdir(parents=True, exist_ok=True)
     rows = []
     with mp.get_context("fork").Pool(ev.METRIC_PROCS) as pool:
         ev.set_precision(False)
         kodak = ev.d3.load_kodak()
-        for c in ev.DTS:
+        for c in channels:
             for seed in ev.SEEDS:
                 rd = ev.run_dir(c, 1e-4, 32, seed)
                 if not (rd / "finished.json").exists():
@@ -59,7 +67,7 @@ def main():
                             f"wins_final_vs_vp_{m}": int((final[m] > vp[m]).sum())}
                 rows.append(row)
     table = pd.DataFrame(rows)
-    table.to_csv(ev.OUTPUT_ROOT / "figures" / "table_final_vs_best.csv", index=False)
+    table.to_csv(out / "table_final_vs_best.csv", index=False)
     print(table.round(4).T.to_string())
     print(table.groupby("C").agg(["mean", "std"]).filter(regex="final_|best_").round(4).T.to_string())
 

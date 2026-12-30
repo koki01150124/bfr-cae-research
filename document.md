@@ -101,7 +101,7 @@
 │   ├── single_flip.py              # 1 ビットだけを反転したときの影響（固定長は窓を切り出して復号，可変長は全体を復号）
 │   └── figures.py                  # BER と画質の曲線，誤りの検出率，1 ビットの影響の分布，復元画像の比較，表
 ├── outputs/ex006_kodak_bsc_2bpp/   # order_021 の {vpcae,cae,binary_cae,bfr_cae,jpeg}/{seed}/ と figures/
-├── programs/ex007_div2k_theis_binary_cae/  # 実験 ex007（order_022：学習量と構造をそろえた二値 CAE と VP-CAE の比較．0.25，0.5，1，2 bpp，3 seed）
+├── programs/ex007_div2k_theis_binary_cae/  # 実験 ex007（order_022：学習量と構造をそろえた二値 CAE と VP-CAE の比較．0.25，0.5，1，2 bpp，3 seed．order_028 で 0.75，1.5 bpp を追加）
 │   ├── ext.py                      # ex003，ex0031，ex002 などのモジュールを別名で読み込む（読み取りのみ）
 │   ├── model.py                    # TheisBinaryCAE（Theis 構造 + GroupNorm，Sigmoid，二値化（STE））
 │   ├── train.py                    # 二値 CAE の学習（1,000,000 更新，早期終了なし，再開可能．ex003 の学習ループを用いる）．--trial で試走
@@ -376,6 +376,11 @@ outputs/ex007_div2k_theis_binary_cae/run_train.sh                               
 .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate_best.py           # 検証 PSNR が最高の重みとの比較
 .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/figures.py                 # 図と表
 .venv_pytorch/bin/python programs/slides/make_ex007_figures_3seed.py                      # スライド用の棒グラフ
+# order_028（ex007 に 0.75，1.5 bpp を追加．6 点の図と表は figures/rd6/ に分けて保存し，order_022 の 4 点の図は変更しない）
+outputs/ex007_div2k_theis_binary_cae/run_train_add.sh                                     # 二値 CAE の学習（6 条件，約 2.5 日）と 2 手法の評価
+.venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/figures.py --rd6           # 6 点の表，学習曲線，復元画像
+.venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate_best.py --rd6     # 検証 PSNR が最高の重みとの比較
+.venv_pytorch/bin/python programs/slides/make_ex007_rd6_figures.py                        # 6 点の曲線（スライド用の日本語版，論文用の英語版）
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -485,6 +490,7 @@ outputs/ex006_kodak_bsc_2bpp/{bitflip,single_flip}.out    # order_021：進捗�
 outputs/ex007_div2k_theis_binary_cae/binary_cae/C{C}_lr0.0001_bs32/{seed}/  # order_022：final_model.pth，best_model.pth，log.json，finished.json，kodak/（最後の重み），kodak_best/（最高の重み）
 outputs/ex007_div2k_theis_binary_cae/vpcae/Dt{D̃}/{seed}/  # order_022：patterns.pt，summary.json，kodak/
 outputs/ex007_div2k_theis_binary_cae/figures/             # order_022：table_rd.csv，table_per_seed.csv，table_final_vs_best.csv，fig_rd_*，fig_recon_* など．slides/ は発表用
+outputs/ex007_div2k_theis_binary_cae/figures/rd6/         # order_028：0.75，1.5 bpp を加えた 6 点の図と表．slides/ は日本語，paper/ は英語
 ```
 
 ## 文書・設定ファイルと Git 管理

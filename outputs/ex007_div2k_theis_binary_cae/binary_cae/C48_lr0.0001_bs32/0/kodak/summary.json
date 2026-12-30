@@ -1,0 +1,13 @@
+{
+  "method": "binary_cae",
+  "latent_channels": 48,
+  "seed": 0,
+  "weights": "final_model.pth",
+  "eval_sec": 4.90374755859375,
+  "bpp": 0.75,
+  "psnr": 29.901740767920657,
+  "ssim": 0.8737062823230758,
+  "msssim": 0.9631555217434405,
+  "msssim_nan": 0,
+  "n_images": 24
+}

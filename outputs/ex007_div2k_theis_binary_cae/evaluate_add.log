@@ -1,0 +1,12 @@
+[vp] D̃=96 seed 0: PSNR 27.71 dB, bpp 1.5000
+[vp] D̃=48 seed 0: PSNR 25.53 dB, bpp 0.7500
+[vp] D̃=96 seed 1: PSNR 27.76 dB, bpp 1.5000
+[vp] D̃=48 seed 1: PSNR 25.47 dB, bpp 0.7500
+[vp] D̃=96 seed 2: PSNR 27.73 dB, bpp 1.5000
+[vp] D̃=48 seed 2: PSNR 25.48 dB, bpp 0.7500
+[binary] C=96 seed 0: PSNR 31.92 dB, bpp 1.5000
+[binary] C=48 seed 0: PSNR 29.90 dB, bpp 0.7500
+[binary] C=96 seed 1: PSNR 32.28 dB, bpp 1.5000
+[binary] C=48 seed 1: PSNR 29.86 dB, bpp 0.7500
+[binary] C=96 seed 2: PSNR 32.13 dB, bpp 1.5000
+[binary] C=48 seed 2: PSNR 29.79 dB, bpp 0.7500

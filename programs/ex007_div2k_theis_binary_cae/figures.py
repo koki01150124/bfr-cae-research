@@ -15,13 +15,16 @@
                               ex007 の二値 CAE は学習が終わるまで学習途中の評価を用い，凡例に明記する）
     fig_recon_{画像名}      : 復元画像の拡大（ex003 の Figure 5 と同じ 3 枚，同じ拡大位置．seed 0）
     fig_recon_full_{画像名} : 復元画像の全体（seed 0）
+--rd6（order_028）を付けると，0.75，1.5 bpp を加えた 6 点の図と表を figures/rd6/ に作る（report_022 が参照する 4 点の図は
+変更しない．2 bpp だけの図は作らない．レート歪み曲線は programs/slides/make_ex007_rd6_figures.py で作る）．
 図のラベルは英語．学習や評価が終わっていない条件は図から除く（途中の結果でも作れる）．
 参考の曲線は theis-cae の outputs/ex001_kodak_cae/figures/curves.csv を読み込むだけで，変更しない．
 
 実行例:
-    .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/figures.py
+    .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/figures.py [--rd6]
 """
 
+import argparse
 import json
 import os
 import sys
@@ -42,6 +45,7 @@ from ext import EX003_OUT, EX006_OUT, OUTPUT_ROOT, PROJECT_ROOT, THEIS_OUT  # no
 FIG = OUTPUT_ROOT / "figures"
 KODAK = PROJECT_ROOT / "datasets" / "raw" / "kodak"
 BITS = [16, 32, 64, 128]   # 1 位置あたりのビット数（D̃ = C）
+BITS_RD6 = [16, 32, 48, 64, 96, 128]   # order_028：0.75，1.5 bpp を加えた 6 点
 SEEDS = [0, 1, 2]
 RECON_SEED = 0
 CROP = 128
@@ -284,7 +288,7 @@ def recon(method, bits, name):
 
 
 def fig_recon(sel, full):
-    """1 枚の画像について，2 手法 × 4 ビットレートの復元画像を並べる．
+    """1 枚の画像について，2 手法 × 各ビットレートの復元画像を並べる．
 
     Args:
         sel (dict): ex003 の figure5_selection.json の 1 要素（image，crop_top_left）．
@@ -471,7 +475,13 @@ def dot_plot(vp_df, bc, note, title_prefix, stem, bc_std=None, vp_note=None):
 
 
 def main():
-    """全ての図と表を作る．"""
+    """全ての図と表を作る（--rd6 では 6 点の図と表を figures/rd6/ に作る）．"""
+    global BITS, FIG
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--rd6", action="store_true", help="0.75，1.5 bpp を加えた 6 点の図と表を figures/rd6/ に作る")
+    rd6 = p.parse_args().rd6
+    if rd6:
+        BITS, FIG = BITS_RD6, FIG / "rd6"
     FIG.mkdir(parents=True, exist_ok=True)
     per_seed = per_seed_table()
     per_seed.to_csv(FIG / "table_per_seed.csv", index=False)
@@ -480,12 +490,13 @@ def main():
     print(rd.to_string(index=False))
     fig_learning_curves()
     fig_learning_curves_loss()
-    for metric in METRICS:
+    for metric in METRICS if not rd6 else []:  # 6 点の曲線は programs/slides/make_ex007_rd6_figures.py で作る
         fig_rd(rd, metric)
     fig_per_image_psnr()
-    fig_psnr_2bpp()
-    fig_psnr_2bpp_report021()
-    fig_metrics_bar_2bpp()
+    if not rd6:
+        fig_psnr_2bpp()
+        fig_psnr_2bpp_report021()
+        fig_metrics_bar_2bpp()
     for sel in json.load(open(EX003_OUT / "figures" / "figure5_selection.json")):
         fig_recon(sel, full=False)
         fig_recon(sel, full=True)
