@@ -1,0 +1,29 @@
+{
+  "hparams": {
+    "dt": 128,
+    "lr": 0.0001,
+    "iters_per_epoch": 500
+  },
+  "seed": 0,
+  "epochs": 2,
+  "batch_size": 32,
+  "bpp": 2.0,
+  "max_updates": 1000,
+  "trained": "decoder only",
+  "encoder": "ex003 ae_theis seed 0 (fixed)",
+  "decoder_init": "ex003 ae_theis seed 0",
+  "V": "ex007 vpcae/Dt128/0/patterns.pt (fixed, no mu)",
+  "code": "BCD in forward (same as evaluation)",
+  "optimizer": "Adam",
+  "lr_final": 1e-05,
+  "lr_rule": {
+    "window_epochs": 10,
+    "min_gain_db": 0.05
+  },
+  "early_stopping": null,
+  "loss": "MSE on [0,1] scale, unclipped output",
+  "tf32": "decoder only",
+  "torch": "2.13.0+cu130",
+  "python": "3.12.14",
+  "gpu": "NVIDIA GeForce RTX 3090"
+}

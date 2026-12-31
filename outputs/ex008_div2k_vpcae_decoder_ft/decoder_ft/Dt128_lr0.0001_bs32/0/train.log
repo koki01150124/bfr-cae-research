@@ -1,0 +1,22 @@
+[2026-12-31 07:41:33] epoch 0 (追加学習の前) train psnr 28.60 | val loss 0.001534 psnr 28.80
+[2026-12-31 08:27:43] epoch 1/20 step 5000 lr 1e-04 | train loss 0.001068 psnr 31.67 | val loss 0.000874 psnr 32.38 | 2771s
+[2026-12-31 09:13:50] epoch 2/20 step 10000 lr 1e-04 | train loss 0.000933 psnr 32.48 | val loss 0.000828 psnr 32.69 | 2767s
+[2026-12-31 09:59:47] epoch 3/20 step 15000 lr 1e-04 | train loss 0.000894 psnr 32.70 | val loss 0.000809 psnr 32.80 | 2757s
+[2026-12-31 10:46:07] epoch 4/20 step 20000 lr 1e-04 | train loss 0.000874 psnr 32.84 | val loss 0.000789 psnr 32.95 | 2780s
+[2026-12-31 11:32:20] epoch 5/20 step 25000 lr 1e-04 | train loss 0.000861 psnr 32.91 | val loss 0.000783 psnr 32.96 | 2773s
+[2026-12-31 12:18:46] epoch 6/20 step 30000 lr 1e-04 | train loss 0.000853 psnr 32.95 | val loss 0.000773 psnr 33.04 | 2786s
+[2026-12-31 13:05:10] epoch 7/20 step 35000 lr 1e-04 | train loss 0.000841 psnr 33.01 | val loss 0.000768 psnr 33.07 | 2784s
+[2026-12-31 13:51:39] epoch 8/20 step 40000 lr 1e-04 | train loss 0.000835 psnr 33.06 | val loss 0.000763 psnr 33.12 | 2789s
+[2026-12-31 14:38:11] epoch 9/20 step 45000 lr 1e-04 | train loss 0.000832 psnr 33.06 | val loss 0.000760 psnr 33.10 | 2791s
+[2026-12-31 15:24:34] epoch 10/20 step 50000 lr 1e-04 | train loss 0.000830 psnr 33.09 | val loss 0.000760 psnr 33.12 | 2783s
+[2026-12-31 16:11:12] epoch 11/20 step 55000 lr 1e-04 | train loss 0.000826 psnr 33.11 | val loss 0.000753 psnr 33.16 | 2798s
+[2026-12-31 16:57:36] epoch 12/20 step 60000 lr 1e-04 | train loss 0.000821 psnr 33.13 | val loss 0.000749 psnr 33.17 | 2784s
+[2026-12-31 17:44:06] epoch 13/20 step 65000 lr 1e-04 | train loss 0.000820 psnr 33.15 | val loss 0.000746 psnr 33.22 | 2790s
+[2026-12-31 18:30:31] epoch 14/20 step 70000 lr 1e-04 | train loss 0.000815 psnr 33.17 | val loss 0.000745 psnr 33.22 | 2785s
+[2026-12-31 19:17:00] epoch 15/20 step 75000 lr 1e-04 | train loss 0.000813 psnr 33.19 | val loss 0.000745 psnr 33.18 | 2790s
+[2026-12-31 20:03:29] epoch 16/20 step 80000 lr 1e-04 | train loss 0.000811 psnr 33.19 | val loss 0.000742 psnr 33.22 | 2789s
+[2026-12-31 20:49:35] epoch 17/20 step 85000 lr 1e-04 | train loss 0.000810 psnr 33.19 | val loss 0.000742 psnr 33.20 | 2766s
+[2026-12-31 21:35:22] epoch 18/20 step 90000 lr 1e-04 | train loss 0.000806 psnr 33.21 | val loss 0.000740 psnr 33.25 | 2746s
+[2026-12-31 22:21:23] epoch 19/20 step 95000 lr 1e-04 | train loss 0.000802 psnr 33.23 | val loss 0.000740 psnr 33.19 | 2761s
+[2026-12-31 23:07:13] epoch 20/20 step 100000 lr 1e-04 | train loss 0.000804 psnr 33.24 | val loss 0.000734 psnr 33.27 | 2750s
+[2026-12-31 23:07:13] 学習終了

@@ -102,6 +102,7 @@
 │   └── figures.py                  # BER と画質の曲線，誤りの検出率，1 ビットの影響の分布，復元画像の比較，表
 ├── outputs/ex006_kodak_bsc_2bpp/   # order_021 の {vpcae,cae,binary_cae,bfr_cae,jpeg}/{seed}/ と figures/
 ├── programs/ex007_div2k_theis_binary_cae/  # 実験 ex007（order_022：学習量と構造をそろえた二値 CAE と VP-CAE の比較．0.25，0.5，1，2 bpp，3 seed．order_028 で 0.75，1.5 bpp を追加）
+├── programs/ex008_div2k_vpcae_decoder_ft/  # 実験 ex008（order_030：Encoder と V を固定した VP-CAE の Decoder の追加学習．2 bpp，seed 0）
 │   ├── ext.py                      # ex003，ex0031，ex002 などのモジュールを別名で読み込む（読み取りのみ）
 │   ├── model.py                    # TheisBinaryCAE（Theis 構造 + GroupNorm，Sigmoid，二値化（STE））
 │   ├── train.py                    # 二値 CAE の学習（1,000,000 更新，早期終了なし，再開可能．ex003 の学習ループを用いる）．--trial で試走
@@ -109,6 +110,7 @@
 │   ├── evaluate_best.py            # 検証 PSNR が最高の重みの評価と，最後の重み・VP-CAE との比較の表
 │   └── figures.py                  # 学習曲線，レート・歪み曲線，画像ごとの比較，復元画像，表
 ├── outputs/ex007_div2k_theis_binary_cae/  # order_022 の binary_cae/，vpcae/，figures/
+├── outputs/ex008_div2k_vpcae_decoder_ft/  # order_030 の decoder_ft/，figures/
 ├── outputs/ex001_div2k_bfr_cae/    # 旧プロトコル（検証 = Kodak，order_001）の結果．変更しない
 ├── .orders/ .reports/              # 作業指示と作業報告
 ├── requirements_pytorch.txt        # 依存ライブラリ
@@ -219,6 +221,19 @@ flowchart LR
     EVP --> F7["figures.py"]
     EB --> F7
     F7 --> O7[("outputs/ex007_*/figures")]
+```
+
+実験 ex008（`programs/ex008_div2k_vpcae_decoder_ft/`）は，ex003 の Encoder と ex007 の V を固定し，Decoder だけを学習する．学習規則と評価には ex007 の関数を用いる（`ft_common.py` で読み込む）．
+
+```mermaid
+flowchart LR
+    E3[("ex003 の AE")] --> M8["model.py（DecoderFTVPCAE）"]
+    V7[("ex007 の V")] --> M8
+    M8 --> T8["train.py（BCD を含む forward，Decoder だけを更新）"]
+    T8 --> EV8["evaluate.py（before / final / best，ビット列の一致を確認）"]
+    EV8 --> F8["figures.py"]
+    B7[("ex007 の二値 CAE の結果")] --> F8
+    F8 --> O8[("outputs/ex008_*/figures")]
 ```
 
 ## 計算仕様
@@ -381,6 +396,9 @@ outputs/ex007_div2k_theis_binary_cae/run_train_add.sh                           
 .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/figures.py --rd6           # 6 点の表，学習曲線，復元画像
 .venv_pytorch/bin/python programs/ex007_div2k_theis_binary_cae/evaluate_best.py --rd6     # 検証 PSNR が最高の重みとの比較
 .venv_pytorch/bin/python programs/slides/make_ex007_rd6_figures.py                        # 6 点の曲線（スライド用の日本語版，論文用の英語版）
+# order_030 の ex008（VP-CAE の Decoder の追加学習）
+outputs/ex008_div2k_vpcae_decoder_ft/run_all.sh                                           # 試走 → 学習（約 15.4 時間，再開可能）→ Kodak24 の評価
+.venv_pytorch/bin/python programs/ex008_div2k_vpcae_decoder_ft/figures.py                 # 図と表
 # order_014 の発表スライド（図 → スライド → PDF）
 .venv_pytorch/bin/python programs/slides/make_bp_ae_figures.py
 .ai/pptx-render/.venv_render/bin/python programs/slides/build_bp_ae_slides.py
@@ -491,6 +509,7 @@ outputs/ex007_div2k_theis_binary_cae/binary_cae/C{C}_lr0.0001_bs32/{seed}/  # or
 outputs/ex007_div2k_theis_binary_cae/vpcae/Dt{D̃}/{seed}/  # order_022：patterns.pt，summary.json，kodak/
 outputs/ex007_div2k_theis_binary_cae/figures/             # order_022：table_rd.csv，table_per_seed.csv，table_final_vs_best.csv，fig_rd_*，fig_recon_* など．slides/ は発表用
 outputs/ex007_div2k_theis_binary_cae/figures/rd6/         # order_028：0.75，1.5 bpp を加えた 6 点の図と表．slides/ は日本語，paper/ は英語
+outputs/ex008_div2k_vpcae_decoder_ft/decoder_ft/Dt128_lr0.0001_bs32/0/  # order_030：final_model.pth，log.json，kodak_{before,final,best}/
 ```
 
 ## 文書・設定ファイルと Git 管理

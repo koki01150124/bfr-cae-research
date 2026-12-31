@@ -55,6 +55,7 @@ JPEG やエントロピー符号化を用いる圧縮は，同じビットレー
 | 2 | VP-CAE | 28.81 | 0.756 | 0.918 |
 
 - 学習量をそろえると，二値 CAE が VP-CAE を全ての指標で上回る．
+- VP-CAE の Decoder を近似した特徴量で追加学習すると，2 bpp の PSNR は 28.82 dB から 32.51 dB に上がり，二値 CAE との差は約 0.5 dB に縮まった（1 seed の暫定の結果，[report_030](.reports/report_030.md)）．
 - 同じ 2 bpp で，CAE は 39.72 dB，JPEG は 37.00 dB であり（[report_016](.reports/report_016.md)），固定長の手法の画質の向上が課題である．
 
 ## セットアップ
@@ -109,6 +110,7 @@ datasets/raw/
 | ex0032，ex005 | 特徴量の表し方の変更と，ノイズを加えた Autoencoder による改善 | [020](.reports/report_020.md) |
 | ex006 | 5 手法のビット反転への強さの比較 | [021](.reports/report_021.md) |
 | ex007 | 学習量と構造をそろえた二値 CAE と VP-CAE の比較 | [022](.reports/report_022.md)，[028](.reports/report_028.md) |
+| ex008 | VP-CAE の Decoder の追加学習（2 bpp，1 seed） | [030](.reports/report_030.md) |
 
 ex0011〜ex0017 は ex001 の条件を変えた実験であり，プログラムは `programs/ex001_div2k_bfr_cae/` を共用する．
 

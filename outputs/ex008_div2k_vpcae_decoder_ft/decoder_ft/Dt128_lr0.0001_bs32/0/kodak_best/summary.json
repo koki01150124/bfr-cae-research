@@ -1,0 +1,13 @@
+{
+  "method": "vpcae_decoder_ft",
+  "which": "best",
+  "dt": 128,
+  "seed": 0,
+  "weights": "best_model.pth",
+  "bpp": 2.0,
+  "psnr": 32.50638557945668,
+  "ssim": 0.9025877341719234,
+  "msssim": 0.9708571821393391,
+  "msssim_nan": 0,
+  "n_images": 24
+}
