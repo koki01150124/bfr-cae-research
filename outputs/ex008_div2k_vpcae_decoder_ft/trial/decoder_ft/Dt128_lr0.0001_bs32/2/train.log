@@ -1,0 +1,4 @@
+[2027-01-02 18:26:33] epoch 0 (追加学習の前) train psnr 28.53 | val loss 0.001540 psnr 28.81
+[2027-01-02 18:26:48] epoch 1/2 step 20 lr 1e-04 | train loss 0.001651 psnr 28.74 | val loss 0.001474 psnr 29.03 | 16s
+[2027-01-02 18:27:05] epoch 2/2 step 40 lr 1e-04 | train loss 0.001543 psnr 29.07 | val loss 0.001422 psnr 29.26 | 16s
+[2027-01-02 18:27:05] 学習終了

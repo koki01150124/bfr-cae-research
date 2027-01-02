@@ -1,0 +1,9 @@
+{
+  "step": 40,
+  "epochs": 2,
+  "lr_drop": null,
+  "elapsed_sec": 27.125481367111206,
+  "peak_vram_gb": 0.419407872,
+  "final_val_psnr": 29.174435501098632,
+  "best_val_psnr": 29.174435501098632
+}
